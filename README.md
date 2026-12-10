@@ -2,6 +2,8 @@
 
 Sabaku Kobo (independent researcher)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25069554.svg)](https://doi.org/10.5281/zenodo.25069554)
+
 This repository contains the manuscript, code, and outputs for a confidence-sequence construction for free-energy differences ΔF estimated from nonequilibrium work. The construction uses only exact fluctuation identities: for one-directional data the Jarzynski factor exp(−β(W − ΔF₀)) is an e-value, and for paired forward/reverse data the Crooks theorem gives a bounded statistic with mean exactly zero at the true ΔF, on which a betting martingale yields an anytime-valid version of Bennett's acceptance ratio (AV-BAR). The intervals remain valid when they are inspected after every sample and conclusions are drawn at data-dependent times.
 
 - Manuscript: [`paper/paper.pdf`](paper/paper.pdf) (LaTeX source `paper/main.tex`, figure `paper/fig_width.pdf`)
@@ -42,7 +44,7 @@ Note on the BAR reference: the percentile bootstrap with 1000 resamples and the 
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). If a Zenodo DOI is listed there, please cite that record.
+Sabaku Kobo, *Anytime-valid confidence sequences for free-energy differences from nonequilibrium work*, Zenodo (2026), doi:[10.5281/zenodo.25069554](https://doi.org/10.5281/zenodo.25069554). Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 

@@ -7,6 +7,15 @@ authors:
     affiliation: "Independent researcher"
 version: "1.0.0"
 date-released: "2026-12-10"
+doi: "10.5281/zenodo.25069554"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25069554"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25069555"
+    description: "Version 1.0.0"
+repository-code: "https://github.com/sabakukobo11-droid/anytime-valid-free-energy"
 license: MIT
 keywords:
   - Jarzynski equality
