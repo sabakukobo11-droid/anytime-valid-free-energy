@@ -1,0 +1,49 @@
+# Anytime-valid confidence sequences for free-energy differences from nonequilibrium work
+
+Sabaku Kobo (independent researcher)
+
+This repository contains the manuscript, code, and outputs for a confidence-sequence construction for free-energy differences ΔF estimated from nonequilibrium work. The construction uses only exact fluctuation identities: for one-directional data the Jarzynski factor exp(−β(W − ΔF₀)) is an e-value, and for paired forward/reverse data the Crooks theorem gives a bounded statistic with mean exactly zero at the true ΔF, on which a betting martingale yields an anytime-valid version of Bennett's acceptance ratio (AV-BAR). The intervals remain valid when they are inspected after every sample and conclusions are drawn at data-dependent times.
+
+- Manuscript: [`paper/paper.pdf`](paper/paper.pdf) (LaTeX source `paper/main.tex`, figure `paper/fig_width.pdf`)
+- Scope and limitations are stated in the manuscript (Sec. V). In short: the advantage over standard BAR intervals appears when the running estimate influences what is concluded or when sampling stops; for width-based stopping alone, standard BAR intervals performed at their nominal level in our tests. The tests use two exactly controllable harmonic-trap models.
+
+## Use of AI
+
+The derivations, simulation code, numerical experiments, and manuscript text were produced with substantial assistance from an AI system (Claude, Anthropic). The author directed the work, decided which results to report, and takes responsibility for the content. All code and data needed to reproduce the results are in this repository.
+
+## Reproducing the results
+
+Requirements: Python 3 with NumPy (Matplotlib for the figure). Each script fixes its random seeds, so runs are reproducible on the same NumPy version. Run all commands from the repository root. Code comments are partly in Japanese; the table below describes every script.
+
+| script | what it does | manuscript | command used |
+|---|---|---|---|
+| `d106_jarzynski_evalue.py` | Stiffening trap k 1→10, τ ∈ {10, 1, 0.1}: Jarzynski e-process (JE) vs. bootstrap EA and BAR, fixed-N and peeking coverage | Table II, text | `python code/d106_jarzynski_evalue.py results/d106_results.json` |
+| `d106b_high_dissipation.py` | Stiffening trap k 1→100, τ ∈ {0.1, 0.01} | Table II, text | `python code/d106b_high_dissipation.py results/d106b_results.json 100 0.1,0.01` |
+| `d106c_dragged_trap.py` | Dragged trap (Gaussian work), dissipation 1, 3, 6 k_BT: JE vs. EA and BAR | Table I | `python code/d106c_dragged_trap.py results/d106c_results.json` |
+| `d106e_vs_rhs2026.py` | Comparison with Theorem 3 of Rajaganapathy, Hua & Salapaka, Phys. Rev. E 113, 034135 (2026), with known and data-estimated work ranges | Table III | `python code/d106e_vs_rhs2026.py results/d106e_results.json` |
+| `d106f_narrower.py` | AV-BAR (called "B1" in the code) vs. JE ("M0") vs. BAR bootstrap; also the variants of Sec. IV E (`crossed_plugin`, `crossed_theta_mix`) | Tables I–III, Sec. IV E | `python code/d106f_narrower.py results/d106f_results.json` |
+| `d106i_baseline.py` | Fixed-N reference at N = 200: BAR percentile bootstrap (1000 resamples), asymptotic (sandwich) BAR interval, Bonferroni BAR interval; fixed-N and peeking coverage, R = 1000 | Tables I, II | `python code/d106i_baseline.py results/d106i_drag.json 1000 drag_diss1,drag_diss3,drag_diss6` and `python code/d106i_baseline.py results/d106i_stiff.json 1000 stiff_k10_tau1,stiff_k100_tau0.1` |
+| `d106h_stopping_v2.py` | Sequential runs to 2000 pairs (inspection every 20 pairs) for AV-BAR, asymptotic BAR, and Bonferroni BAR: width-based stopping with a fixed-size control, and width at every inspection | Table IV, Fig. 1 | `python code/d106h_stopping_v2.py results/d106h_part1.json 500 drag_diss1,drag_diss6` and `python code/d106h_stopping_v2.py results/d106h_part2.json 500 drag_diss3,stiff_k100_tau0.1` |
+| `d106h_smallt.py` | Recomputes AV-BAR widths for t ≤ 400 on the same data with an extended candidate grid (step 0.1 out to ±15). The `d106h` runs used a grid of ±4, which truncated some intervals at t = 20; widths agree with `d106h` for t ≥ 40 | Fig. 1 | `python code/d106h_smallt.py results/d106h_smallt.json 500` |
+| `d106h_figure.py` | Draws Fig. 1 from the `d106h` and `d106h_smallt` results | Fig. 1 | `python code/d106h_figure.py paper/fig_width.pdf` |
+| `d106j_decision.py` | Threshold decisions: stop when the interval excludes θ; wrong-conclusion rate at θ = ΔF and pairs needed at θ = ΔF ± w/2, ± w (imports `d106h_stopping_v2.py`) | Table V | `python code/d106j_decision.py results/d106j_partA.json 500 drag_diss1,drag_diss6` and `python code/d106j_decision.py results/d106j_partB.json 500 drag_diss3,stiff_k100_tau0.1` |
+| `d106k_groupseq.py` | Pocock and O'Brien–Fleming group-sequential boundaries (100 inspections, normal approximation) applied to the asymptotic BAR interval on the same data streams as `d106h` and `d106j`; also checks that plain BAR reproduces those runs exactly | Tables IV, V, Sec. IV B | `python code/d106k_groupseq.py results/d106k_groupseq.json 500` |
+| `d106l_rhs_range.py` | Sensitivity of the RHS bound to the assumed work range (mean ± 5, 6, 8 σ) in the dragged trap | Sec. IV C | `python code/d106l_rhs_range.py results/d106l_rhs_range.json` |
+
+Approximate run times on a 4-core laptop: `d106h` and `d106j` about 45–70 min per condition, `d106i` about 15 min per condition, `d106h_smallt` and `d106k` about 30 min in total, the others a few minutes to about 20 min per condition.
+
+## Results (`results/`)
+
+`*.json` files are the outputs of the runs reported in the manuscript; `*_log.txt` and `*.log` contain one JSON line per condition.
+
+Key names: `cov` = coverage, `w` = median width, `any` = coverage under peeking. In `d106f`, `b1` = AV-BAR and `m0` = JE. In `d106h` and `d106j`, `av` = AV-BAR, `bar` = asymptotic BAR interval, `bonf` = Bonferroni BAR interval (level α/100); `stop_cov` = coverage at the stopping time, `fixed_cov` = coverage at a fixed size equal to the median BAR stopping size, `cov_all_t` = coverage at every inspection up to 2000 pairs. In `d106j`, `offset` = θ − ΔF and `p_wrong` = fraction of wrong conclusions. In `d106k`, `pocock`/`obf` are the group-sequential intervals, `n_mean_all` = mean number of pairs (capped at 2000), and `bar_check` reproduces the plain BAR result of `d106h`/`d106j` as a check that the data streams are identical.
+
+Note on the BAR reference: the percentile bootstrap with 1000 resamples and the asymptotic interval agree to within 0.004 in coverage and 1% in width (`d106i`). Bootstrap intervals with only 100–200 resamples showed lower and more variable coverage in earlier runs, and those runs are not used.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff). If a Zenodo DOI is listed there, please cite that record.
+
+## Licence
+
+Code: MIT licence (see `LICENSE`). Manuscript, figure, and results: CC BY 4.0.

@@ -1,0 +1,4 @@
+drag_diss1 t=20 width 2.11 t=400 width 0.27 beyond old grid t=20/100/200/400: [0.0, 0.0, 0.0, 0.0]
+drag_diss3 t=20 width 4.195 t=400 width 0.55 beyond old grid t=20/100/200/400: [0.0, 0.0, 0.0, 0.0]
+drag_diss6 t=20 width 8.995 t=400 width 1.01 beyond old grid t=20/100/200/400: [0.918, 0.0, 0.0, 0.0]
+stiff_k100_tau0.1 t=20 width 3.495 t=400 width 0.39 beyond old grid t=20/100/200/400: [0.172, 0.0, 0.0, 0.0]

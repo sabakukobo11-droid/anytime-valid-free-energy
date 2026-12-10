@@ -1,0 +1,45 @@
+{"K10": {"pocock": 2.555380645953974, "obf": 2.0882013619935114}, "K100": {"pocock": 2.875076688080031, "obf": 2.1835813251554606}, "bonf10": 2.807034, "bonf100": 3.480756, "z95": 1.959964} {"bonf": 1.4321865095481345, "pocock": 1.3037895828464063, "obf_final": 1.0654284272535166}
+{"stop": "drag_diss1", "bar_check_stop_cov": 0.96, "pocock": {"stop_cov": 0.996, "stop_n_median": 580.0, "stop_n_mean": 579.56, "cov_all_t": 0.934}, "obf": {"stop_cov": 0.998, "stop_n_median": 820.0, "stop_n_mean": 820.76, "cov_all_t": 0.966}}
+{"decision": "drag_diss1", "method": "pocock", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.066, "p_none": 0.934, "n_median_decided": 80.0, "n_mean_all": 1895.32}
+{"decision": "drag_diss1", "method": "pocock", "offset": -0.25, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 140.0, "n_mean_all": 154.8}
+{"decision": "drag_diss1", "method": "pocock", "offset": -0.125, "p_correct": 0.998, "p_wrong": 0.002, "p_none": 0.0, "n_median_decided": 460.0, "n_mean_all": 518.84}
+{"decision": "drag_diss1", "method": "pocock", "offset": 0.125, "p_correct": 0.996, "p_wrong": 0.0, "p_none": 0.004, "n_median_decided": 460.0, "n_mean_all": 535.6}
+{"decision": "drag_diss1", "method": "pocock", "offset": 0.25, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 140.0, "n_mean_all": 146.36}
+{"decision": "drag_diss1", "method": "obf", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.03, "p_none": 0.97, "n_median_decided": 1620.0, "n_mean_all": 1986.72}
+{"decision": "drag_diss1", "method": "obf", "offset": -0.25, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 420.0, "n_mean_all": 421.6}
+{"decision": "drag_diss1", "method": "obf", "offset": -0.125, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 800.0, "n_mean_all": 826.0}
+{"decision": "drag_diss1", "method": "obf", "offset": 0.125, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 820.0, "n_mean_all": 852.8}
+{"decision": "drag_diss1", "method": "obf", "offset": 0.25, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 420.0, "n_mean_all": 420.44}
+{"stop": "drag_diss3", "bar_check_stop_cov": 0.936, "pocock": {"stop_cov": 0.994, "stop_n_median": 580.0, "stop_n_mean": 572.08, "cov_all_t": 0.916}, "obf": {"stop_cov": 0.998, "stop_n_median": 820.0, "stop_n_mean": 815.48, "cov_all_t": 0.934}}
+{"decision": "drag_diss3", "method": "pocock", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.074, "p_none": 0.926, "n_median_decided": 260.0, "n_mean_all": 1882.64}
+{"decision": "drag_diss3", "method": "pocock", "offset": -0.5, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 120.0, "n_mean_all": 139.8}
+{"decision": "drag_diss3", "method": "pocock", "offset": -0.25, "p_correct": 0.994, "p_wrong": 0.004, "p_none": 0.002, "n_median_decided": 440.0, "n_mean_all": 510.72}
+{"decision": "drag_diss3", "method": "pocock", "offset": 0.25, "p_correct": 0.992, "p_wrong": 0.004, "p_none": 0.004, "n_median_decided": 480.0, "n_mean_all": 569.16}
+{"decision": "drag_diss3", "method": "pocock", "offset": 0.5, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 120.0, "n_mean_all": 146.8}
+{"decision": "drag_diss3", "method": "obf", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.066, "p_none": 0.934, "n_median_decided": 1680.0, "n_mean_all": 1976.76}
+{"decision": "drag_diss3", "method": "obf", "offset": -0.5, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 400.0, "n_mean_all": 407.68}
+{"decision": "drag_diss3", "method": "obf", "offset": -0.25, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 780.0, "n_mean_all": 809.12}
+{"decision": "drag_diss3", "method": "obf", "offset": 0.25, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 820.0, "n_mean_all": 854.72}
+{"decision": "drag_diss3", "method": "obf", "offset": 0.5, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 420.0, "n_mean_all": 427.92}
+{"stop": "drag_diss6", "bar_check_stop_cov": 0.942, "pocock": {"stop_cov": 0.998, "stop_n_median": 480.0, "stop_n_mean": 467.56, "cov_all_t": 0.88}, "obf": {"stop_cov": 1.0, "stop_n_median": 740.0, "stop_n_mean": 741.0, "cov_all_t": 0.948}}
+{"decision": "drag_diss6", "method": "pocock", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.12, "p_none": 0.88, "n_median_decided": 40.0, "n_mean_all": 1790.64}
+{"decision": "drag_diss6", "method": "pocock", "offset": -1.0, "p_correct": 0.996, "p_wrong": 0.004, "p_none": 0.0, "n_median_decided": 100.0, "n_mean_all": 109.56}
+{"decision": "drag_diss6", "method": "pocock", "offset": -0.5, "p_correct": 0.994, "p_wrong": 0.006, "p_none": 0.0, "n_median_decided": 320.0, "n_mean_all": 396.84}
+{"decision": "drag_diss6", "method": "pocock", "offset": 0.5, "p_correct": 0.986, "p_wrong": 0.01, "p_none": 0.004, "n_median_decided": 340.0, "n_mean_all": 409.28}
+{"decision": "drag_diss6", "method": "pocock", "offset": 1.0, "p_correct": 0.998, "p_wrong": 0.002, "p_none": 0.0, "n_median_decided": 100.0, "n_mean_all": 113.2}
+{"decision": "drag_diss6", "method": "obf", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.054, "p_none": 0.946, "n_median_decided": 1640.0, "n_mean_all": 1978.52}
+{"decision": "drag_diss6", "method": "obf", "offset": -1.0, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 380.0, "n_mean_all": 378.92}
+{"decision": "drag_diss6", "method": "obf", "offset": -0.5, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 740.0, "n_mean_all": 758.8}
+{"decision": "drag_diss6", "method": "obf", "offset": 0.5, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 720.0, "n_mean_all": 746.6}
+{"decision": "drag_diss6", "method": "obf", "offset": 1.0, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 380.0, "n_mean_all": 379.72}
+{"stop": "stiff_k100_tau0.1", "bar_check_stop_cov": 0.952, "pocock": {"stop_cov": 0.998, "stop_n_median": 460.0, "stop_n_mean": 460.08, "cov_all_t": 0.938}, "obf": {"stop_cov": 1.0, "stop_n_median": 740.0, "stop_n_mean": 730.84, "cov_all_t": 0.948}}
+{"decision": "stiff_k100_tau0.1", "method": "pocock", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.062, "p_none": 0.938, "n_median_decided": 200.0, "n_mean_all": 1905.52}
+{"decision": "stiff_k100_tau0.1", "method": "pocock", "offset": -0.4, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 120.0, "n_mean_all": 129.48}
+{"decision": "stiff_k100_tau0.1", "method": "pocock", "offset": -0.2, "p_correct": 0.998, "p_wrong": 0.002, "p_none": 0.0, "n_median_decided": 420.0, "n_mean_all": 457.68}
+{"decision": "stiff_k100_tau0.1", "method": "pocock", "offset": 0.2, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 320.0, "n_mean_all": 389.04}
+{"decision": "stiff_k100_tau0.1", "method": "pocock", "offset": 0.4, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 100.0, "n_mean_all": 117.52}
+{"decision": "stiff_k100_tau0.1", "method": "obf", "offset": 0.0, "p_correct": 0.0, "p_wrong": 0.044, "p_none": 0.956, "n_median_decided": 1690.0, "n_mean_all": 1984.16}
+{"decision": "stiff_k100_tau0.1", "method": "obf", "offset": -0.4, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 380.0, "n_mean_all": 381.76}
+{"decision": "stiff_k100_tau0.1", "method": "obf", "offset": -0.2, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 720.0, "n_mean_all": 748.04}
+{"decision": "stiff_k100_tau0.1", "method": "obf", "offset": 0.2, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 700.0, "n_mean_all": 734.04}
+{"decision": "stiff_k100_tau0.1", "method": "obf", "offset": 0.4, "p_correct": 1.0, "p_wrong": 0.0, "p_none": 0.0, "n_median_decided": 360.0, "n_mean_all": 366.28}
