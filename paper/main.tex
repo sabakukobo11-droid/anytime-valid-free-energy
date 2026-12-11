@@ -17,15 +17,17 @@
 \affiliation{Independent researcher}
 
 \begin{abstract}
-Free-energy differences estimated from nonequilibrium work via the Jarzynski equality or Bennett's acceptance ratio (BAR) are usually reported with bootstrap or asymptotic error bars whose coverage refers to a sample size fixed in advance.
-When the running estimate influences when sampling stops or what is concluded, for example whether $\dF$ lies below a threshold, these error bars no longer control the error rate.
-We construct confidence sequences for $\dF$ that are valid at all sample sizes simultaneously.
-The construction uses only exact fluctuation identities: for one-directional data the Jarzynski factor $e^{-\beta(W-\dF_0)}$ is itself an e-value, and for paired forward/reverse data the Crooks theorem yields a bounded statistic with mean exactly zero at the true $\dF$, on which a betting martingale gives an anytime-valid version of BAR (AV-BAR).
-No variance assumption and no known range of the work are needed.
-In simulations of driven harmonic traps with 200 forward/reverse pairs, AV-BAR intervals are 1.33--1.46 times as wide as fixed-sample BAR bootstrap intervals, comparable to Bonferroni (1.43) and Pocock (1.30) intervals for a prespecified schedule of ten inspections, a schedule that AV-BAR does not require.
-When a threshold decision is taken as soon as the interval excludes the threshold, with up to 100 inspections, the nominal 95\% BAR interval leads to a wrong conclusion in 37--48\% of replicates with the threshold at the true value, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--5\%, at the cost of 1.6--2.8 times as many pairs as BAR on average.
-If sampling stops only when the interval is narrow enough, standard BAR intervals retain nominal coverage, in agreement with classical results on fixed-width sequential intervals.
-Recent fixed-$N$ bounds that use forward work only and require a known range of the work are 2--24 times wider than AV-BAR at equal total sample size in the same systems, the factor depending mainly on the assumed range.
+Free-energy differences $\dF$ estimated from nonequilibrium work via the Jarzynski equality or Bennett's acceptance ratio (BAR) are usually reported with error bars whose coverage refers to a sample size fixed in advance.
+When the running estimate influences when sampling stops or what is concluded, these error bars no longer control the error rate.
+We construct confidence sequences for $\dF$, valid at all sample sizes simultaneously, from exact fluctuation identities alone.
+For one-directional data the Jarzynski factor $e^{-\beta(W-\dF_0)}$ is an e-value.
+For paired forward and reverse data the Crooks theorem yields a bounded statistic with mean zero at the true $\dF$, from which a betting martingale gives an anytime-valid version of BAR (AV-BAR).
+No variance assumption or known range of the work is required.
+In simulations of driven harmonic traps, AV-BAR intervals are 1.33--1.46 times as wide as fixed-sample BAR intervals at 200 pairs.
+We test a decision rule that stops as soon as the interval excludes a threshold, with up to 100 inspections.
+With the threshold at the true value, the nominal 95\% BAR interval gives a wrong conclusion in 37--48\% of replicates, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--5\%; AV-BAR uses 1.6--2.8 times as many pairs as BAR.
+When sampling stops only because the interval has become narrow, standard BAR intervals retain nominal coverage, as expected from classical results on fixed-width sequential intervals.
+AV-BAR is also narrower than recent fixed-sample bounds that assume a known range of the work.
 \end{abstract}
 
 \maketitle
@@ -35,7 +37,7 @@ Recent fixed-$N$ bounds that use forward work only and require a known range of 
 
 The Jarzynski equality~\cite{Jarzynski1997} and the Crooks fluctuation theorem~\cite{Crooks1999} relate equilibrium free-energy differences to the statistics of work in nonequilibrium processes and underpin single-molecule pulling analyses and alchemical free-energy calculations.
 The standard estimators---the exponential average (EA) of the forward work and Bennett's acceptance ratio (BAR)~\cite{Bennett1976,Shirts2003}---are statistically delicate.
-EA is dominated by rare low-work trajectories and is biased at finite sample size~\cite{Gore2003,Zuckerman2002,Jarzynski2006}, so its bootstrap error bars can be confidently wrong.
+EA is dominated by rare low-work trajectories and is biased at finite sample size~\cite{Gore2003,Zuckerman2002,Jarzynski2006}, so its bootstrap error bars can understate the actual error by a large factor.
 
 A second, less discussed problem is the dependence of conclusions on when sampling stops.
 Free-energy calculations are seldom run to a sample size fixed in advance: the running estimate is monitored, and sampling continues or stops according to what is seen.
@@ -43,23 +45,23 @@ Two kinds of rule should be distinguished.
 If sampling stops when the width of the interval falls below a target, the stopping time depends on the data essentially through the variance estimate, and the classical theory of fixed-width sequential confidence intervals~\cite{ChowRobbins1965} shows that nominal coverage is retained asymptotically; our simulations confirm this for BAR (Sec.~\ref{sec:stop}).
 If instead the rule depends on the estimate itself---for example, sampling until the interval excludes a threshold in order to decide the sign of a relative binding free energy, or until the estimate appears to have settled---a fixed-sample interval that is inspected repeatedly no longer controls the error rate.
 
-Sequential statistics offers a tool made for this situation: \emph{confidence sequences} built from nonnegative (super)martingales and Ville's inequality~\cite{Ville1939}, often phrased through e-values and testing by betting~\cite{Darling1967,Howard2021,Vovk2021,Shafer2021,Ramdas2023,WaudbySmith2024}.
-A confidence sequence $(C_t)$ satisfies $P(\forall t:\ \dF\in C_t)\ge 1-\alpha$, so stopping at any time, for any reason, is permitted.
+Sequential statistics addresses this situation with confidence sequences, built from nonnegative (super)martingales and Ville's inequality~\cite{Ville1939} and often phrased through e-values and testing by betting~\cite{Darling1967,Howard2021,Vovk2021,Shafer2021,Ramdas2023,WaudbySmith2024}.
+A confidence sequence $(C_t)$ satisfies $P(\forall t:\ \dF\in C_t)\ge 1-\alpha$, so the guarantee holds at any stopping time, including one that depends on the data.
 
-The observation of this work is that fluctuation theorems supply the required martingale structure \emph{exactly}.
-(i) The Jarzynski factor $E=e^{-\beta(W-\dF)}$ is nonnegative with mean exactly one, which is the definition of an e-value for the null hypothesis $\dF=\dF_0$.
-(ii) From the Crooks theorem we obtain a \emph{bounded} function of a forward/reverse work pair whose mean is exactly zero at the true $\dF$---the identity underlying BAR.
+This work uses the observation that fluctuation theorems provide the required martingale structure without approximation.
+(i) The Jarzynski factor $E=e^{-\beta(W-\dF)}$ is nonnegative with mean one, which is the definition of an e-value for the null hypothesis $\dF=\dF_0$.
+(ii) From the Crooks theorem we obtain a bounded function of a forward/reverse work pair whose mean is zero at the true $\dF$; this is the identity underlying BAR.
 Betting confidence sequences are well developed for bounded observations~\cite{WaudbySmith2024}, and applying them to this statistic gives an anytime-valid version of BAR.
 
 The closest prior work is that of Rajaganapathy, Hua and Salapaka~\cite{RHS2026}, who give finite-sample confidence bounds for the Jarzynski estimator by combining an empirical Bernstein inequality with the Dvoretzky--Kiefer--Wolfowitz inequality.
 Their bounds hold at fixed $N$, use forward work only, and require the work to lie in a known bounded range $[W_{\min},W_{\max}]$.
 Our construction (1) is valid uniformly over time, (2) needs no range assumption, only nonnegativity and the fluctuation identities, and (3) uses both directions through Crooks.
 We compare the two directly in Sec.~\ref{sec:rhs}.
-Related work on the number of trials required for Jarzynski estimation~\cite{YungerHalpern2016} addresses a different question.
+Yunger Halpern and Jarzynski~\cite{YungerHalpern2016} estimated how many trials the exponential average needs to converge, which concerns the required sample size rather than interval estimation.
 
-Martingales already play a central role in stochastic thermodynamics~\cite{Neri2017,Roldan2023}: the exponentiated negative entropy production is a martingale in time along a \emph{single} trajectory, which yields fluctuation theorems and second-law inequalities at stopping times.
+Martingales already play a central role in stochastic thermodynamics~\cite{Neri2017,Roldan2023}: the exponentiated negative entropy production is a martingale in time along a single trajectory, which yields fluctuation theorems and second-law inequalities at stopping times.
 The martingales used here are different objects.
-They are indexed by the number of \emph{independent} trajectories, they are built from the experimenter's data for a hypothesized $\dF_0$ rather than from the physical dynamics, and the stopping time is the experimenter's decision to stop collecting data.
+They are indexed by the number of independent trajectories, they are built from the experimenter's data for a hypothesized $\dF_0$ rather than from the physical dynamics, and the stopping time is the experimenter's decision to stop collecting data.
 On the statistical side, asymptotic confidence sequences~\cite{WaudbySmith2024b} could be applied to the BAR estimating equation, but their coverage holds only in an asymptotic sense; the constructions below are valid at every sample size.
 
 %=====================================================================
@@ -139,7 +141,7 @@ $M^+$ is increasing and $M^-$ decreasing in $\dF_0$, which gives the interval pr
 
 \emph{Remarks.}
 The construction is the betting confidence sequence for a bounded mean~\cite{WaudbySmith2024} applied to the Crooks/BAR statistic.
-The physical input is that $D$ is bounded \emph{and} has an exactly known mean at the truth, with no assumption on the tails of the work distribution.
+The physical input is that $D$ is bounded and has a known mean at the true $\dF$, with no assumption on the tails of the work distribution.
 EA lacks the boundedness: $E^F$ is unbounded, and its heavy upper tail is the source of EA's bias.
 Fixed-grid mixing over $c$ is the simplest valid choice; predictable plug-in fractions are also valid but did not reduce the width in our tests (Sec.~\ref{sec:variants}).
 As in standard equal-size BAR, equal numbers of forward and reverse trajectories are required; a weighted version for unequal sizes is left for future work.
@@ -215,7 +217,7 @@ Both anytime-valid methods keep nominal coverage under continuous monitoring in 
 EA loses coverage once the dissipation exceeds a few $k_BT$.
 BAR intervals have close to nominal coverage at fixed $N$ (0.934--0.958) but not under repeated inspection: with ten inspections the coverage falls to 0.70--0.79.
 AV-BAR is 1.33--1.46 times as wide as the fixed-$N$ BAR bootstrap interval, with little dependence on dissipation; the one-directional JE is 2.4--4.6 times as wide, increasing with dissipation.
-The natural comparison is with intervals that are valid for a schedule of inspections fixed in advance.
+A closer comparison is with intervals that are valid for a schedule of inspections fixed in advance.
 For the ten inspections used here, the asymptotic BAR interval would be widened by a factor of 1.43 by a Bonferroni correction and of 1.30 by a Pocock group-sequential boundary~\cite{Pocock1977}; an O'Brien--Fleming boundary~\cite{OBrienFleming1979} widens it by 1.07 at the last inspection and more at earlier ones.
 For 100 inspections the Bonferroni and Pocock factors are 1.78 and 1.47.
 When the inspection schedule is known in advance, AV-BAR is therefore not narrower than a well-chosen group-sequential interval.
@@ -340,7 +342,7 @@ The O'Brien--Fleming interval, which is wide at early inspections, gives 3.0--6.
 With the threshold displaced by $w/2$ or $w$, all methods reach the correct conclusion in at least 96\% of replicates; conclusions in the wrong direction occur in 0--3.4\% of replicates for BAR, up to 1.0\% for Pocock, and at most 0.4\% for the others.
 On average AV-BAR needs 1.6--2.8 times as many pairs as BAR.
 Pocock needs between 28\% fewer and 10\% more pairs than AV-BAR, with the excess error rate noted above; O'Brien--Fleming and Bonferroni need more, O'Brien--Fleming 2.5--3.0 times as many when $|\theta-\dF|=w$.
-The extra samples relative to BAR are the cost of an error rate that remains below $\alpha$ however often, and from how few samples on, the interval is inspected.
+The additional pairs relative to BAR are what keeps the error rate below $\alpha$ for any number of inspections, including inspections after only a few pairs.
 
 \subsection{Variants that did not help}
 \label{sec:variants}
@@ -348,7 +350,7 @@ The extra samples relative to BAR are the cost of an error rate that remains bel
 Two variants of JE were tested (30 replicates); both are valid but wider than fixed-grid mixing.
 Predictable plug-in betting fractions (aGRAPA-type) gave widths 0.75 vs.\ 0.68 at dissipation 1 and 5.39 vs.\ 4.36 at dissipation 6.
 Mixing over tempered e-values $e^{-\theta(W-\dF_0)}$, $\theta\in\{1/8,1/4,1/2,1\}$ (supermartingales for $\theta\le1$ by Jensen's inequality), gave 0.89 and 6.61.
-The decisive improvement came from the bounded Crooks statistic, not from tuning the bets.
+The reduction in width relative to JE came from the bounded Crooks statistic, not from the choice of betting fractions.
 
 %=====================================================================
 \section{Discussion}
@@ -358,12 +360,12 @@ In our tests its advantage over a fixed-sample BAR interval did not lie in cover
 It lies in procedures in which the running estimate influences what is concluded or when sampling ends: the interval may be inspected after every pair and a conclusion drawn at any time, with the error rate bounded by $\alpha$.
 The price is a width 1.33--1.46 times that of BAR at 200 pairs and correspondingly more samples for a given precision or decision.
 Group-sequential intervals are designed for an inspection schedule fixed in advance and can be as narrow or narrower, but their error control rests on the normal approximation; in our threshold experiment the Pocock interval exceeded the nominal error rate (6--12\%).
-AV-BAR is the appropriate choice when the schedule cannot be fixed in advance, or when a guarantee that does not rely on asymptotic normality is wanted.
+AV-BAR is intended for cases in which the schedule cannot be fixed in advance, or in which a guarantee that does not rely on asymptotic normality is wanted.
 JE serves one-directional data, such as pulling experiments without reverse protocols, at a higher width cost.
 
 \emph{Limitations.}
 The tests so far use two exactly controllable model systems; molecular systems and alchemical transformations remain to be tested.
-Assumptions (A1)--(A3) are required: correlated trajectories, nonequilibrium initial states, or imperfect protocols break the martingale property.
+Assumptions (A1)--(A3) are required: correlated trajectories, nonequilibrium initial states, or imperfect protocols invalidate the guarantee.
 AV-BAR as presented requires equal forward and reverse sample sizes.
 The width ratio has been characterized only up to 2000 pairs (Fig.~\ref{fig:width}), and the stopping experiments use a single inspection interval of 20 pairs.
 The threshold-decision experiment places the threshold at or near the true value, where the difference between the methods is largest; for thresholds far from $\dF$ all methods conclude quickly and correctly.
@@ -371,7 +373,7 @@ The threshold-decision experiment places the threshold at or near the true value
 \emph{Future work} includes a weighted AV-BAR for unequal sample sizes and multistate (MBAR-type) estimators, demonstrations on molecular free-energy benchmarks, and tighter mixtures such as conjugate-mixture or empirical-Bernstein betting.
 
 \emph{Code availability.}
-Scripts and outputs reproducing all results are archived with this manuscript.
+Scripts and outputs reproducing all results, and a Python package implementing AV-BAR and JE, are available at \url{https://github.com/sabakukobo11-droid/anytime-valid-free-energy} and archived at Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25069554}{10.5281/zenodo.25069554}.
 
 \begin{acknowledgments}
 The derivations, simulation code, numerical experiments, and manuscript text were produced with substantial assistance from an AI system (Claude, Anthropic). The author directed the work, decided which results to report, and takes responsibility for the content. All code and data needed to reproduce the results are publicly available.
