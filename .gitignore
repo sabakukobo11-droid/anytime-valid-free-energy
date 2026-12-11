@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.aux
 *.log.tmp
+build/
+dist/
+*.egg-info/

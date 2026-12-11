@@ -1,0 +1,17 @@
+"""avbar: anytime-valid confidence sequences for free-energy differences from nonequilibrium work.
+
+Quick start::
+
+    import avbar
+    ci = avbar.av_bar(w_forward, w_reverse)          # work in kT
+    print(ci.lower, ci.upper)
+
+    ci = avbar.av_bar(w_f_kj, w_r_kj, kT=2.479)      # work in kJ/mol at 298 K
+
+The interval stays valid if it is recomputed after every new pair and sampling stops
+at a data-dependent time.  See ``avbar.core`` for the construction and assumptions.
+"""
+from .core import DEFAULT_BETS, Interval, av_bar, av_bar_path, bar_estimate, je
+
+__version__ = "0.1.0"
+__all__ = ["Interval", "av_bar", "av_bar_path", "je", "bar_estimate", "DEFAULT_BETS", "__version__"]

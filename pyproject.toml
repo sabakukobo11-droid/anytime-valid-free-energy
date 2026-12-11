@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avbar"
+version = "0.1.0"
+description = "Anytime-valid confidence sequences for free-energy differences from nonequilibrium work (anytime-valid BAR and Jarzynski e-values)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Sabaku Kobo" }]
+dependencies = ["numpy>=1.20"]
+keywords = ["free energy", "Jarzynski", "Crooks", "BAR", "confidence sequence", "e-value", "anytime-valid"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.urls]
+Repository = "https://github.com/sabakukobo11-droid/anytime-valid-free-energy"
+Paper = "https://doi.org/10.5281/zenodo.25069554"
+
+[tool.setuptools.packages.find]
+where = ["src"]

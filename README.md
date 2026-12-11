@@ -9,6 +9,33 @@ This repository contains the manuscript, code, and outputs for a confidence-sequ
 - Manuscript: [`paper/paper.pdf`](paper/paper.pdf) (LaTeX source `paper/main.tex`, figure `paper/fig_width.pdf`)
 - Scope and limitations are stated in the manuscript (Sec. V). In short: the advantage over standard BAR intervals appears when the running estimate influences what is concluded or when sampling stops; for width-based stopping alone, standard BAR intervals performed at their nominal level in our tests. The tests use two exactly controllable harmonic-trap models.
 
+## Using the library (`avbar`)
+
+The repository is also a small Python package (NumPy only).
+
+```bash
+pip install git+https://github.com/sabakukobo11-droid/anytime-valid-free-energy
+```
+
+```python
+import avbar
+
+# w_forward[i], w_reverse[i]: work of the i-th forward and reverse switching trajectory
+ci = avbar.av_bar(w_forward, w_reverse, alpha=0.05)   # work in kT
+print(ci.lower, ci.upper)
+
+ci = avbar.av_bar(w_f_kj, w_r_kj, kT=2.479)            # work in kJ/mol at 298 K
+
+ci = avbar.je(w_forward)                               # forward work only: one-sided upper bound
+dF = avbar.bar_estimate(w_forward, w_reverse)          # usual BAR point estimate
+```
+
+- `av_bar` needs equal numbers of forward and reverse work values, paired in any way that does not depend on the values (e.g. order of collection). This matches nonequilibrium switching workflows that run forward and reverse protocols in pairs.
+- The interval may be recomputed after every new pair and sampling may stop whenever you like, including when the interval first excludes a threshold of interest; the 1 − α guarantee covers all of these times simultaneously. The price is a wider interval than a fixed-sample BAR interval (about 1.3–1.5 times at 200 pairs in the paper's tests).
+- The endpoints are computed exactly by bisection (no grid). `avbar.av_bar_path` returns the interval after every `every` pairs.
+- Assumptions: equilibrium initial states, independent trajectories, and the Crooks relation for the simulated protocol. See the manuscript for details and limitations.
+- Example: [`examples/quickstart.py`](examples/quickstart.py). Tests (including agreement with the code used for the paper): `python -m unittest discover -s tests`.
+
 ## Use of AI
 
 The derivations, simulation code, numerical experiments, and manuscript text were produced with substantial assistance from an AI system (Claude, Anthropic). The author directed the work, decided which results to report, and takes responsibility for the content. All code and data needed to reproduce the results are in this repository.
