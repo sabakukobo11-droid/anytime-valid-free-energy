@@ -110,6 +110,17 @@ class TestBehaviour(unittest.TestCase):
                 miss += 1
         self.assertLessEqual(miss, 12)
 
+    def test_empty_set_is_flagged(self):
+        # data whose first half has dF = -3 and second half dF = +3 (not identically distributed)
+        rng = np.random.default_rng(7)
+        wf = np.concatenate([gaussian_work(rng, 2.0, 500) - 3.0, gaussian_work(rng, 2.0, 500) + 3.0])
+        wr = np.concatenate([gaussian_work(rng, 2.0, 500) + 3.0, gaussian_work(rng, 2.0, 500) - 3.0])
+        with self.assertWarns(RuntimeWarning):
+            ci = avbar.av_bar(wf, wr)
+        self.assertTrue(ci.empty)
+        self.assertEqual(ci.width, 0.0)
+        self.assertFalse(ci.contains(0.0))
+
     def test_input_checks(self):
         with self.assertRaises(ValueError):
             avbar.av_bar([1, 2], [1])

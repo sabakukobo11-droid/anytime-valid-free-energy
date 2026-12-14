@@ -13,5 +13,5 @@ at a data-dependent time.  See ``avbar.core`` for the construction and assumptio
 """
 from .core import DEFAULT_BETS, Interval, av_bar, av_bar_path, bar_estimate, je
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Interval", "av_bar", "av_bar_path", "je", "bar_estimate", "DEFAULT_BETS", "__version__"]

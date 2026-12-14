@@ -1,0 +1,26 @@
+12-14 20:51:55 phase R: 84 copies, burn-in 500 ps
+12-14 21:00:25 phase R 10%
+12-14 21:02:51 phase R 20%
+12-14 21:05:13 phase R 30%
+12-14 21:07:37 phase R 40%
+12-14 21:10:05 phase R 50%
+12-14 21:12:25 phase R 60%
+12-14 21:14:46 phase R 70%
+12-14 21:17:06 phase R 80%
+12-14 21:19:29 phase R 90%
+12-14 21:21:53 phase R 100%
+12-14 21:21:53 phase R done
+12-14 21:22:12 phase N: 128 copies, burn-in 500 ps, starting at cycle 0
+12-14 21:38:55 cycle 5 / 63 (101 s/cycle)
+12-14 21:47:14 cycle 10 / 63 (100 s/cycle)
+12-14 21:55:31 cycle 15 / 63 (100 s/cycle)
+12-14 22:03:47 cycle 20 / 63 (100 s/cycle)
+12-14 22:12:04 cycle 25 / 63 (100 s/cycle)
+12-14 22:20:19 cycle 30 / 63 (100 s/cycle)
+12-14 22:28:39 cycle 35 / 63 (100 s/cycle)
+12-14 22:36:53 cycle 40 / 63 (100 s/cycle)
+12-14 22:45:15 cycle 45 / 63 (100 s/cycle)
+12-14 22:53:24 cycle 50 / 63 (99 s/cycle)
+12-14 23:01:39 cycle 55 / 63 (99 s/cycle)
+12-14 23:10:27 cycle 60 / 63 (100 s/cycle)
+12-14 23:15:47 phase N done

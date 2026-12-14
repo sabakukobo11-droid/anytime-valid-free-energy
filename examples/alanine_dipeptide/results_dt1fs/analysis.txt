@@ -1,0 +1,6 @@
+[hard] ref dF = 3.266 +- 0.036 kT (block bootstrap); per-copy spread -> +- 0.055
+   W_F mean 6.73 sd 2.43 skew -0.16 | W_R mean 0.28 sd 2.63 skew 0.03
+   lag-1 (100 ps) autocorrelation per copy: F 0.022 +- 0.017, R -0.019 +- 0.015
+   BAR all 4032 pairs: 3.316 +- 0.037 (z vs ref 0.95); AV-BAR all: [3.207, 3.436]
+   long sequence (<=2000): AV-BAR contains ref at every t: True; BAR misses at some t: True
+   replicates 20 x 200: AV-BAR hits 20, BAR hits 20, BAR miss within 10 looks 7, width ratio 1.31 (1.02-1.55)

@@ -1,0 +1,40 @@
+12-14 06:04:01 phase R: 132 copies, burn-in 500 ps
+12-14 06:04:14 phase R: 132 copies, burn-in 500 ps
+12-14 06:10:47 phase R 10%
+12-14 06:12:26 phase R 20%
+12-14 06:14:04 phase R 30%
+12-14 06:15:42 phase R 40%
+12-14 06:17:21 phase R 50%
+12-14 06:18:59 phase R 60%
+12-14 06:20:38 phase R 70%
+12-14 06:22:16 phase R 80%
+12-14 06:23:55 phase R 90%
+12-14 06:25:33 phase R 100%
+12-14 06:25:33 phase R done
+12-14 06:25:48 phase N: 128 copies, burn-in 500 ps, starting at cycle 0
+12-14 06:33:54 cycle 5 / 125 (49 s/cycle)
+12-14 06:38:00 cycle 10 / 125 (49 s/cycle)
+12-14 06:42:05 cycle 15 / 125 (49 s/cycle)
+12-14 06:46:11 cycle 20 / 125 (49 s/cycle)
+12-14 06:50:16 cycle 25 / 125 (49 s/cycle)
+12-14 06:54:22 cycle 30 / 125 (49 s/cycle)
+12-14 06:58:28 cycle 35 / 125 (49 s/cycle)
+12-14 07:02:33 cycle 40 / 125 (49 s/cycle)
+12-14 07:06:39 cycle 45 / 125 (49 s/cycle)
+12-14 07:10:44 cycle 50 / 125 (49 s/cycle)
+12-14 07:14:50 cycle 55 / 125 (49 s/cycle)
+12-14 07:18:56 cycle 60 / 125 (49 s/cycle)
+12-14 07:23:02 cycle 65 / 125 (49 s/cycle)
+12-14 07:27:07 cycle 70 / 125 (49 s/cycle)
+12-14 07:31:13 cycle 75 / 125 (49 s/cycle)
+12-14 07:35:18 cycle 80 / 125 (49 s/cycle)
+12-14 07:39:24 cycle 85 / 125 (49 s/cycle)
+12-14 07:43:30 cycle 90 / 125 (49 s/cycle)
+12-14 07:47:35 cycle 95 / 125 (49 s/cycle)
+12-14 07:51:41 cycle 100 / 125 (49 s/cycle)
+12-14 07:55:47 cycle 105 / 125 (49 s/cycle)
+12-14 07:59:52 cycle 110 / 125 (49 s/cycle)
+12-14 08:03:58 cycle 115 / 125 (49 s/cycle)
+12-14 08:08:03 cycle 120 / 125 (49 s/cycle)
+12-14 08:12:09 cycle 125 / 125 (49 s/cycle)
+12-14 08:12:09 phase N done

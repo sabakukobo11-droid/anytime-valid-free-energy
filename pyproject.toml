@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "avbar"
-version = "0.1.0"
+version = "0.1.1"
 description = "Anytime-valid confidence sequences for free-energy differences from nonequilibrium work (anytime-valid BAR and Jarzynski e-values)"
 readme = "README.md"
 requires-python = ">=3.9"

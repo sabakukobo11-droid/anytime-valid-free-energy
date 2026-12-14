@@ -32,6 +32,7 @@ from nonequilibrium work", Zenodo (2026), doi:10.5281/zenodo.25069554.
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
@@ -43,7 +44,12 @@ DEFAULT_BETS = np.linspace(0.02, 0.98, 25)
 
 @dataclass(frozen=True)
 class Interval:
-    """A confidence interval for dF. ``lower``/``upper`` may be -inf/+inf."""
+    """A confidence interval for dF. ``lower``/``upper`` may be -inf/+inf.
+
+    If ``lower > upper`` the confidence set is empty (``empty`` is True): no value of dF is
+    consistent with the data at level alpha. Under the assumptions this happens with
+    probability at most alpha; otherwise it indicates that the assumptions fail (for
+    example, correlated trajectories or non-equilibrium initial states)."""
 
     lower: float
     upper: float
@@ -51,8 +57,12 @@ class Interval:
     alpha: float
 
     @property
+    def empty(self) -> bool:
+        return self.lower > self.upper
+
+    @property
     def width(self) -> float:
-        return self.upper - self.lower
+        return 0.0 if self.empty else self.upper - self.lower
 
     def contains(self, x: float) -> bool:
         return self.lower <= x <= self.upper
@@ -72,6 +82,16 @@ def _as_work(w, kT):
     if not np.all(np.isfinite(w)):
         raise ValueError("work values must be finite")
     return w / kT
+
+
+def _finish(lower, upper, n, alpha):
+    iv = Interval(float(lower), float(upper), int(n), float(alpha))
+    if iv.empty:
+        warnings.warn("the confidence set is empty: no dF is consistent with the data at level "
+                      "alpha. Under the assumptions this has probability <= alpha; check that "
+                      "trajectories are independent and start from equilibrium.",
+                      RuntimeWarning, stacklevel=3)
+    return iv
 
 
 def _check(alpha, bets):
@@ -173,7 +193,7 @@ def av_bar(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS) -> Inter
     start = bar_estimate(wf, wr)
     upper = _root(up, level, increasing=True, start=start)
     lower = _root(dn, level, increasing=False, start=start)
-    return Interval(float(lower * kT), float(upper * kT), int(wf.size), float(alpha))
+    return _finish(lower * kT, upper * kT, wf.size, alpha)
 
 
 def av_bar_path(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, every=1):
@@ -218,4 +238,4 @@ def je(w_forward, w_reverse=None, alpha=0.05, kT=1.0, bets=DEFAULT_BETS) -> Inte
         start_r = np.log(np.mean(np.exp(-(wr - wr.min())))) - wr.min()
         lower = _root(dn, level, increasing=False, start=start_r)
         n = int(min(wf.size, wr.size))
-    return Interval(float(lower * kT), float(upper * kT), n, float(alpha))
+    return _finish(lower * kT, upper * kT, n, alpha)
