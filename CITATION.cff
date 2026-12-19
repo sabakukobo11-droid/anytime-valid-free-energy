@@ -5,8 +5,8 @@ type: software
 authors:
   - name: "Sabaku Kobo"
     affiliation: "Independent researcher"
-version: "1.2.0"
-date-released: "2026-12-15"
+version: "1.2.1"
+date-released: "2026-12-20"
 doi: "10.5281/zenodo.25069554"
 identifiers:
   - type: doi

@@ -40,10 +40,11 @@ The standard estimators---the exponential average (EA) of the forward work and B
 EA is dominated by rare low-work trajectories and is biased at finite sample size~\cite{Gore2003,Zuckerman2002,Jarzynski2006}, so its bootstrap error bars can understate the actual error by a large factor.
 
 A second, less discussed problem is the dependence of conclusions on when sampling stops.
-Free-energy calculations are seldom run to a sample size fixed in advance: the running estimate is monitored, and sampling continues or stops according to what is seen.
+Free-energy calculations are often not run to a sample size fixed in advance.
+Best-practice guidance for alchemical calculations recommends choosing a target statistical uncertainty at the outset, to avoid ``the trap of running until the free energy estimate is `good enough'\,'', and also advises more sampling if the estimate is still changing significantly when that target is met~\cite{Mey2020}; automated workflows now adjust simulation length on the fly from a convergence analysis of the running data~\cite{Yao2024,Liu2026}.
 Two kinds of rule should be distinguished.
 If sampling stops when the width of the interval falls below a target, the stopping time depends on the data essentially through the variance estimate, and the classical theory of fixed-width sequential confidence intervals~\cite{ChowRobbins1965} shows that nominal coverage is retained asymptotically; our simulations confirm this for BAR (Sec.~\ref{sec:stop}).
-If instead the rule depends on the estimate itself---for example, sampling until the interval excludes a threshold in order to decide the sign of a relative binding free energy, or until the estimate appears to have settled---a fixed-sample interval that is inspected repeatedly no longer controls the error rate.
+If instead the rule depends on the estimate itself---for example, sampling until the interval excludes a threshold in order to decide the sign of a relative binding free energy, or until the estimate appears to have settled, as the guidance above also advises---a fixed-sample interval that is inspected repeatedly no longer controls the error rate.
 
 Sequential statistics addresses this situation with confidence sequences, built from nonnegative (super)martingales and Ville's inequality~\cite{Ville1939} and often phrased through e-values and testing by betting~\cite{Darling1967,Howard2021,Vovk2021,Shafer2021,Ramdas2023,WaudbySmith2024}.
 A confidence sequence $(C_t)$ satisfies $P(\forall t:\ \dF\in C_t)\ge 1-\alpha$, so the guarantee holds at any stopping time, including one that depends on the data.
@@ -361,6 +362,7 @@ It lies in procedures in which the running estimate influences what is concluded
 The price is a width 1.33--1.46 times that of BAR at 200 pairs and correspondingly more samples for a given precision or decision.
 Group-sequential intervals are designed for an inspection schedule fixed in advance and can be as narrow or narrower, but their error control rests on the normal approximation; in our threshold experiment the Pocock interval exceeded the nominal error rate (6--12\%).
 AV-BAR is intended for cases in which the schedule cannot be fixed in advance, or in which a guarantee that does not rely on asymptotic normality is wanted.
+This includes rules that depend on the running estimate, such as sampling until the estimate stops changing~\cite{Mey2020}: with AV-BAR the stated error rate still holds under assumptions (A1)--(A3), whereas a fixed-sample interval offers no such guarantee.
 JE serves one-directional data, such as pulling experiments without reverse protocols, at a higher width cost.
 
 \emph{Limitations.}
@@ -388,6 +390,9 @@ The derivations, simulation code, numerical experiments, and manuscript text wer
 \bibitem{Gore2003} J. Gore, F. Ritort, and C. Bustamante, Proc. Natl. Acad. Sci. USA \textbf{100}, 12564 (2003).
 \bibitem{Zuckerman2002} D. M. Zuckerman and T. B. Woolf, Phys. Rev. Lett. \textbf{89}, 180602 (2002).
 \bibitem{Jarzynski2006} C. Jarzynski, Phys. Rev. E \textbf{73}, 046105 (2006).
+\bibitem{Mey2020} A. S. J. S. Mey, B. K. Allen, H. E. Bruce Macdonald, J. D. Chodera, D. F. Hahn, M. Kuhn, J. Michel, D. L. Mobley, L. N. Naden, S. Prasad, A. Rizzi, J. Scheen, M. R. Shirts, G. Tresadern, and H. Xu, Living J. Comput. Mol. Sci. \textbf{2}, 18378 (2020).
+\bibitem{Yao2024} Y. Yao, R. Liu, W. Li, W. Huang, Y. Lai, H.-B. Luo, and Z. Li, J. Chem. Theory Comput. (2024), doi:10.1021/acs.jctc.4c00939.
+\bibitem{Liu2026} R. Liu, Y. Zhong, Y. Yao, W. Huang, Z. Li, Y. Lu, H.-B. Luo, and Z. Li, J. Chem. Theory Comput. \textbf{22}, 750 (2026).
 \bibitem{ChowRobbins1965} Y. S. Chow and H. Robbins, Ann. Math. Stat. \textbf{36}, 457 (1965).
 \bibitem{Ville1939} J. Ville, \emph{\'Etude critique de la notion de collectif} (Gauthier-Villars, Paris, 1939).
 \bibitem{Darling1967} D. A. Darling and H. Robbins, Proc. Natl. Acad. Sci. USA \textbf{58}, 66 (1967).
