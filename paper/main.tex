@@ -24,8 +24,10 @@ For one-directional data the Jarzynski factor $e^{-\beta(W-\dF_0)}$ is an e-valu
 For paired forward and reverse data the Crooks theorem yields a bounded statistic with mean zero at the true $\dF$, from which a betting martingale gives an anytime-valid version of BAR (AV-BAR).
 No variance assumption or known range of the work is required.
 In simulations of driven harmonic traps, AV-BAR intervals are 1.33--1.46 times as wide as fixed-sample BAR intervals at 200 pairs.
+On public molecular data (benzene hydration, 19 pairs of adjacent alchemical windows) the median ratio is 1.41, but it reaches 1.6--3.5 for windows with small work spread.
 We test a decision rule that stops as soon as the interval excludes a threshold, with up to 100 inspections.
 With the threshold at the true value, the nominal 95\% BAR interval gives a wrong conclusion in 37--48\% of replicates, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--5\%; AV-BAR uses 1.6--2.8 times as many pairs as BAR.
+On the benzene data, with 10 or 20 inspections, the corresponding rates are 21--24\% for BAR and 0.9--2.7\% for AV-BAR.
 When sampling stops only because the interval has become narrow, standard BAR intervals retain nominal coverage, as expected from classical results on fixed-width sequential intervals.
 AV-BAR is also narrower than recent fixed-sample bounds that assume a known range of the work.
 \end{abstract}
@@ -345,6 +347,46 @@ On average AV-BAR needs 1.6--2.8 times as many pairs as BAR.
 Pocock needs between 28\% fewer and 10\% more pairs than AV-BAR, with the excess error rate noted above; O'Brien--Fleming and Bonferroni need more, O'Brien--Fleming 2.5--3.0 times as many when $|\theta-\dF|=w$.
 The additional pairs relative to BAR are what keeps the error rate below $\alpha$ for any number of inspections, including inspections after only a few pairs.
 
+\subsection{Molecular data: benzene hydration}
+\label{sec:benzene}
+
+To test the method on molecular data we use a public alchemical data set distributed with the alchemlyb project~\cite{Wu2024}: the decoupling of benzene from water (GROMACS, 1668 atoms, 300~K), with 5 Coulomb and 16 van der Waals windows of 40~ns and 4001 frames each.
+For each pair of adjacent windows $(a,b)$ we take the reduced energy difference $W_F=u_b-u_a$ on samples from window $a$ and $W_R=u_a-u_b$ on samples from window $b$.
+These are the work values of an instantaneous switch, for which the Crooks relation (A3) holds exactly.
+Each series is thinned by its statistical inefficiency~\cite{Chodera2007}, rounded up (1 or 2), so that successive samples are approximately uncorrelated, and kept in time order, leaving 2001--4001 samples per direction; the shorter of the two series sets the number of pairs.
+Over the 19 window pairs the standard deviation of $W_F$ ranges from 0.16 to 0.93 and the dissipation $\langle W_F\rangle+\langle W_R\rangle$ from 0.02 to 1.94.
+Each series is cut into consecutive non-overlapping blocks of $L$ pairs, and each block is one replicate ($L=200$: 220 replicates; $L=400$: 110 replicates).
+Because the true $\dF$ is unknown, the reference value for a replicate is the BAR estimate from the remaining data of the same window pair, which shares no samples with the replicate; its own uncertainty is not accounted for.
+The threshold rule of Sec.~\ref{sec:stop} is applied with inspections every 20 pairs up to $L$; Bonferroni uses level $\alpha/(L/20)$.
+
+\begin{table}[t]
+\caption{Benzene hydration data, threshold decisions with inspections every 20 pairs up to $L$ (19 adjacent window pairs; 220 replicates for $L=200$, 110 for $L=400$). Wrong: fraction of replicates with any conclusion when $\theta$ equals the reference value (95\% Wilson interval). Correct and pairs: fraction of correct conclusions and mean number of pairs (undecided replicates counted at $L$) when $\theta$ is displaced by $2\delta$ below and above, $\delta$ being the median half-width of the fixed-$L$ BAR interval for that window pair.}
+\label{tab:benzene}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+$L$ & method & wrong, $\theta=$ ref. & correct, $\pm2\delta$ & pairs, $\pm2\delta$\\ \hline
+200 & AV-BAR & 0.009 (0.002--0.033) & 0.77--0.82 & 141--142\\
+ & BAR & 0.214 (0.165--0.272) & 0.98--0.99 & 67\\
+ & Bonferroni & 0.041 (0.022--0.076) & 0.90--0.91 & 108--110\\ \hline
+400 & AV-BAR & 0.027 (0.009--0.077) & 0.85--0.93 & 228--249\\
+ & BAR & 0.236 (0.167--0.324) & 0.99--1.00 & 101--116\\
+ & Bonferroni & 0.018 (0.005--0.064) & 0.86 & 222--233\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+With the threshold at the reference value, BAR reaches a wrong conclusion in 21--24\% of replicates and AV-BAR in 0.9--2.7\% (Table~\ref{tab:benzene}).
+The BAR rate is lower than in the model systems, consistent with the smaller number of inspections (10 or 20 instead of 100).
+With this few inspections, fixed in advance, the Bonferroni interval also stays below the nominal rate and needs at most as many pairs as AV-BAR.
+With the threshold displaced by $2\delta$, AV-BAR needs about twice as many pairs as BAR on average and leaves 7--23\% of replicates undecided at $L$, compared with at most 2.3\% for BAR; no method reached a conclusion in the wrong direction.
+At the fixed size $L$, the coverage of the reference value is 0.936 and 0.955 for BAR and 0.991 and 0.973 for AV-BAR ($L=200$ and 400).
+
+The width ratio depends on the spread of the work.
+At $L=200$ the median AV-BAR width is 1.28--1.46 times the BAR width for the 13 window pairs with a work standard deviation of at least 0.58 (median over all pairs 1.41), but 1.59--3.48 times for the six pairs with standard deviations of 0.16--0.48, where the AV-BAR width stays at 0.105--0.14 while the BAR width falls to 0.03--0.09.
+At $L=400$ the ratio for the narrowest pair drops from 3.48 to 2.36 (AV-BAR width 0.05, five steps of the $\dF_0$ grid; BAR width 0.021).
+When the work spread is small, $D_i$ is concentrated near zero, and since the betting fractions are bounded by one, the log-wealth gained per pair is at most of order $|\dF_0-\dF|$; the AV-BAR width then shrinks roughly as $1/t$ rather than as $\sigma/\sqrt t$, and exceeds the BAR width until $t$ is large.
+Alchemical windows are usually spaced to give good overlap, which is the regime in which this excess is largest.
+
 \subsection{Variants that did not help}
 \label{sec:variants}
 
@@ -359,20 +401,22 @@ The reduction in width relative to JE came from the bounded Crooks statistic, no
 AV-BAR can be used in BAR workflows that collect forward and reverse work in equal numbers.
 In our tests its advantage over a fixed-sample BAR interval did not lie in coverage at a fixed or width-determined sample size, where standard BAR performed close to its nominal level.
 It lies in procedures in which the running estimate influences what is concluded or when sampling ends: the interval may be inspected after every pair and a conclusion drawn at any time, with the error rate bounded by $\alpha$.
-The price is a width 1.33--1.46 times that of BAR at 200 pairs and correspondingly more samples for a given precision or decision.
+The price is a width 1.33--1.46 times that of BAR at 200 pairs in the model systems and on most benzene window pairs, larger (up to 3.5 times) for window pairs with small work spread, and correspondingly more samples for a given precision or decision.
 Group-sequential intervals are designed for an inspection schedule fixed in advance and can be as narrow or narrower, but their error control rests on the normal approximation; in our threshold experiment the Pocock interval exceeded the nominal error rate (6--12\%).
 AV-BAR is intended for cases in which the schedule cannot be fixed in advance, or in which a guarantee that does not rely on asymptotic normality is wanted.
 This includes rules that depend on the running estimate, such as sampling until the estimate stops changing~\cite{Mey2020}: with AV-BAR the stated error rate still holds under assumptions (A1)--(A3), whereas a fixed-sample interval offers no such guarantee.
 JE serves one-directional data, such as pulling experiments without reverse protocols, at a higher width cost.
 
 \emph{Limitations.}
-The tests so far use two exactly controllable model systems; molecular systems and alchemical transformations remain to be tested.
+Besides two exactly controllable model systems we have tested one molecular data set, with a reference estimate in place of the true $\dF$ and replicates cut from a single trajectory per window; larger benchmarks and finite-time switching protocols remain to be tested.
+For windows with small work spread AV-BAR is considerably wider than BAR at a few hundred pairs (Sec.~\ref{sec:benzene}), because the betting fractions cannot exceed one; well-overlapping alchemical windows are in this regime.
+With a small number of inspections fixed in advance, a Bonferroni-corrected BAR interval also kept the wrong-conclusion rate below the nominal level on the benzene data (1.8--4.1\%), with no more pairs than AV-BAR.
 Assumptions (A1)--(A3) are required: correlated trajectories, nonequilibrium initial states, or imperfect protocols invalidate the guarantee.
 AV-BAR as presented requires equal forward and reverse sample sizes.
 The width ratio has been characterized only up to 2000 pairs (Fig.~\ref{fig:width}), and the stopping experiments use a single inspection interval of 20 pairs.
 The threshold-decision experiment places the threshold at or near the true value, where the difference between the methods is largest; for thresholds far from $\dF$ all methods conclude quickly and correctly.
 
-\emph{Future work} includes a weighted AV-BAR for unequal sample sizes and multistate (MBAR-type) estimators, demonstrations on molecular free-energy benchmarks, and tighter mixtures such as conjugate-mixture or empirical-Bernstein betting.
+\emph{Future work} includes a weighted AV-BAR for unequal sample sizes and multistate (MBAR-type) estimators, larger molecular benchmarks, statistics or betting schemes that adapt to a small spread of $D_i$, and tighter mixtures such as conjugate-mixture or empirical-Bernstein betting.
 
 \emph{Code availability.}
 Scripts and outputs reproducing all results, and a Python package implementing AV-BAR and JE, are available at \url{https://github.com/sabakukobo11-droid/anytime-valid-free-energy} and archived at Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25069554}{10.5281/zenodo.25069554}.
@@ -409,6 +453,8 @@ The derivations, simulation code, numerical experiments, and manuscript text wer
 \bibitem{Pocock1977} S. J. Pocock, Biometrika \textbf{64}, 191 (1977).
 \bibitem{OBrienFleming1979} P. C. O'Brien and T. R. Fleming, Biometrics \textbf{35}, 549 (1979).
 \bibitem{LanDeMets1983} K. K. G. Lan and D. L. DeMets, Biometrika \textbf{70}, 659 (1983).
+\bibitem{Wu2024} Z. Wu, D. L. Dotson, I. Alibay, B. K. Allen, M. S. Barhaghi, J. H\'enin, T. T. Joseph, I. M. Kenney, H. Lee, H. Li, V. Lim, S. Liu, D. Marson, P. T. Merz, A. Schlaich, D. Mobley, M. R. Shirts, and O. Beckstein, J. Open Source Softw. \textbf{9}, 6934 (2024).
+\bibitem{Chodera2007} J. D. Chodera, W. C. Swope, J. W. Pitera, C. Seok, and K. A. Dill, J. Chem. Theory Comput. \textbf{3}, 26 (2007).
 \end{thebibliography}
 
 \end{document}
