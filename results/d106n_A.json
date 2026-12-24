@@ -1,0 +1,174 @@
+{
+ "part": "A",
+ "sec": 98.6,
+ "results": [
+  {
+   "N": 200,
+   "sigma": 0.1,
+   "R": 100,
+   "bar_width_median": 0.019619179456149993,
+   "fermi": {
+    "width_ratio_median": 5.6604989427113654,
+    "coverage": 1.0
+   },
+   "mixed": {
+    "width_ratio_median": 2.59049376616952,
+    "coverage": 1.0
+   }
+  },
+  {
+   "N": 200,
+   "sigma": 0.16,
+   "R": 100,
+   "bar_width_median": 0.03121146275213218,
+   "fermi": {
+    "width_ratio_median": 3.6569473303570654,
+    "coverage": 1.0
+   },
+   "mixed": {
+    "width_ratio_median": 2.033827300410064,
+    "coverage": 1.0
+   }
+  },
+  {
+   "N": 200,
+   "sigma": 0.3,
+   "R": 100,
+   "bar_width_median": 0.05807130083852502,
+   "fermi": {
+    "width_ratio_median": 2.16852774572737,
+    "coverage": 1.0
+   },
+   "mixed": {
+    "width_ratio_median": 1.7613401684623,
+    "coverage": 0.98
+   }
+  },
+  {
+   "N": 200,
+   "sigma": 0.6,
+   "R": 100,
+   "bar_width_median": 0.11684015760527296,
+   "fermi": {
+    "width_ratio_median": 1.5060066365893292,
+    "coverage": 0.98
+   },
+   "mixed": {
+    "width_ratio_median": 1.538584940209705,
+    "coverage": 0.99
+   }
+  },
+  {
+   "N": 200,
+   "sigma": 1.0,
+   "R": 100,
+   "bar_width_median": 0.19887820765960945,
+   "fermi": {
+    "width_ratio_median": 1.3766703759545882,
+    "coverage": 0.96
+   },
+   "mixed": {
+    "width_ratio_median": 1.4179534076263463,
+    "coverage": 0.94
+   }
+  },
+  {
+   "N": 200,
+   "sigma": 2.0,
+   "R": 100,
+   "bar_width_median": 0.42633033958794014,
+   "fermi": {
+    "width_ratio_median": 1.3701102138566599,
+    "coverage": 0.98
+   },
+   "mixed": {
+    "width_ratio_median": 1.4601701633857584,
+    "coverage": 0.98
+   }
+  },
+  {
+   "N": 400,
+   "sigma": 0.1,
+   "R": 100,
+   "bar_width_median": 0.013829566227585617,
+   "fermi": {
+    "width_ratio_median": 4.054458276035183,
+    "coverage": 1.0
+   },
+   "mixed": {
+    "width_ratio_median": 2.167512249883197,
+    "coverage": 1.0
+   }
+  },
+  {
+   "N": 400,
+   "sigma": 0.16,
+   "R": 100,
+   "bar_width_median": 0.022103907499714887,
+   "fermi": {
+    "width_ratio_median": 2.66806718648614,
+    "coverage": 1.0
+   },
+   "mixed": {
+    "width_ratio_median": 1.893278560016538,
+    "coverage": 1.0
+   }
+  },
+  {
+   "N": 400,
+   "sigma": 0.3,
+   "R": 100,
+   "bar_width_median": 0.041423320972438435,
+   "fermi": {
+    "width_ratio_median": 1.7046851916639727,
+    "coverage": 1.0
+   },
+   "mixed": {
+    "width_ratio_median": 1.6585033555494257,
+    "coverage": 1.0
+   }
+  },
+  {
+   "N": 400,
+   "sigma": 0.6,
+   "R": 100,
+   "bar_width_median": 0.08346897069578907,
+   "fermi": {
+    "width_ratio_median": 1.3595279252589498,
+    "coverage": 0.99
+   },
+   "mixed": {
+    "width_ratio_median": 1.4394094472553698,
+    "coverage": 0.99
+   }
+  },
+  {
+   "N": 400,
+   "sigma": 1.0,
+   "R": 100,
+   "bar_width_median": 0.1396970059213471,
+   "fermi": {
+    "width_ratio_median": 1.3514551728697042,
+    "coverage": 0.99
+   },
+   "mixed": {
+    "width_ratio_median": 1.4361200560562764,
+    "coverage": 0.98
+   }
+  },
+  {
+   "N": 400,
+   "sigma": 2.0,
+   "R": 100,
+   "bar_width_median": 0.3043594032388468,
+   "fermi": {
+    "width_ratio_median": 1.4004844591292722,
+    "coverage": 0.95
+   },
+   "mixed": {
+    "width_ratio_median": 1.4836006729520486,
+    "coverage": 0.96
+   }
+  }
+ ]
+}

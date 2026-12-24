@@ -1,0 +1,42 @@
+{
+ "part": "B",
+ "sec": 341.6,
+ "results": [
+  {
+   "sigma": 1.0,
+   "N": 200,
+   "R": 2000,
+   "misses": {
+    "fermi": 30,
+    "mixed": 39
+   }
+  },
+  {
+   "sigma": 0.16,
+   "N": 200,
+   "R": 1000,
+   "misses": {
+    "fermi": 0,
+    "mixed": 2
+   }
+  },
+  {
+   "sigma": 0.3,
+   "N": 400,
+   "R": 1000,
+   "misses": {
+    "fermi": 1,
+    "mixed": 11
+   }
+  },
+  {
+   "sigma": 2.0,
+   "N": 400,
+   "R": 1000,
+   "misses": {
+    "fermi": 28,
+    "mixed": 29
+   }
+  }
+ ]
+}

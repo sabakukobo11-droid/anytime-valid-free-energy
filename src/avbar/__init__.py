@@ -11,7 +11,8 @@ Quick start::
 The interval stays valid if it is recomputed after every new pair and sampling stops
 at a data-dependent time.  See ``avbar.core`` for the construction and assumptions.
 """
-from .core import DEFAULT_BETS, Interval, av_bar, av_bar_path, bar_estimate, je
+from .core import DEFAULT_BETS, METHODS, Interval, av_bar, av_bar_path, bar_estimate, je, metropolis_bets
 
-__version__ = "0.1.1"
-__all__ = ["Interval", "av_bar", "av_bar_path", "je", "bar_estimate", "DEFAULT_BETS", "__version__"]
+__version__ = "0.2.0"
+__all__ = ["Interval", "av_bar", "av_bar_path", "je", "bar_estimate", "metropolis_bets", "DEFAULT_BETS", "METHODS",
+           "__version__"]

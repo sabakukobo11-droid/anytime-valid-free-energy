@@ -39,12 +39,28 @@ class TestAgainstPaperCode(unittest.TestCase):
             for n in (20, 200):
                 wf, wr = gaussian_work(rng, diss, n), gaussian_work(rng, diss, n)
                 lo_g, hi_g = self.f.interval_from(*self.f.crossed_bar(wf, wr, grid), grid)
-                ci = avbar.av_bar(wf, wr)
+                ci = avbar.av_bar(wf, wr, method="fermi")
                 # grid points inside the exact interval: endpoints agree to one grid step
                 self.assertLessEqual(ci.lower, lo_g + 1e-9)
                 self.assertGreater(ci.lower, lo_g - 0.01 - 1e-9)
                 self.assertGreaterEqual(ci.upper, hi_g - 1e-9)
                 self.assertLess(ci.upper, hi_g + 0.01 + 1e-9)
+
+    def test_mixed_matches_grid_version(self):
+        spec = importlib.util.spec_from_file_location("d106n", os.path.join(ROOT, "code", "d106n_mixed.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        rng = np.random.default_rng(13)
+        grid = np.arange(-15, 15, 0.002)
+        for sig, n in ((0.16, 200), (1.0, 100), (2.0, 60)):
+            wf = rng.normal(sig ** 2 / 2, sig, n)
+            wr = rng.normal(sig ** 2 / 2, sig, n)
+            lo_g, hi_g = mod.paths(wf, wr, grid, n, look=n)["mixed"][-1]
+            ci = avbar.av_bar(wf, wr)
+            self.assertLessEqual(ci.lower, lo_g + 1e-9)
+            self.assertGreater(ci.lower, lo_g - 0.002 - 1e-9)
+            self.assertGreaterEqual(ci.upper, hi_g - 1e-9)
+            self.assertLess(ci.upper, hi_g + 0.002 + 1e-9)
 
     def test_je_matches_grid_version(self):
         rng = np.random.default_rng(12)
@@ -110,6 +126,31 @@ class TestBehaviour(unittest.TestCase):
                 miss += 1
         self.assertLessEqual(miss, 12)
 
+    def test_coverage_quick_mixed_small_spread(self):
+        # well-overlapping states (work s.d. 0.2): 100 replicates, nominal >= 0.95 (loose check)
+        rng = np.random.default_rng(8)
+        miss = 0
+        for _ in range(100):
+            wf, wr = rng.normal(0.02, 0.2, 200), rng.normal(0.02, 0.2, 200)
+            if not avbar.av_bar(wf, wr).contains(0.0):
+                miss += 1
+        self.assertLessEqual(miss, 12)
+
+    def test_mixed_narrower_for_small_spread(self):
+        rng = np.random.default_rng(9)
+        wf, wr = rng.normal(0.0128, 0.16, 200), rng.normal(0.0128, 0.16, 200)
+        self.assertLess(avbar.av_bar(wf, wr).width, 0.75 * avbar.av_bar(wf, wr, method="fermi").width)
+
+    def test_metropolis_bets_are_predictable(self):
+        # changing pair t must not change bets 1..t (they use earlier pairs only)
+        rng = np.random.default_rng(10)
+        wf, wr = rng.normal(0.5, 1.0, 120), rng.normal(0.5, 1.0, 120)
+        a = avbar.metropolis_bets(wf, wr, 0.05)
+        wf2 = wf.copy(); wf2[60] += 5.0
+        b = avbar.metropolis_bets(wf2, wr, 0.05)
+        np.testing.assert_array_equal(a[:61], b[:61])
+        self.assertTrue(np.all((a >= 0) & (a <= 0.99)))
+
     def test_empty_set_is_flagged(self):
         # data whose first half has dF = -3 and second half dF = +3 (not identically distributed)
         rng = np.random.default_rng(7)
@@ -128,6 +169,8 @@ class TestBehaviour(unittest.TestCase):
             avbar.av_bar([1], [1], alpha=1.5)
         with self.assertRaises(ValueError):
             avbar.av_bar([np.nan], [1])
+        with self.assertRaises(ValueError):
+            avbar.av_bar([1], [1], method="metropolis")
 
 
 if __name__ == "__main__":

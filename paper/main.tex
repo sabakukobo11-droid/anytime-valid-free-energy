@@ -24,10 +24,11 @@ For one-directional data the Jarzynski factor $e^{-\beta(W-\dF_0)}$ is an e-valu
 For paired forward and reverse data the Crooks theorem yields a bounded statistic with mean zero at the true $\dF$, from which a betting martingale gives an anytime-valid version of BAR (AV-BAR).
 No variance assumption or known range of the work is required.
 In simulations of driven harmonic traps, AV-BAR intervals are 1.33--1.46 times as wide as fixed-sample BAR intervals at 200 pairs.
-On public molecular data (benzene hydration, 19 pairs of adjacent alchemical windows) the median ratio is 1.41, but it reaches 1.6--3.5 for windows with small work spread.
+On public molecular data (benzene hydration, 19 pairs of adjacent alchemical windows) the median ratio is 1.47, but it reaches 1.7--3.8 for windows with small work spread.
+We show that, as the spread vanishes, the Metropolis function in place of the Fermi function of BAR gives the largest gain per pair among statistics of this form, about twice that of the Fermi function; a mixture of the two statistics reduces the ratio for these windows to 1.6--2.1, at a cost of 1--7\% in width when the spread is large.
 We test a decision rule that stops as soon as the interval excludes a threshold, with up to 100 inspections.
-With the threshold at the true value, the nominal 95\% BAR interval gives a wrong conclusion in 37--48\% of replicates, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--5\%; AV-BAR uses 1.6--2.8 times as many pairs as BAR.
-On the benzene data, with 10 or 20 inspections, the corresponding rates are 21--24\% for BAR and 0.9--2.7\% for AV-BAR.
+With the threshold at the true value, the nominal 95\% BAR interval gives a wrong conclusion in 37--48\% of replicates, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--4\%; AV-BAR uses 1.7--2.8 times as many pairs as BAR.
+On the benzene data, with 10 or 20 inspections, the corresponding rates are 21--24\% for BAR and 0.9--2.7\% for the two versions of AV-BAR.
 When sampling stops only because the interval has become narrow, standard BAR intervals retain nominal coverage, as expected from classical results on fixed-width sequential intervals.
 AV-BAR is also narrower than recent fixed-sample bounds that assume a known range of the work.
 \end{abstract}
@@ -55,6 +56,7 @@ This work uses the observation that fluctuation theorems provide the required ma
 (i) The Jarzynski factor $E=e^{-\beta(W-\dF)}$ is nonnegative with mean one, which is the definition of an e-value for the null hypothesis $\dF=\dF_0$.
 (ii) From the Crooks theorem we obtain a bounded function of a forward/reverse work pair whose mean is zero at the true $\dF$; this is the identity underlying BAR.
 Betting confidence sequences are well developed for bounded observations~\cite{WaudbySmith2024}, and applying them to this statistic gives an anytime-valid version of BAR.
+(iii) When the work spread is small, as for well-overlapping alchemical states, this version is much wider than BAR; we show that the Metropolis function in place of the Fermi function of BAR then gives the largest gain per pair, and combine the two statistics.
 
 The closest prior work is that of Rajaganapathy, Hua and Salapaka~\cite{RHS2026}, who give finite-sample confidence bounds for the Jarzynski estimator by combining an empirical Bernstein inequality with the Dvoretzky--Kiefer--Wolfowitz inequality.
 Their bounds hold at fixed $N$, use forward work only, and require the work to lie in a known bounded range $[W_{\min},W_{\max}]$.
@@ -146,10 +148,57 @@ $M^+$ is increasing and $M^-$ decreasing in $\dF_0$, which gives the interval pr
 The construction is the betting confidence sequence for a bounded mean~\cite{WaudbySmith2024} applied to the Crooks/BAR statistic.
 The physical input is that $D$ is bounded and has a known mean at the true $\dF$, with no assumption on the tails of the work distribution.
 EA lacks the boundedness: $E^F$ is unbounded, and its heavy upper tail is the source of EA's bias.
-Fixed-grid mixing over $c$ is the simplest valid choice; predictable plug-in fractions are also valid but did not reduce the width in our tests (Sec.~\ref{sec:variants}).
+Fixed-grid mixing over $c$ is the simplest valid choice; predictable plug-in fractions are also valid but did not reduce the width of JE in our tests (Sec.~\ref{sec:variants}). They are used in Sec.~\ref{sec:mixed} for a second statistic.
 As in standard equal-size BAR, equal numbers of forward and reverse trajectories are required; a weighted version for unequal sizes is left for future work.
 Any pairing that does not depend on the work values (for instance, by order of collection) is valid, and stopping is permitted after any complete pair.
 Mathematically, only (A2) and (A3) enter the proofs; (A1) is the physical condition under which (A3) holds.
+
+\subsection{Small work spread: a Metropolis statistic and mixed AV-BAR}
+\label{sec:mixed}
+
+The lemma holds with $f$ replaced by any bounded, nonnegative $g$ that satisfies the detailed-balance relation $g(z)=e^{-z}g(-z)$; the proof is the same.
+The Fermi function used by BAR gives the estimator with the lowest asymptotic variance~\cite{Shirts2003}; another function with this property is the Metropolis function $m(z)=\min(1,e^{-z})$.
+For betting, a different property matters.
+Write $D^g_i(\dF_0)=g(W_{F,i}-\dF_0)-g(W_{R,i}+\dF_0)$.
+Detailed balance gives $g(z)\le e^{-z}\sup g$, so $\inf g=0$ and $D^g_i$ can take values arbitrarily close to $\pm\sup g$; a bet $\lambda$ keeps $1+\lambda D^g_i\ge0$ for every work distribution only if $|\lambda|\le1/\sup g$.
+
+\emph{Proposition.}
+Let the work spread vanish, $W_F=\dF$ and $W_R=-\dF$, and let $\delta=\dF_0-\dF\ne0$.
+With the largest admissible bet, $|\lambda|=1/\sup g$, of the appropriate sign, the log-wealth gained per pair at $\dF_0$ is $\Gamma_g(\delta)=\ln\bigl(1+|g(-\delta)(1-e^{-\delta})|/\sup g\bigr)\le\ln\bigl(2-e^{-|\delta|}\bigr)$, with equality for all $\delta$ when $g$ is proportional to $m$.
+For $g=f$, $\Gamma_f(\delta)=\ln\bigl(1+\tanh(|\delta|/2)\bigr)$.
+
+\emph{Proof.}
+$D^g=g(-\delta)-g(\delta)=g(-\delta)(1-e^{-\delta})$ by detailed balance.
+For $\delta>0$, $g(-\delta)\le\sup g$, with equality for $m$.
+For $\delta<0$, $|D^g|=g(|\delta|)\,(1-e^{-|\delta|})\,e^{|\delta|}$ and $g(|\delta|)\le e^{-|\delta|}\sup g$, with equality for $m$.
+For $f$, $f(-\delta)(1-e^{-\delta})=\tanh(\delta/2)$ and $\sup f=1$. $\square$
+
+For small $|\delta|$, $\Gamma_m\approx|\delta|$ and $\Gamma_f\approx|\delta|/2$.
+When the work spread is small, the betting fractions are near their bound, the number of pairs needed to reject a candidate at distance $|\delta|$ is roughly inversely proportional to $\Gamma(\delta)$, and the width shrinks as $1/t$; for the same bets the Metropolis statistic then gives about half the width of the Fermi statistic.
+When the spread is large, the bound on the bet is not reached and the lower variance of the Fermi statistic matters.
+We therefore combine the two.
+Let $E_i(\dF_0)=m(W_{F,i}-\dF_0)-m(W_{R,i}+\dF_0)\in[-1,1]$ and
+\begin{equation}
+N^\pm_t(\dF_0)=\prod_{i\le t}\bigl[1\pm\lambda_iE_i(\dF_0)\bigr],
+\end{equation}
+with a bet of the predictable plug-in form of Ref.~\cite{WaudbySmith2024} (their empirical-Bernstein version)
+\begin{equation}
+\lambda_i=\min\Bigl(0.99,\ \sqrt{\frac{2\ln(2/\alpha)}{v_{i-1}\,i\ln(1+i)}}\Bigr),
+\end{equation}
+where $v_{i-1}=\bigl[\tfrac14+\sum_{j<i}(E_j(\hat F_j)-\bar E_{i-1})^2\bigr]/i$, $\hat F_j$ is the BAR estimate available after pair $j$ (computed from pairs $1,\dots,j$ after each of the first 20 pairs, and from pairs $1,\dots,20k$ for $20k\le j<20(k+1)$ thereafter), and $\bar E_{i-1}$ is the mean of the $E_j(\hat F_j)$, $j<i$.
+The bet $\lambda_i\in[0,0.99]$ uses pairs $1,\dots,i-1$ only and does not depend on $\dF_0$.
+Mixed AV-BAR uses $\tfrac12(M^\pm_t+N^\pm_t)$ in place of $M^\pm_t$ in Eq.~\eqref{eq:cs}.
+
+\begin{theorem}
+Under (A1)--(A3) with paired samples, mixed AV-BAR satisfies $P(\forall t\ge1:\ \dF\in C_t)\ge1-\alpha$, and each $C_t$ is an interval.
+\end{theorem}
+\begin{proof}
+At $\dF_0=\dF$, $\E[E_i(\dF)]=0$ by the lemma with $g=m$, and $\lambda_i$ is determined by earlier pairs, so $N^\pm_t$ are nonnegative martingales starting at one; so are the averages $\tfrac12(M^\pm_t+N^\pm_t)$, and Ville's inequality applies as before.
+Since $m$ is nonincreasing, $E_i$ is nondecreasing in $\dF_0$, and $\lambda_i\ge0$ does not depend on $\dF_0$; hence $N^+$ is nondecreasing and $N^-$ nonincreasing in $\dF_0$, as are $M^\pm$.
+\end{proof}
+
+The monotonicity is the reason for a bet that does not depend on $\dF_0$: with bets fitted separately for each candidate (aGRAPA-type), the wealth need not be monotone in $\dF_0$, and the confidence set need not be an interval.
+The endpoints of mixed AV-BAR are found by bisection.
 
 %=====================================================================
 \section{Numerical experiments}
@@ -164,6 +213,8 @@ Gaussian work is a favorable case for BAR; work distributions with heavier tails
 EA is then dominated by rare trajectories with $W<0$.
 
 For each condition we draw $N=200$ forward and $N=200$ reverse work values, at nominal level $0.95$ ($\alpha=0.05$), with $K=25$ equally spaced betting fractions $c\in[0.02,0.98]$ and a $\dF_0$ grid of step $0.01$, which sets the resolution of the reported interval endpoints.
+The accepted grid points lie inside the exact interval, so grid-based widths are underestimated by at most two grid steps and grid-based coverage can only be lower than the exact coverage; this applies to Tables~\ref{tab:hard}--\ref{tab:rhs} and Fig.~\ref{fig:width}. In Table~\ref{tab:stop} the grid also affects when the width rule stops AV-BAR, which may stop slightly earlier than with exact endpoints.
+The threshold decisions (Table~\ref{tab:decision}) and Secs.~\ref{sec:benzene}--\ref{sec:mixedres} use exact endpoints (bisection) or, equivalently, test whether the threshold itself is rejected.
 JE, AV-BAR, and EA are evaluated on $R=200$ replicates (EA peeking coverage on the first 100); EA uses percentile bootstrap intervals (200 resamples, forward data only).
 The entries of one table can come from separate runs with different random seeds (AV-BAR, JE/EA, and BAR in Table~\ref{tab:hard}; JE in Table~\ref{tab:rhs}), which explains small differences between tables.
 The BAR reference is evaluated on $R=1000$ independent replicates with percentile bootstrap intervals from 1000 resamples, forward and reverse work being resampled independently.
@@ -313,22 +364,22 @@ With $\theta=\dF\pm w/2$ and $\dF\pm w$ we record the number of pairs needed to 
 \begin{tabular}{llcccc}
  & & & wrong & \multicolumn{2}{c}{pairs}\\
 condition & $w$ & method & $\theta=\dF$ & $w/2$ & $w$\\ \hline
-drag, 1 & 0.25 & AV-BAR & 0.048 & 554--556 & 145--161\\
+drag, 1 & 0.25 & AV-BAR & 0.036 & 594--607 & 155--161\\
  &  & BAR & 0.368 & 228--238 & 75--83\\
  &  & Pocock & 0.066 & 519--536 & 146--155\\
  &  & OBF & 0.030 & 826--853 & 420--422\\
  &  & Bonferroni & 0.010 & 792--817 & 207--217\\ \hline
-drag, 3 & 0.5 & AV-BAR & 0.038 & 576--604 & 156--160\\
+drag, 3 & 0.5 & AV-BAR & 0.032 & 576--657 & 156--165\\
  &  & BAR & 0.398 & 226--250 & 76--80\\
  &  & Pocock & 0.074 & 511--569 & 140--147\\
  &  & OBF & 0.066 & 809--855 & 408--428\\
  &  & Bonferroni & 0.010 & 761--831 & 203--215\\ \hline
-drag, 6 & 1.0 & AV-BAR & 0.030 & 483--507 & 154--155\\
+drag, 6 & 1.0 & AV-BAR & 0.030 & 501--507 & 154--157\\
  &  & BAR & 0.482 & 179--180 & 60--64\\
  &  & Pocock & 0.120 & 397--409 & 110--113\\
  &  & OBF & 0.054 & 747--759 & 379--380\\
  &  & Bonferroni & 0.048 & 615--632 & 159--167\\ \hline
-$k\,1{\to}100$ & 0.4 & AV-BAR & 0.034 & 415--491 & 110--143\\
+$k\,1{\to}100$ & 0.4 & AV-BAR & 0.030 & 455--491 & 115--143\\
  &  & BAR & 0.378 & 179--218 & 67--69\\
  &  & Pocock & 0.062 & 389--458 & 118--129\\
  &  & OBF & 0.044 & 734--748 & 366--382\\
@@ -337,14 +388,15 @@ $k\,1{\to}100$ & 0.4 & AV-BAR & 0.034 & 415--491 & 110--143\\
 \end{ruledtabular}
 \end{table}
 
-With the threshold at the true value, BAR reaches a wrong conclusion in 37--48\% of replicates (95\% Wilson interval for dissipation 1: 0.33--0.41), and AV-BAR in 3.0--4.8\% (dissipation 1: 0.03--0.07) (Table~\ref{tab:decision}).
+With the threshold at the true value, BAR reaches a wrong conclusion in 37--48\% of replicates (95\% Wilson interval for dissipation 1: 0.33--0.41), and AV-BAR in 3.0--3.6\% (dissipation 1: 0.023--0.056) (Table~\ref{tab:decision}).
+(The AV-BAR entries of this table are computed by testing whether $\theta$ itself is rejected; version~1.3 of this work evaluated them on the $\dF_0$ grid, which counted some intervals whose exact end lay within one grid step beyond $\theta$ as excluding it and gave 3.0--4.8\% and slightly fewer pairs.)
 The group-sequential intervals are designed for exactly these 100 inspections.
 The Pocock interval nevertheless exceeds the nominal rate in all four conditions (6.2--12.0\%; 95\% Wilson interval 0.094--0.151 at dissipation 6).
 Its wrong conclusions are reached early (median 40--260 pairs), where the normal approximation to the BAR estimator is least accurate; we have not isolated this cause further.
 The O'Brien--Fleming interval, which is wide at early inspections, gives 3.0--6.6\%, and Bonferroni 1.0--4.8\%.
 With the threshold displaced by $w/2$ or $w$, all methods reach the correct conclusion in at least 96\% of replicates; conclusions in the wrong direction occur in 0--3.4\% of replicates for BAR, up to 1.0\% for Pocock, and at most 0.4\% for the others.
-On average AV-BAR needs 1.6--2.8 times as many pairs as BAR.
-Pocock needs between 28\% fewer and 10\% more pairs than AV-BAR, with the excess error rate noted above; O'Brien--Fleming and Bonferroni need more, O'Brien--Fleming 2.5--3.0 times as many when $|\theta-\dF|=w$.
+On average AV-BAR needs 1.7--2.8 times as many pairs as BAR.
+Pocock needs between 29\% fewer and 12\% more pairs than AV-BAR, with the excess error rate noted above; O'Brien--Fleming and Bonferroni need more, O'Brien--Fleming 2.4--3.3 times as many when $|\theta-\dF|=w$.
 The additional pairs relative to BAR are what keeps the error rate below $\alpha$ for any number of inspections, including inspections after only a few pairs.
 
 \subsection{Molecular data: benzene hydration}
@@ -358,34 +410,69 @@ Over the 19 window pairs the standard deviation of $W_F$ ranges from 0.16 to 0.9
 Each series is cut into consecutive non-overlapping blocks of $L$ pairs, and each block is one replicate ($L=200$: 220 replicates; $L=400$: 110 replicates).
 Because the true $\dF$ is unknown, the reference value for a replicate is the BAR estimate from the remaining data of the same window pair, which shares no samples with the replicate; its own uncertainty is not accounted for.
 The threshold rule of Sec.~\ref{sec:stop} is applied with inspections every 20 pairs up to $L$; Bonferroni uses level $\alpha/(L/20)$.
+AV-BAR endpoints are computed exactly (bisection); version~1.3 of this work used a $\dF_0$ grid of step 0.01, which is coarse compared with the BAR widths of 0.02--0.03 in the narrowest window pairs and underestimated the AV-BAR widths there.
 
 \begin{table}[t]
-\caption{Benzene hydration data, threshold decisions with inspections every 20 pairs up to $L$ (19 adjacent window pairs; 220 replicates for $L=200$, 110 for $L=400$). Wrong: fraction of replicates with any conclusion when $\theta$ equals the reference value (95\% Wilson interval). Correct and pairs: fraction of correct conclusions and mean number of pairs (undecided replicates counted at $L$) when $\theta$ is displaced by $2\delta$ below and above, $\delta$ being the median half-width of the fixed-$L$ BAR interval for that window pair.}
+\caption{Benzene hydration data, threshold decisions with inspections every 20 pairs up to $L$ (19 adjacent window pairs; 220 replicates for $L=200$, 110 for $L=400$). Wrong: fraction of replicates with any conclusion when $\theta$ equals the reference value (95\% Wilson interval). Correct and pairs: fraction of correct conclusions and mean number of pairs (undecided replicates counted at $L$) when $\theta$ is displaced by $2\delta$ below and above, $\delta$ being the median half-width of the fixed-$L$ BAR interval for that window pair. Mixed: mixed AV-BAR (Sec.~\ref{sec:mixed}).}
 \label{tab:benzene}
 \begin{ruledtabular}
 \begin{tabular}{llccc}
 $L$ & method & wrong, $\theta=$ ref. & correct, $\pm2\delta$ & pairs, $\pm2\delta$\\ \hline
-200 & AV-BAR & 0.009 (0.002--0.033) & 0.77--0.82 & 141--142\\
+200 & AV-BAR & 0.009 (0.002--0.033) & 0.72--0.80 & 145--147\\
+ & Mixed & 0.023 (0.010--0.052) & 0.79--0.80 & 134--139\\
  & BAR & 0.214 (0.165--0.272) & 0.98--0.99 & 67\\
  & Bonferroni & 0.041 (0.022--0.076) & 0.90--0.91 & 108--110\\ \hline
-400 & AV-BAR & 0.027 (0.009--0.077) & 0.85--0.93 & 228--249\\
+400 & AV-BAR & 0.018 (0.005--0.064) & 0.83--0.84 & 243--260\\
+ & Mixed & 0.027 (0.009--0.077) & 0.80--0.85 & 235--259\\
  & BAR & 0.236 (0.167--0.324) & 0.99--1.00 & 101--116\\
  & Bonferroni & 0.018 (0.005--0.064) & 0.86 & 222--233\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
-With the threshold at the reference value, BAR reaches a wrong conclusion in 21--24\% of replicates and AV-BAR in 0.9--2.7\% (Table~\ref{tab:benzene}).
+With the threshold at the reference value, BAR reaches a wrong conclusion in 21--24\% of replicates, AV-BAR in 0.9--1.8\%, and mixed AV-BAR in 2.3--2.7\% (Table~\ref{tab:benzene}).
 The BAR rate is lower than in the model systems, consistent with the smaller number of inspections (10 or 20 instead of 100).
 With this few inspections, fixed in advance, the Bonferroni interval also stays below the nominal rate and needs at most as many pairs as AV-BAR.
-With the threshold displaced by $2\delta$, AV-BAR needs about twice as many pairs as BAR on average and leaves 7--23\% of replicates undecided at $L$, compared with at most 2.3\% for BAR; no method reached a conclusion in the wrong direction.
-At the fixed size $L$, the coverage of the reference value is 0.936 and 0.955 for BAR and 0.991 and 0.973 for AV-BAR ($L=200$ and 400).
+With the threshold displaced by $2\delta$, AV-BAR needs 2.2--2.4 times as many pairs as BAR on average and leaves 16--28\% of replicates undecided at $L$, compared with at most 2.3\% for BAR; no method reached a conclusion in the wrong direction.
+At the fixed size $L$, the coverage of the reference value is 0.936 and 0.955 for BAR, 0.991 and 0.982 for AV-BAR, and 0.977 and 0.973 for mixed AV-BAR ($L=200$ and 400).
+Shuffling the samples within each window (five shuffles), which removes any remaining time correlation, gave 1--7 misses of the reference for the two AV-BAR variants (out of 220 or 110 replicates), comparable to the 2--5 misses in time order.
 
 The width ratio depends on the spread of the work.
-At $L=200$ the median AV-BAR width is 1.28--1.46 times the BAR width for the 13 window pairs with a work standard deviation of at least 0.58 (median over all pairs 1.41), but 1.59--3.48 times for the six pairs with standard deviations of 0.16--0.48, where the AV-BAR width stays at 0.105--0.14 while the BAR width falls to 0.03--0.09.
-At $L=400$ the ratio for the narrowest pair drops from 3.48 to 2.36 (AV-BAR width 0.05, five steps of the $\dF_0$ grid; BAR width 0.021).
-When the work spread is small, $D_i$ is concentrated near zero, and since the betting fractions are bounded by one, the log-wealth gained per pair is at most of order $|\dF_0-\dF|$; the AV-BAR width then shrinks roughly as $1/t$ rather than as $\sigma/\sqrt t$, and exceeds the BAR width until $t$ is large.
+At $L=200$ the median AV-BAR width is 1.35--1.54 times the BAR width for the 13 window pairs with a work standard deviation of at least 0.58 (median over all pairs 1.47), but 1.72--3.79 times for the six pairs with standard deviations of 0.16--0.48, where the AV-BAR width stays at 0.11--0.15 while the BAR width falls to 0.03--0.09.
+At $L=400$ the ratio for the narrowest pair is 2.73 (AV-BAR width 0.059; BAR width 0.021).
+This is the regime of the Proposition in Sec.~\ref{sec:mixed}: when the work spread is small, $D_i$ is concentrated near zero, the betting fractions are near their bound, and the AV-BAR width shrinks roughly as $1/t$ rather than as $\sigma/\sqrt t$.
 Alchemical windows are usually spaced to give good overlap, which is the regime in which this excess is largest.
+Mixed AV-BAR reduces the ratio for the six narrow pairs to 1.62--2.11 at $L=200$ (1.98 for the narrowest pair at $L=400$) and changes it to 1.40--1.57 for the other 13 (median over all pairs 1.53).
+
+\subsection{Mixed AV-BAR}
+\label{sec:mixedres}
+
+Table~\ref{tab:mixed} compares the width of AV-BAR and mixed AV-BAR (Sec.~\ref{sec:mixed}) with the fixed-$N$ asymptotic BAR interval for Gaussian work satisfying (A3), $W_F,W_R\sim\mathcal N(\sigma^2/2,\sigma^2)$ with $\dF=0$, over a range of spreads $\sigma$ that includes the benzene window pairs, and for the four model systems of Sec.~\ref{sec:stop}.
+For $\sigma\le0.16$ mixed AV-BAR is 1.4--2.2 times narrower than AV-BAR; for $\sigma\ge0.6$ and in the model systems it is 1--7\% wider, the price of splitting the wealth between the two statistics.
+In separate runs with more replicates the fraction of replicates in which $\dF$ was excluded at some $t$ was 0.020 (2000 replicates, $\sigma=1$, $N=200$), 0.002 and 0.011 (1000 each, $\sigma=0.16$, $N=200$ and $\sigma=0.3$, $N=400$), and 0.029 ($\sigma=2$, $N=400$), compared with 0.015, 0, 0.001, and 0.028 for AV-BAR.
+
+\begin{table}[t]
+\caption{Median width relative to the median fixed-$N$ asymptotic BAR width, AV-BAR / mixed AV-BAR, exact endpoints. Gaussian work with spread $\sigma$ ($\dF=0$) at $N=200$ and 400 pairs, and the model systems at $N=200$; 100 replicates each. Coverage of $\dF$ at every $t\le N$ was 0.94--1.00 for both methods in every row.}
+\label{tab:mixed}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+ & $N=200$ & $N=400$\\ \hline
+$\sigma=0.1$ & 5.66 / 2.59 & 4.05 / 2.17\\
+$\sigma=0.16$ & 3.66 / 2.03 & 2.67 / 1.89\\
+$\sigma=0.3$ & 2.17 / 1.76 & 1.70 / 1.66\\
+$\sigma=0.6$ & 1.51 / 1.54 & 1.36 / 1.44\\
+$\sigma=1$ & 1.38 / 1.42 & 1.35 / 1.44\\
+$\sigma=2$ & 1.37 / 1.46 & 1.40 / 1.48\\ \hline
+drag, 1 & 1.37 / 1.43 & \\
+drag, 3 & 1.39 / 1.46 & \\
+drag, 6 & 1.47 / 1.49 & \\
+$k\,1{\to}100$ & 1.32 / 1.38 & \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The improvement is limited by the same mechanism that it addresses.
+For $\sigma=0.1$ the ratio remains 2.6 at 200 pairs: the Proposition improves the constant of the $1/t$ regime by a factor of two but does not remove the regime.
 
 \subsection{Variants that did not help}
 \label{sec:variants}
@@ -401,7 +488,7 @@ The reduction in width relative to JE came from the bounded Crooks statistic, no
 AV-BAR can be used in BAR workflows that collect forward and reverse work in equal numbers.
 In our tests its advantage over a fixed-sample BAR interval did not lie in coverage at a fixed or width-determined sample size, where standard BAR performed close to its nominal level.
 It lies in procedures in which the running estimate influences what is concluded or when sampling ends: the interval may be inspected after every pair and a conclusion drawn at any time, with the error rate bounded by $\alpha$.
-The price is a width 1.33--1.46 times that of BAR at 200 pairs in the model systems and on most benzene window pairs, larger (up to 3.5 times) for window pairs with small work spread, and correspondingly more samples for a given precision or decision.
+The price is a width 1.33--1.46 times that of BAR at 200 pairs in the model systems and 1.35--1.54 times on most benzene window pairs, larger (up to 3.8 times) for window pairs with small work spread, where mixed AV-BAR reduces it to at most 2.1, and correspondingly more samples for a given precision or decision.
 Group-sequential intervals are designed for an inspection schedule fixed in advance and can be as narrow or narrower, but their error control rests on the normal approximation; in our threshold experiment the Pocock interval exceeded the nominal error rate (6--12\%).
 AV-BAR is intended for cases in which the schedule cannot be fixed in advance, or in which a guarantee that does not rely on asymptotic normality is wanted.
 This includes rules that depend on the running estimate, such as sampling until the estimate stops changing~\cite{Mey2020}: with AV-BAR the stated error rate still holds under assumptions (A1)--(A3), whereas a fixed-sample interval offers no such guarantee.
@@ -410,16 +497,17 @@ JE serves one-directional data, such as pulling experiments without reverse prot
 \emph{Limitations.}
 Besides two exactly controllable model systems we have tested one molecular data set, with a reference estimate in place of the true $\dF$ and replicates cut from a single trajectory per window; larger benchmarks and finite-time switching protocols remain to be tested.
 For windows with small work spread AV-BAR is considerably wider than BAR at a few hundred pairs (Sec.~\ref{sec:benzene}), because the betting fractions cannot exceed one; well-overlapping alchemical windows are in this regime.
+Mixed AV-BAR halves the excess in the limit of vanishing spread, but a ratio of about 2 remains for the narrowest benzene window pairs at 200 pairs, and it is slightly wider than AV-BAR when the spread is large.
 With a small number of inspections fixed in advance, a Bonferroni-corrected BAR interval also kept the wrong-conclusion rate below the nominal level on the benzene data (1.8--4.1\%), with no more pairs than AV-BAR.
 Assumptions (A1)--(A3) are required: correlated trajectories, nonequilibrium initial states, or imperfect protocols invalidate the guarantee.
 AV-BAR as presented requires equal forward and reverse sample sizes.
 The width ratio has been characterized only up to 2000 pairs (Fig.~\ref{fig:width}), and the stopping experiments use a single inspection interval of 20 pairs.
 The threshold-decision experiment places the threshold at or near the true value, where the difference between the methods is largest; for thresholds far from $\dF$ all methods conclude quickly and correctly.
 
-\emph{Future work} includes a weighted AV-BAR for unequal sample sizes and multistate (MBAR-type) estimators, larger molecular benchmarks, statistics or betting schemes that adapt to a small spread of $D_i$, and tighter mixtures such as conjugate-mixture or empirical-Bernstein betting.
+\emph{Future work} includes a weighted AV-BAR for unequal sample sizes and multistate (MBAR-type) estimators, larger molecular benchmarks, further narrowing of the intervals at small work spread, and tighter mixtures such as conjugate-mixture or empirical-Bernstein betting.
 
 \emph{Code availability.}
-Scripts and outputs reproducing all results, and a Python package implementing AV-BAR and JE, are available at \url{https://github.com/sabakukobo11-droid/anytime-valid-free-energy} and archived at Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25069554}{10.5281/zenodo.25069554}.
+Scripts and outputs reproducing all results, and a Python package implementing AV-BAR (mixed AV-BAR by default from package version 0.2.0) and JE, are available at \url{https://github.com/sabakukobo11-droid/anytime-valid-free-energy} and archived at Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25069554}{10.5281/zenodo.25069554}.
 
 \begin{acknowledgments}
 The derivations, simulation code, numerical experiments, and manuscript text were produced with substantial assistance from an AI system (Claude, Anthropic). The author directed the work, decided which results to report, and takes responsibility for the content. All code and data needed to reproduce the results are publicly available.

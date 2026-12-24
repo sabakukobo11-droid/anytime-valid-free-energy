@@ -14,7 +14,19 @@ Two constructions are provided.
     which satisfies P(dF in C_t for all t) >= 1 - alpha (Ville's inequality, alpha/2 per side).
     D_i(x) is increasing in x, so max_s M+_s is increasing and max_s M-_s decreasing in x;
     C_t is therefore an interval (lower, upper), and its ends are found by bisection
-    (no grid is needed).
+    (no grid is needed).  This is ``method="fermi"`` (versions <= 0.1.1).
+
+    ``method="mixed"`` (default from 0.2.0) adds a second statistic built on the Metropolis
+    function m(z) = min(1, e^-z), which also satisfies m(z) = e^-z m(-z), so that
+    E_i(x) = m(W_F,i - x) - m(W_R,i + x) has mean zero at x = dF.  When the work values
+    are tightly spread, E gives about twice the log-wealth gain per pair of D, the largest
+    possible for statistics of this form.  Its bets lam_i in [0, 0.99] use only pairs
+    1..i-1 and do not depend on x (predictable plug-in of Waudby-Smith and Ramdas), so
+    N+_t(x) = prod (1 + lam_i E_i(x)) is increasing and N-_t(x) decreasing in x.  Each side
+    uses the average (M+_t + N+_t)/2 (resp. (M-_t + N-_t)/2), which is again a nonnegative
+    martingale at dF and monotone in x; the confidence set is an interval with the same
+    guarantee.  It is much narrower than ``"fermi"`` when the work spread is small
+    (well-overlapping states) and a few per cent wider when it is large.
 
 ``je``  (Jarzynski e-values)
     E_F,i(x) = exp(-(W_F,i - x)) has mean one at x = dF (Jarzynski equality); likewise
@@ -37,9 +49,12 @@ from dataclasses import dataclass
 
 import numpy as np
 
-__all__ = ["Interval", "av_bar", "av_bar_path", "je", "bar_estimate", "DEFAULT_BETS"]
+__all__ = ["Interval", "av_bar", "av_bar_path", "je", "bar_estimate", "metropolis_bets", "DEFAULT_BETS", "METHODS"]
 
 DEFAULT_BETS = np.linspace(0.02, 0.98, 25)
+METHODS = ("mixed", "fermi")
+_LAM_MAX = 0.99      # largest Metropolis bet
+_LAM_UPDATE = 20     # pairs between updates of the centre used for the bet size
 
 
 @dataclass(frozen=True)
@@ -73,6 +88,47 @@ class Interval:
 
 def _fermi(z):
     return 0.5 * (1.0 - np.tanh(np.asarray(z, float) / 2.0))
+
+
+def _metropolis(z):
+    return np.exp(-np.maximum(np.asarray(z, float), 0.0))
+
+
+def _bar_root(wf, wr):
+    lo, hi = -50.0 + min(wf.min(), -wr.max()), 50.0 + max(wf.max(), -wr.min())
+    for _ in range(200):
+        m = 0.5 * (lo + hi)
+        if _fermi(wf - m).sum() - _fermi(wr + m).sum() > 0:
+            hi = m
+        else:
+            lo = m
+        if hi - lo < 1e-12:
+            break
+    return 0.5 * (lo + hi)
+
+
+def metropolis_bets(wf, wr, alpha):
+    """Predictable bets for the Metropolis statistic (work in kT).
+
+    lam_t = min(0.99, sqrt(2 log(2/alpha) / (v_{t-1} t log(1 + t)))), where v_{t-1} is a
+    running variance of E_i at the BAR estimate from pairs 1..i (updated after each of the
+    first 20 pairs, then every 20 pairs).  lam_t uses pairs 1..t-1 only and does not depend on the candidate dF.
+    """
+    n = wf.size
+    lam = np.empty(n)
+    lvl = np.log(2.0 / alpha)
+    xhat, s, ss = 0.0, 0.0, 0.0
+    for t in range(n):
+        k = t + 1
+        mean = s / t if t else 0.0
+        v = (0.25 + ss - s * mean) / k
+        lam[t] = min(_LAM_MAX, np.sqrt(2.0 * lvl / (v * k * np.log1p(k))))
+        if t < _LAM_UPDATE or (t + 1) % _LAM_UPDATE == 0:   # centre from pairs 1..t+1
+            xhat = _bar_root(wf[:t + 1], wr[:t + 1])
+        e = _metropolis(wf[t] - xhat) - _metropolis(wr[t] + xhat)
+        s += e
+        ss += e * e
+    return lam
 
 
 def _as_work(w, kT):
@@ -158,27 +214,21 @@ def _root(fn, level, increasing, start, iters=60, tol=1e-9):
 def bar_estimate(w_forward, w_reverse, kT=1.0):
     """Equal-size BAR point estimate of dF (root of sum f(W_F - x) = sum f(W_R + x))."""
     wf, wr = _as_work(w_forward, kT), _as_work(w_reverse, kT)
-    lo, hi = -50.0 + min(wf.min(), -wr.max()), 50.0 + max(wf.max(), -wr.min())
-    for _ in range(200):
-        m = 0.5 * (lo + hi)
-        if _fermi(wf - m).sum() - _fermi(wr + m).sum() > 0:
-            hi = m
-        else:
-            lo = m
-        if hi - lo < 1e-12:
-            break
-    return float(0.5 * (lo + hi) * kT)
+    return float(_bar_root(wf, wr) * kT)
 
 
-def av_bar(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS) -> Interval:
+def av_bar(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, method="mixed") -> Interval:
     """Anytime-valid BAR interval after all pairs given.
 
     ``w_forward[i]`` and ``w_reverse[i]`` form pair i; any pairing that does not depend on
     the work values (e.g. order of collection) is valid.  The interval is valid
     simultaneously for every prefix of the data, so it may be recomputed as data arrive
-    and sampling may stop at any time.
+    and sampling may stop at any time.  ``method`` is ``"mixed"`` (default) or ``"fermi"``
+    (the construction of versions <= 0.1.1); see the module docstring.
     """
     bets = _check(alpha, bets)
+    if method not in METHODS:
+        raise ValueError(f"method must be one of {METHODS}")
     wf, wr = _as_work(w_forward, kT), _as_work(w_reverse, kT)
     if wf.size != wr.size:
         raise ValueError("av_bar needs equal numbers of forward and reverse work values")
@@ -188,15 +238,33 @@ def av_bar(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS) -> Inter
     def d(x):
         return _fermi(wf - x) - _fermi(wr + x)
 
-    up = lambda x: _max_log_mixture(lambda y: np.log1p(c * d(y)[None, :]), x, bets)   # noqa: E731
-    dn = lambda x: _max_log_mixture(lambda y: np.log1p(-c * d(y)[None, :]), x, bets)  # noqa: E731
+    if method == "fermi":
+        up = lambda x: _max_log_mixture(lambda y: np.log1p(c * d(y)[None, :]), x, bets)   # noqa: E731
+        dn = lambda x: _max_log_mixture(lambda y: np.log1p(-c * d(y)[None, :]), x, bets)  # noqa: E731
+    else:
+        lam = metropolis_bets(wf, wr, alpha)
+
+        def side(x, sgn):
+            with np.errstate(over="ignore", invalid="ignore"):
+                lt = np.log1p(sgn * c * d(x)[None, :])
+                le = np.log1p(sgn * lam * (_metropolis(wf - x) - _metropolis(wr + x)))
+            if np.isnan(lt).any() or np.isposinf(lt).any() or np.isnan(le).any():
+                return float("inf")
+            cum = np.cumsum(lt, axis=1)
+            top = cum.max(axis=0)
+            mix_f = top + np.log(np.mean(np.exp(cum - top), axis=0))
+            mix = np.logaddexp(mix_f, np.cumsum(le)) - np.log(2.0)
+            return float(mix.max())
+
+        up = lambda x: side(x, 1.0)    # noqa: E731
+        dn = lambda x: side(x, -1.0)   # noqa: E731
     start = bar_estimate(wf, wr)
     upper = _root(up, level, increasing=True, start=start)
     lower = _root(dn, level, increasing=False, start=start)
     return _finish(lower * kT, upper * kT, wf.size, alpha)
 
 
-def av_bar_path(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, every=1):
+def av_bar_path(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, every=1, method="mixed"):
     """AV-BAR intervals after every ``every`` pairs; returns a list of Interval.
 
     Cost grows quadratically with the number of inspections times the data length; use
@@ -208,7 +276,7 @@ def av_bar_path(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, eve
     ns = list(range(every, wf.size + 1, every))
     if not ns or ns[-1] != wf.size:
         ns.append(wf.size)
-    return [av_bar(wf[:n], wr[:n], alpha=alpha, kT=kT, bets=bets) for n in ns]
+    return [av_bar(wf[:n], wr[:n], alpha=alpha, kT=kT, bets=bets, method=method) for n in ns]
 
 
 def je(w_forward, w_reverse=None, alpha=0.05, kT=1.0, bets=DEFAULT_BETS) -> Interval:

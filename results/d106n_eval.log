@@ -1,0 +1,90 @@
+{"N": 200, "sigma": 0.1, "R": 100, "bar_width_median": 0.019619179456149993, "fermi": {"width_ratio_median": 5.6604989427113654, "coverage": 1.0}, "mixed": {"width_ratio_median": 2.59049376616952, "coverage": 1.0}}
+{"N": 200, "sigma": 0.16, "R": 100, "bar_width_median": 0.03121146275213218, "fermi": {"width_ratio_median": 3.6569473303570654, "coverage": 1.0}, "mixed": {"width_ratio_median": 2.033827300410064, "coverage": 1.0}}
+{"N": 200, "sigma": 0.3, "R": 100, "bar_width_median": 0.05807130083852502, "fermi": {"width_ratio_median": 2.16852774572737, "coverage": 1.0}, "mixed": {"width_ratio_median": 1.7613401684623, "coverage": 0.98}}
+{"N": 200, "sigma": 0.6, "R": 100, "bar_width_median": 0.11684015760527296, "fermi": {"width_ratio_median": 1.5060066365893292, "coverage": 0.98}, "mixed": {"width_ratio_median": 1.538584940209705, "coverage": 0.99}}
+{"N": 200, "sigma": 1.0, "R": 100, "bar_width_median": 0.19887820765960945, "fermi": {"width_ratio_median": 1.3766703759545882, "coverage": 0.96}, "mixed": {"width_ratio_median": 1.4179534076263463, "coverage": 0.94}}
+{"N": 200, "sigma": 2.0, "R": 100, "bar_width_median": 0.42633033958794014, "fermi": {"width_ratio_median": 1.3701102138566599, "coverage": 0.98}, "mixed": {"width_ratio_median": 1.4601701633857584, "coverage": 0.98}}
+{"N": 400, "sigma": 0.1, "R": 100, "bar_width_median": 0.013829566227585617, "fermi": {"width_ratio_median": 4.054458276035183, "coverage": 1.0}, "mixed": {"width_ratio_median": 2.167512249883197, "coverage": 1.0}}
+{"N": 400, "sigma": 0.16, "R": 100, "bar_width_median": 0.022103907499714887, "fermi": {"width_ratio_median": 2.66806718648614, "coverage": 1.0}, "mixed": {"width_ratio_median": 1.893278560016538, "coverage": 1.0}}
+{"N": 400, "sigma": 0.3, "R": 100, "bar_width_median": 0.041423320972438435, "fermi": {"width_ratio_median": 1.7046851916639727, "coverage": 1.0}, "mixed": {"width_ratio_median": 1.6585033555494257, "coverage": 1.0}}
+{"N": 400, "sigma": 0.6, "R": 100, "bar_width_median": 0.08346897069578907, "fermi": {"width_ratio_median": 1.3595279252589498, "coverage": 0.99}, "mixed": {"width_ratio_median": 1.4394094472553698, "coverage": 0.99}}
+{"N": 400, "sigma": 1.0, "R": 100, "bar_width_median": 0.1396970059213471, "fermi": {"width_ratio_median": 1.3514551728697042, "coverage": 0.99}, "mixed": {"width_ratio_median": 1.4361200560562764, "coverage": 0.98}}
+{"N": 400, "sigma": 2.0, "R": 100, "bar_width_median": 0.3043594032388468, "fermi": {"width_ratio_median": 1.4004844591292722, "coverage": 0.95}, "mixed": {"width_ratio_median": 1.4836006729520486, "coverage": 0.96}}
+done A 98.6
+{"system": "drag_diss1", "N": 200, "R": 100, "bar_width_median": 0.2855750197406534, "fermi": {"width_ratio_median": 1.3693548434184286, "coverage": 0.99}, "mixed": {"width_ratio_median": 1.4303976977954738, "coverage": 0.97}}
+{"system": "drag_diss3", "N": 200, "R": 100, "bar_width_median": 0.5711366942486289, "fermi": {"width_ratio_median": 1.3891239010651584, "coverage": 0.99}, "mixed": {"width_ratio_median": 1.4642583019804192, "coverage": 0.99}}
+{"system": "drag_diss6", "N": 200, "R": 100, "bar_width_median": 1.0234195437170373, "fermi": {"width_ratio_median": 1.4738772165320326, "coverage": 0.98}, "mixed": {"width_ratio_median": 1.4882087427948576, "coverage": 0.98}}
+{"system": "stiff_k100_tau0.1", "N": 200, "R": 100, "bar_width_median": 0.40889178601971365, "fermi": {"width_ratio_median": 1.3192397564645835, "coverage": 0.99}, "mixed": {"width_ratio_median": 1.377645013363533, "coverage": 0.98}}
+done E 25.5
+{"sigma": 1.0, "N": 200, "R": 2000, "misses": {"fermi": 30, "mixed": 39}}
+{"sigma": 0.16, "N": 200, "R": 1000, "misses": {"fermi": 0, "mixed": 2}}
+{"sigma": 0.3, "N": 400, "R": 1000, "misses": {"fermi": 1, "mixed": 11}}
+{"sigma": 2.0, "N": 400, "R": 1000, "misses": {"fermi": 28, "mixed": 29}}
+done B 341.6
+Warning on use of the timeseries module: If the inherent timescales of the system are long compared to those being analyzed, this statistical inefficiency may be an underestimate.  The estimate presumes the use of many statistically independent samples.  Tests should be performed to assess whether this condition is satisfied.   Be cautious in the interpretation of the data.
+
+****** PyMBAR will use 64-bit JAX! *******
+* JAX is currently set to 32-bit bitsize *
+* which is its default.                  *
+*                                        *
+* PyMBAR requires 64-bit mode and WILL   *
+* enable JAX's 64-bit mode when called.  *
+*                                        *
+* This MAY cause problems with other     *
+* Uses of JAX in the same code.          *
+******************************************
+
+{"L": 200, "order": "time", "R": 220, "misses": {"fermi": 2, "mixed": 5, "BAR": 47}}
+{"L": 200, "order": "shuffle1", "R": 220, "misses": {"fermi": 3, "mixed": 7, "BAR": 58}}
+{"L": 200, "order": "shuffle2", "R": 220, "misses": {"fermi": 4, "mixed": 4, "BAR": 50}}
+{"L": 200, "order": "shuffle3", "R": 220, "misses": {"fermi": 3, "mixed": 5, "BAR": 48}}
+{"L": 200, "order": "shuffle4", "R": 220, "misses": {"fermi": 1, "mixed": 3, "BAR": 53}}
+{"L": 200, "order": "shuffle5", "R": 220, "misses": {"fermi": 3, "mixed": 4, "BAR": 48}}
+{"L": 400, "order": "time", "R": 110, "misses": {"fermi": 2, "mixed": 3, "BAR": 26}}
+{"L": 400, "order": "shuffle1", "R": 110, "misses": {"fermi": 4, "mixed": 6, "BAR": 43}}
+{"L": 400, "order": "shuffle2", "R": 110, "misses": {"fermi": 3, "mixed": 4, "BAR": 34}}
+{"L": 400, "order": "shuffle3", "R": 110, "misses": {"fermi": 3, "mixed": 3, "BAR": 31}}
+{"L": 400, "order": "shuffle4", "R": 110, "misses": {"fermi": 1, "mixed": 1, "BAR": 32}}
+{"L": 400, "order": "shuffle5", "R": 110, "misses": {"fermi": 4, "mixed": 4, "BAR": 36}}
+done D 178.3
+{"L": 200, "offset_delta": 0.0, "method": "fermi", "n_wrong": 2, "p_wrong": 0.00909090909090909, "p_correct": 0.0, "p_none": 0.990909090909091, "n_mean_all": 199.27272727272728}
+{"L": 200, "offset_delta": 0.0, "method": "mixed", "n_wrong": 5, "p_wrong": 0.022727272727272728, "p_correct": 0.0, "p_none": 0.9772727272727273, "n_mean_all": 197.63636363636363}
+{"L": 200, "offset_delta": 0.0, "method": "BAR", "n_wrong": 47, "p_wrong": 0.21363636363636362, "p_correct": 0.0, "p_none": 0.7863636363636364, "n_mean_all": 172.63636363636363}
+{"L": 200, "offset_delta": 0.0, "method": "Bonferroni", "n_wrong": 9, "p_wrong": 0.04090909090909091, "p_correct": 0.0, "p_none": 0.9590909090909091, "n_mean_all": 195.36363636363637}
+{"L": 200, "offset_delta": -1.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.18181818181818182, "p_none": 0.8181818181818182, "n_mean_all": 191.1818181818182}
+{"L": 200, "offset_delta": -1.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.17272727272727273, "p_none": 0.8272727272727273, "n_mean_all": 189.36363636363637}
+{"L": 200, "offset_delta": -1.0, "method": "BAR", "n_wrong": 3, "p_wrong": 0.013636363636363636, "p_correct": 0.6318181818181818, "p_none": 0.35454545454545455, "n_mean_all": 130.27272727272728}
+{"L": 200, "offset_delta": -1.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.2863636363636364, "p_none": 0.7136363636363636, "n_mean_all": 175.0909090909091}
+{"L": 200, "offset_delta": 1.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.15454545454545454, "p_none": 0.8454545454545455, "n_mean_all": 191.36363636363637}
+{"L": 200, "offset_delta": 1.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.17272727272727273, "p_none": 0.8272727272727273, "n_mean_all": 186.0909090909091}
+{"L": 200, "offset_delta": 1.0, "method": "BAR", "n_wrong": 2, "p_wrong": 0.00909090909090909, "p_correct": 0.6181818181818182, "p_none": 0.37272727272727274, "n_mean_all": 137.72727272727272}
+{"L": 200, "offset_delta": 1.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.2727272727272727, "p_none": 0.7272727272727273, "n_mean_all": 178.8181818181818}
+{"L": 200, "offset_delta": -2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.7227272727272728, "p_none": 0.2772727272727273, "n_mean_all": 146.45454545454547}
+{"L": 200, "offset_delta": -2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.7863636363636364, "p_none": 0.21363636363636362, "n_mean_all": 138.45454545454547}
+{"L": 200, "offset_delta": -2.0, "method": "BAR", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.9863636363636363, "p_none": 0.013636363636363636, "n_mean_all": 66.54545454545455}
+{"L": 200, "offset_delta": -2.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8954545454545455, "p_none": 0.10454545454545454, "n_mean_all": 108.0}
+{"L": 200, "offset_delta": 2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8, "p_none": 0.2, "n_mean_all": 145.0}
+{"L": 200, "offset_delta": 2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8045454545454546, "p_none": 0.19545454545454546, "n_mean_all": 134.0}
+{"L": 200, "offset_delta": 2.0, "method": "BAR", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.9772727272727273, "p_none": 0.022727272727272728, "n_mean_all": 66.72727272727273}
+{"L": 200, "offset_delta": 2.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.9136363636363637, "p_none": 0.08636363636363636, "n_mean_all": 110.0}
+{"L": 400, "offset_delta": 0.0, "method": "fermi", "n_wrong": 2, "p_wrong": 0.01818181818181818, "p_correct": 0.0, "p_none": 0.9818181818181818, "n_mean_all": 399.09090909090907}
+{"L": 400, "offset_delta": 0.0, "method": "mixed", "n_wrong": 3, "p_wrong": 0.02727272727272727, "p_correct": 0.0, "p_none": 0.9727272727272728, "n_mean_all": 394.90909090909093}
+{"L": 400, "offset_delta": 0.0, "method": "BAR", "n_wrong": 26, "p_wrong": 0.23636363636363636, "p_correct": 0.0, "p_none": 0.7636363636363637, "n_mean_all": 337.27272727272725}
+{"L": 400, "offset_delta": 0.0, "method": "Bonferroni", "n_wrong": 2, "p_wrong": 0.01818181818181818, "p_correct": 0.0, "p_none": 0.9818181818181818, "n_mean_all": 399.27272727272725}
+{"L": 400, "offset_delta": -1.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.17272727272727273, "p_none": 0.8272727272727273, "n_mean_all": 376.72727272727275}
+{"L": 400, "offset_delta": -1.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.13636363636363635, "p_none": 0.8636363636363636, "n_mean_all": 377.45454545454544}
+{"L": 400, "offset_delta": -1.0, "method": "BAR", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.6818181818181818, "p_none": 0.3181818181818182, "n_mean_all": 257.45454545454544}
+{"L": 400, "offset_delta": -1.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.18181818181818182, "p_none": 0.8181818181818182, "n_mean_all": 372.0}
+{"L": 400, "offset_delta": 1.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.2, "p_none": 0.8, "n_mean_all": 369.27272727272725}
+{"L": 400, "offset_delta": 1.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.17272727272727273, "p_none": 0.8272727272727273, "n_mean_all": 372.54545454545456}
+{"L": 400, "offset_delta": 1.0, "method": "BAR", "n_wrong": 2, "p_wrong": 0.01818181818181818, "p_correct": 0.6636363636363637, "p_none": 0.3181818181818182, "n_mean_all": 243.27272727272728}
+{"L": 400, "offset_delta": 1.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.20909090909090908, "p_none": 0.7909090909090909, "n_mean_all": 365.45454545454544}
+{"L": 400, "offset_delta": -2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8272727272727273, "p_none": 0.17272727272727273, "n_mean_all": 259.8181818181818}
+{"L": 400, "offset_delta": -2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8, "p_none": 0.2, "n_mean_all": 258.72727272727275}
+{"L": 400, "offset_delta": -2.0, "method": "BAR", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 1.0, "p_none": 0.0, "n_mean_all": 116.36363636363636}
+{"L": 400, "offset_delta": -2.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8545454545454545, "p_none": 0.14545454545454545, "n_mean_all": 233.45454545454547}
+{"L": 400, "offset_delta": 2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8363636363636363, "p_none": 0.16363636363636364, "n_mean_all": 242.54545454545453}
+{"L": 400, "offset_delta": 2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8454545454545455, "p_none": 0.15454545454545454, "n_mean_all": 234.9090909090909}
+{"L": 400, "offset_delta": 2.0, "method": "BAR", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.990909090909091, "p_none": 0.00909090909090909, "n_mean_all": 101.45454545454545}
+{"L": 400, "offset_delta": 2.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8636363636363636, "p_none": 0.13636363636363635, "n_mean_all": 222.1818181818182}
+done C 212.9
