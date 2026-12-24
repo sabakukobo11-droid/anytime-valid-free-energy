@@ -57,7 +57,7 @@ This work uses the observation that fluctuation theorems provide the required ma
 (i) The Jarzynski factor $E=e^{-\beta(W-\dF)}$ is nonnegative with mean one, which is the definition of an e-value for the null hypothesis $\dF=\dF_0$.
 (ii) From the Crooks theorem we obtain a bounded function of a forward/reverse work pair whose mean is zero at the true $\dF$; this is the identity underlying BAR.
 Betting confidence sequences are well developed for bounded observations~\cite{WaudbySmith2024}, and applying them to this statistic gives an anytime-valid version of BAR.
-(iii) When the work spread is small, as for well-overlapping alchemical states, this version is much wider than BAR; we show that the Metropolis function in place of the Fermi function of BAR then gives the largest gain per pair, and combine the two statistics.
+(iii) When the work spread is small, as for well-overlapping alchemical states, this version is much wider than BAR; we show that, as the spread vanishes, the Metropolis function in place of the Fermi function of BAR gives the largest gain per pair, and combine the two statistics.
 (iv) Grouping the work values into blocks extends the construction to unequal numbers of forward and reverse trajectories.
 
 The closest prior work is that of Rajaganapathy, Hua and Salapaka~\cite{RHS2026}, who give finite-sample confidence bounds for the Jarzynski estimator by combining an empirical Bernstein inequality with the Dvoretzky--Kiefer--Wolfowitz inequality.
@@ -150,7 +150,7 @@ $M^+$ is increasing and $M^-$ decreasing in $\dF_0$, which gives the interval pr
 The construction is the betting confidence sequence for a bounded mean~\cite{WaudbySmith2024} applied to the Crooks/BAR statistic.
 The physical input is that $D$ is bounded and has a known mean at the true $\dF$, with no assumption on the tails of the work distribution.
 EA lacks the boundedness: $E^F$ is unbounded, and its heavy upper tail is the source of EA's bias.
-Fixed-grid mixing over $c$ is the simplest valid choice; predictable plug-in fractions are also valid but did not reduce the width of JE in our tests (Sec.~\ref{sec:variants}). They are used in Sec.~\ref{sec:mixed} for a second statistic.
+Fixed-grid mixing over $c$ is the simplest valid choice; predictable plug-in fractions of aGRAPA type are also valid but did not reduce the width of JE in our tests (Sec.~\ref{sec:variants}). A predictable plug-in of a different form is used in Sec.~\ref{sec:mixed} for a second statistic.
 Unequal numbers of forward and reverse trajectories are treated in Sec.~\ref{sec:unequal}.
 Any pairing that does not depend on the work values (for instance, by order of collection) is valid, and stopping is permitted after any complete pair.
 Mathematically, only (A2) and (A3) enter the proofs; (A1) is the physical condition under which (A3) holds.
@@ -159,7 +159,7 @@ Mathematically, only (A2) and (A3) enter the proofs; (A1) is the physical condit
 \label{sec:mixed}
 
 The lemma holds with $f$ replaced by any bounded, nonnegative $g$ that satisfies the detailed-balance relation $g(z)=e^{-z}g(-z)$; the proof is the same.
-The Fermi function used by BAR gives the estimator with the lowest asymptotic variance~\cite{Shirts2003}; another function with this property is the Metropolis function $m(z)=\min(1,e^{-z})$.
+Among such functions, the Fermi function used by BAR gives the estimator with the lowest asymptotic variance~\cite{Bennett1976,Shirts2003}; another function that satisfies the detailed-balance relation is the Metropolis function $m(z)=\min(1,e^{-z})$.
 For betting, a different property matters.
 Write $D^g_i(\dF_0)=g(W_{F,i}-\dF_0)-g(W_{R,i}+\dF_0)$.
 Detailed balance gives $g(z)\le e^{-z}\sup g$, so $\inf g=0$ and $D^g_i$ can take values arbitrarily close to $\pm\sup g$; a bet $\lambda$ keeps $1+\lambda D^g_i\ge0$ for every work distribution only if $|\lambda|\le1/\sup g$.
@@ -224,7 +224,7 @@ For a constant $M$, the shifted functions $g(z+M)$ satisfy $\E_F[g(W_F-\dF+M)]=e
 We consider an overdamped Brownian particle in a harmonic trap with $\beta=\gamma=1$.
 In the \emph{stiffening trap} (easy system) the spring constant is raised from $k_0=1$ to $k_1\in\{10,100\}$ over time $\tau$ in small instantaneous steps (at least 200), between which the particle relaxes with the exact Ornstein--Uhlenbeck propagator; the Crooks relation (A3) then holds exactly for this stepwise protocol, and $\dF=\tfrac12\ln(k_1/k_0)$ as for the continuous ramp.
 In the \emph{dragged trap} (hard system) the trap is moved at constant velocity.
-For this process the work is exactly Gaussian, $W\sim\mathcal N(\sigma^2/2,\sigma^2)$ with $\dF=0$ and mean dissipation $\sigma^2/2\in\{1,3,6\}\,k_BT$, and forward and reverse work have the same distribution; we therefore sample the work directly from this distribution instead of integrating the dynamics.
+For this process the work is exactly Gaussian~\cite{vanZon2003}, $W\sim\mathcal N(\sigma^2/2,\sigma^2)$ with $\dF=0$ and mean dissipation $\sigma^2/2\in\{1,3,6\}\,k_BT$, and forward and reverse work have the same distribution; we therefore sample the work directly from this distribution instead of integrating the dynamics.
 Gaussian work is a favorable case for BAR; work distributions with heavier tails may affect the fixed-$N$ BAR intervals more, which we have not examined.
 EA is then dominated by rare trajectories with $W<0$.
 
@@ -276,14 +276,14 @@ JE coverage (every $t$) & 0.975 & 0.97\\
 JE / BAR width & 2.48 & 3.59\\
 BAR coverage, fixed $N$ & 0.946 & 0.934\\
 BAR coverage, peeking & 0.774 & 0.783\\
-Bonferroni (100) / BAR width & 1.78 & 1.78\\
+Bonferroni (100) / BAR width & 1.79 & 1.78\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
 
 Tables~\ref{tab:hard} and~\ref{tab:easy} summarize the results.
 Both anytime-valid methods keep nominal coverage under continuous monitoring in every condition.
-EA loses coverage once the dissipation exceeds a few $k_BT$.
+EA undercovers already at a dissipation of $1\,k_BT$ (0.885) and fails at larger dissipation (0.38 at $6\,k_BT$).
 BAR intervals have close to nominal coverage at fixed $N$ (0.934--0.958) but not under repeated inspection: with ten inspections the coverage falls to 0.70--0.79.
 AV-BAR is 1.35--1.46 times as wide as the fixed-$N$ BAR bootstrap interval, with little dependence on dissipation; the one-directional JE is 2.5--4.6 times as wide, increasing with dissipation in the dragged trap.
 A closer comparison is with intervals that are valid for a schedule of inspections fixed in advance.
@@ -312,7 +312,7 @@ The range was set either to a valid ``known'' range (mean $\pm8\sigma$ with the 
 For fairness, RHS is given $2N$ forward samples, matching our total budget of $N$ forward plus $N$ reverse.
 
 \begin{table*}[t]
-\caption{Widths (coverage in parentheses) at equal total sample size $2N=400$. The last column gives the fixed-$N$/peeking coverage of RHS with a data-estimated range.}
+\caption{Widths (coverage in parentheses) at equal total sample size $2N=400$. The last column gives the fixed-$N$/peeking coverage of RHS with a data-estimated range from $N=200$ forward values (peeking at $t=20,40,\dots,200$); with $2N$ forward values the fixed-$N$ coverage is 1.00, 0.995, 0.89, 1.00, and 1.00.}
 \label{tab:rhs}
 \begin{ruledtabular}
 \begin{tabular}{lccccc}
@@ -331,7 +331,7 @@ The gap is largest in the dragged trap, where the range term $e^{-W_{\min}}-e^{-
 With a narrower range of mean $\pm5\sigma$, still valid with probability $1-2\times10^{-4}$ for 400 samples, the RHS widths are 4.8, 9.4, and 13.8, or 9--12 times the AV-BAR width.
 In the stiffening trap, where the physical bound $W\ge0$ is used, the factor is 2.0--2.7, and JE, which like RHS is built on the Jarzynski factor, is about as wide as RHS at $k\,1{\to}100$ (1.46 vs.\ 1.49).
 Part of the remaining difference reflects the information in the reverse work used by AV-BAR, whereas RHS uses forward work only.
-With a data-estimated range, RHS loses coverage at high dissipation (0.845 at fixed $N$, 0.33 under peeking).
+With a data-estimated range, RHS loses coverage at high dissipation (with 200 forward values, 0.845 at fixed $N$ and 0.33 under peeking; 0.89 at fixed $N$ with 400).
 Our methods contain no range term.
 
 \subsection{Stopping rules}
@@ -373,7 +373,7 @@ With $\theta=\dF$ every conclusion is wrong.
 With $\theta=\dF\pm w/2$ and $\dF\pm w$ we record the number of pairs needed to reach a conclusion.
 
 \begin{table}[t]
-\caption{Threshold decisions ($R=500$ per condition, same data for all methods). Fraction of replicates with a wrong conclusion when $\theta=\dF$, and mean number of pairs to a conclusion when $|\theta-\dF|=w/2$ and $w$ (ranges over $\theta$ below and above $\dF$; capped at 2000). Pocock, OBF (O'Brien--Fleming), and Bonferroni are asymptotic BAR intervals for 100 inspections. Standard errors of the wrong-conclusion rate are about 0.022 for BAR and 0.008--0.015 for the other methods.}
+\caption{Threshold decisions ($R=500$ per condition, same data for all methods). Fraction of replicates with a wrong conclusion when $\theta=\dF$, and mean number of pairs to a conclusion when $|\theta-\dF|=w/2$ and $w$ (ranges over $\theta$ below and above $\dF$; capped at 2000). Pocock, OBF (O'Brien--Fleming), and Bonferroni are asymptotic BAR intervals for 100 inspections. Standard errors of the wrong-conclusion rate are about 0.022 for BAR and 0.004--0.015 for the other methods.}
 \label{tab:decision}
 \begin{ruledtabular}
 \begin{tabular}{llcccc}
@@ -454,7 +454,7 @@ The width ratio depends on the spread of the work.
 At $L=200$ the median AV-BAR width is 1.35--1.54 times the BAR width for the 13 window pairs with a work standard deviation of at least 0.58 (median over all pairs 1.47), but 1.72--3.79 times for the six pairs with standard deviations of 0.16--0.48, where the AV-BAR width stays at 0.11--0.15 while the BAR width falls to 0.03--0.09.
 At $L=400$ the ratio for the narrowest pair is 2.73 (AV-BAR width 0.059; BAR width 0.021).
 This is the regime of the Proposition in Sec.~\ref{sec:mixed}: when the work spread is small, $D_i$ is concentrated near zero, the betting fractions are near their bound, and the AV-BAR width shrinks roughly as $1/t$ rather than as $\sigma/\sqrt t$.
-Alchemical windows are usually spaced to give good overlap, which is the regime in which this excess is largest.
+Alchemical windows are usually spaced to give good overlap between consecutive states~\cite{Mey2020}, which is the regime in which this excess is largest.
 Mixed AV-BAR reduces the ratio for the six narrow pairs to 1.62--2.11 at $L=200$ (1.98 for the narrowest pair at $L=400$) and changes it to 1.40--1.57 for the other 13 (median over all pairs 1.53).
 
 \subsection{Molecular data: TYK2 ligand perturbation}
@@ -560,9 +560,9 @@ $k\,1{\to}100$ & 1.45 & 1.55 / 1.92 & 1.78 / 2.57\\
 \subsection{Variants that did not help}
 \label{sec:variants}
 
-Two variants of JE were tested (30 replicates, endpoints on a $\dF_0$ grid of step 0.01); both are valid but wider than fixed-grid mixing.
-Predictable plug-in betting fractions (aGRAPA-type) gave widths 0.75 vs.\ 0.68 at dissipation 1 and 5.39 vs.\ 4.36 at dissipation 6.
-Mixing over tempered e-values $e^{-\theta(W-\dF_0)}$, $\theta\in\{1/8,1/4,1/2,1\}$ (supermartingales for $\theta\le1$ by Jensen's inequality), gave 0.89 and 6.61.
+Two variants of JE were tested in the dragged trap ($N=200$, 100 replicates, endpoints on a $\dF_0$ grid of step 0.01); both are valid but wider than fixed-grid mixing.
+Predictable plug-in betting fractions of aGRAPA type, $c_t=\min\{0.9,\max[0,\hat m/(\hat v+\hat m^2)]\}$ with the mean $\hat m$ and variance $\hat v$ of $E-1$ from earlier values (including one prior pseudo-value), gave median widths of 0.87, 2.62, and 5.84 at dissipation 1, 3, and 6, against 0.80, 2.13, and 4.64 for fixed-grid mixing on the same data.
+Mixing over tempered e-values $e^{-\theta(W-\dF_0)}$, $\theta\in\{1/8,1/4,1/2,1\}$ (supermartingales for $\theta\le1$ by Jensen's inequality), each with the plug-in fractions, gave 1.01, 3.00, and 6.58.
 The reduction in width relative to JE came from the bounded Crooks statistic, not from the choice of betting fractions.
 
 %=====================================================================
@@ -628,6 +628,7 @@ The derivations, simulation code, numerical experiments, and manuscript text wer
 \bibitem{LanDeMets1983} K. K. G. Lan and D. L. DeMets, Biometrika \textbf{70}, 659 (1983).
 \bibitem{Wu2024} Z. Wu, D. L. Dotson, I. Alibay, B. K. Allen, M. S. Barhaghi, J. H\'enin, T. T. Joseph, I. M. Kenney, H. Lee, H. Li, V. Lim, S. Liu, D. Marson, P. T. Merz, A. Schlaich, D. Mobley, M. R. Shirts, and O. Beckstein, J. Open Source Softw. \textbf{9}, 6934 (2024).
 \bibitem{Chodera2007} J. D. Chodera, W. C. Swope, J. W. Pitera, C. Seok, and K. A. Dill, J. Chem. Theory Comput. \textbf{3}, 26 (2007).
+\bibitem{vanZon2003} R. van Zon and E. G. D. Cohen, Phys. Rev. E \textbf{67}, 046102 (2003).
 \bibitem{Wang2015} L. Wang, Y. Wu, Y. Deng, B. Kim, L. Pierce, G. Krilov, D. Lupyan, S. Robinson, M. K. Dahlgren, J. Greenwood, D. L. Romero, C. Masse, J. L. Knight, T. Steinbrecher, T. Beuming, W. Damm, E. Harder, W. Sherman, M. Brewer, R. Wester, M. Murcko, L. Frye, R. Farid, T. Lin, D. L. Mobley, W. L. Jorgensen, B. J. Berne, R. A. Friesner, and R. Abel, J. Am. Chem. Soc. \textbf{137}, 2695 (2015).
 \bibitem{Lee2020} T.-S. Lee, Z. Lin, B. K. Allen, C. Lin, B. K. Radak, Y. Tao, H.-C. Tsai, W. Sherman, and D. M. York, J. Chem. Theory Comput. \textbf{16}, 5512 (2020).
 \end{thebibliography}

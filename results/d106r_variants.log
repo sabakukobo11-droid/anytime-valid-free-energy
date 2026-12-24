@@ -1,0 +1,3 @@
+{"dissipation": 1.0, "R": 100, "N": 200, "M0_width_median": 0.799999999999983, "M0_cov": 0.98, "P1_width_median": 0.8749999999999813, "P1_cov": 1.0, "P2_width_median": 1.0099999999999785, "P2_cov": 1.0, "sec": 184.8}
+{"dissipation": 3.0, "R": 100, "N": 200, "M0_width_median": 2.1299999999999537, "M0_cov": 0.99, "P1_width_median": 2.6199999999999424, "P1_cov": 1.0, "P2_width_median": 3.004999999999936, "P2_cov": 1.0, "sec": 516.9}
+{"dissipation": 6.0, "R": 100, "N": 200, "M0_width_median": 4.6449999999999, "M0_cov": 0.99, "P1_width_median": 5.839999999999875, "P1_cov": 1.0, "P2_width_median": 6.5849999999998605, "P2_cov": 1.0, "sec": 504.2}
