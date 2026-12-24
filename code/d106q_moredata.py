@@ -15,7 +15,8 @@ Work for adjacent states (a, b): W_F = u_b - u_a on samples at a, W_R = u_a - u_
 in kT at the data set's temperature (300 K for both).  Instantaneous switching, so Crooks holds
 exactly.
 Usage:  cd code && PYTHONUTF8=1 python d106q_moredata.py tyk2 disp:tyk2 disp:benzene
-Results: ../results/d106q_tyk2_{pairs,C,D}.json, ../results/d106q_{tyk2,benzene}_disp.json
+            thin:tyk2:1 thin:tyk2:2 thin:tyk2:3 thin:benzene:1
+Results: ../results/d106q_tyk2_{pairs,C,D}.json, ../results/d106q_{tyk2,benzene}_disp.json, ../results/d106q_<data>_thin<k>.json
 """
 import json
 import logging
@@ -99,8 +100,42 @@ def dispersion(pairs):
     return out
 
 
+def autocorr(pairs, lags=(1, 2, 3, 5)):
+    """median (over window pairs and directions) and maximum of the autocorrelation of the thinned
+    work series at the given lags"""
+    out = {}
+    for k in lags:
+        r = []
+        for _, wf, wr, _, _ in pairs:
+            for w in (wf, wr):
+                x = w - w.mean()
+                if x.std() > 0 and len(x) > k + 10:
+                    r.append(float(np.dot(x[:-k], x[k:]) / np.dot(x, x)))
+        out[f"lag{k}"] = {"median": float(np.median(r)), "max": float(np.max(r)), "n": len(r)}
+    return out
+
+
+def thinned(pairs, k):
+    """thin every series further by the factor k (time order kept)"""
+    return [(nm, wf[::k], wr[::k], gf * k, gr * k) for nm, wf, wr, gf, gr in pairs]
+
+
 if __name__ == "__main__":
     for name in sys.argv[1:]:
+        if name.startswith("thin:"):          # check of residual correlation, e.g. thin:tyk2:2
+            _, nm, k = name.split(":")
+            t1 = time.time()
+            pairs = thinned(load(nm), int(k))
+            res = {"data": nm, "extra_thinning": int(k), "n_per_direction": sorted({len(p[1]) for p in pairs}),
+                   "autocorr": autocorr(pairs), "disp": dispersion(pairs)}
+            print(json.dumps(res["autocorr"]), flush=True)
+            if nm != "benzene":
+                res["C"] = ev.part_c(pairs)
+            res["sec"] = round(time.time() - t1, 1)
+            with open(os.path.join(ev.RES, f"d106q_{nm}_thin{k}.json"), "w") as fp:
+                json.dump(res, fp, indent=1)
+            print("done", name, res["sec"], flush=True)
+            continue
         if name.startswith("disp:"):          # only the dispersion check, e.g. disp:tyk2 disp:benzene
             nm = name[5:]
             with open(os.path.join(ev.RES, f"d106q_{nm}_disp.json"), "w") as fp:

@@ -489,6 +489,10 @@ These rates are higher than for benzene for every method, and the fixed-$L$ BAR 
 The block BAR estimates scatter around the reference more than independent samples allow: the standard deviation of (estimate $-$ reference)/(asymptotic standard error) is 1.20 and 1.34 ($L=200$ and 400), compared with 1.09 and 1.21 expected from the sampling error of the block and of the reference, whereas for benzene it is 1.03 and 1.02 (expected 1.05 and 1.10).
 Thinning by the estimated statistical inefficiency therefore leaves some correlation in this data set, which violates assumption (A2) and raises every method's error rate.
 Shuffling the samples within each window (five shuffles) reduced the misses of mixed AV-BAR to 2--4 of 132 and 0--5 of 66 (AV-BAR 2--4 and 0--6), and those of BAR to 34--48 and 22--32.
+The lag-1 autocorrelation of the thinned series has a median of 0.03 (maximum 0.11) over the TYK2 series, against $-0.01$ (maximum 0.03) for benzene.
+Thinning each series further by a factor of 2 or 3 (625 or 417 samples per direction; $L=200$ only, since for $L=400$ the reference would rest on 225 or 17 samples) lowers the median lag-1 autocorrelation to 0.01 and $-0.02$, brings the scatter to 1.30 and 1.35 (expected 1.21 and 1.39), and gives 1 of 66 and 2 of 44 misses for mixed AV-BAR (AV-BAR 1 and 2; BAR 18 and 12).
+The maximum over the series remains 0.09--0.12 at lags 1 to 5 after further thinning, so a few window pairs are correlated over longer times.
+These checks are consistent with residual correlation as the cause of the higher rates, but the numbers of replicates are small.
 The misses of mixed AV-BAR in time order are close to the reference: the median distance from the interval to the reference is 0.04 and 0.02 (maximum 0.16 and 0.15).
 With the threshold displaced by $2\delta$, mixed AV-BAR needs 1.9--2.3 times as many pairs as BAR and leaves 24--35\% of replicates undecided at $L$ (BAR 3--5\%); BAR reached a conclusion in the wrong direction in 2 and 3 replicates, Bonferroni in 1, the AV-BAR variants in none (at $\pm\delta$, BAR in 9 and 9, AV-BAR and mixed AV-BAR in 1 each at $L=400$).
 
