@@ -26,6 +26,7 @@ No variance assumption or known range of the work is required.
 In simulations of driven harmonic traps, AV-BAR intervals are 1.35--1.46 times as wide as fixed-sample BAR intervals at 200 pairs in five conditions, and 1.8 times in a slow protocol with small work spread.
 On public molecular data (benzene hydration, 19 pairs of adjacent alchemical windows) the median ratio is 1.47, but it reaches 1.7--3.8 for windows with small work spread.
 We show that, as the spread vanishes, the Metropolis function in place of the Fermi function of BAR gives the largest gain per pair among statistics of this form, about twice that of the Fermi function; a mixture of the two statistics reduces the ratio for these windows to 1.6--2.1, at a cost of up to 8\% in width when the spread is large.
+With unequal numbers of forward and reverse work values, grouping the values into blocks keeps the guarantee and uses all data; with four times as many forward as reverse values this narrows the interval by 14--31\% compared with discarding the excess.
 We test a decision rule that stops as soon as the interval excludes a threshold, with up to 100 inspections.
 With the threshold at the true value, the nominal 95\% BAR interval gives a wrong conclusion in 37--48\% of replicates, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--4\%; AV-BAR uses 1.7--2.8 times as many pairs as BAR.
 On the benzene data, with 10 or 20 inspections, the corresponding rates are 21--24\% for BAR and 0.9--2.7\% for the two versions of AV-BAR.
@@ -57,6 +58,7 @@ This work uses the observation that fluctuation theorems provide the required ma
 (ii) From the Crooks theorem we obtain a bounded function of a forward/reverse work pair whose mean is zero at the true $\dF$; this is the identity underlying BAR.
 Betting confidence sequences are well developed for bounded observations~\cite{WaudbySmith2024}, and applying them to this statistic gives an anytime-valid version of BAR.
 (iii) When the work spread is small, as for well-overlapping alchemical states, this version is much wider than BAR; we show that the Metropolis function in place of the Fermi function of BAR then gives the largest gain per pair, and combine the two statistics.
+(iv) Grouping the work values into blocks extends the construction to unequal numbers of forward and reverse trajectories.
 
 The closest prior work is that of Rajaganapathy, Hua and Salapaka~\cite{RHS2026}, who give finite-sample confidence bounds for the Jarzynski estimator by combining an empirical Bernstein inequality with the Dvoretzky--Kiefer--Wolfowitz inequality.
 Their bounds hold at fixed $N$, use forward work only, and require the work to lie in a known bounded range $[W_{\min},W_{\max}]$.
@@ -149,7 +151,7 @@ The construction is the betting confidence sequence for a bounded mean~\cite{Wau
 The physical input is that $D$ is bounded and has a known mean at the true $\dF$, with no assumption on the tails of the work distribution.
 EA lacks the boundedness: $E^F$ is unbounded, and its heavy upper tail is the source of EA's bias.
 Fixed-grid mixing over $c$ is the simplest valid choice; predictable plug-in fractions are also valid but did not reduce the width of JE in our tests (Sec.~\ref{sec:variants}). They are used in Sec.~\ref{sec:mixed} for a second statistic.
-As in standard equal-size BAR, equal numbers of forward and reverse trajectories are required; a weighted version for unequal sizes is left for future work.
+Unequal numbers of forward and reverse trajectories are treated in Sec.~\ref{sec:unequal}.
 Any pairing that does not depend on the work values (for instance, by order of collection) is valid, and stopping is permitted after any complete pair.
 Mathematically, only (A2) and (A3) enter the proofs; (A1) is the physical condition under which (A3) holds.
 
@@ -199,6 +201,20 @@ Since $m$ is nonincreasing, $E_i$ is nondecreasing in $\dF_0$, and $\lambda_i\ge
 
 The monotonicity is the reason for a bet that does not depend on $\dF_0$: with bets fitted separately for each candidate (aGRAPA-type), the wealth need not be monotone in $\dF_0$, and the confidence set need not be an interval.
 The endpoints of mixed AV-BAR are found by bisection.
+
+\subsection{Unequal numbers of forward and reverse work values}
+\label{sec:unequal}
+
+Suppose that about $r\ge1$ forward trajectories are run per reverse trajectory (otherwise exchange the roles of the two directions, which maps $\dF$ to $-\dF$).
+Block $i$ consists of the $i$th reverse value and the forward values with indices $\lfloor(i-1)r\rfloor+1,\dots,\lfloor ir\rfloor$, and in $D_i$ and $E_i$ the forward term is replaced by its mean over the block,
+\begin{equation}
+D_i(\dF_0)=\frac{1}{n_i}\sum_{j\in B_i}f(W_{F,j}-\dF_0)-f(W_{R,i}+\dF_0),
+\end{equation}
+with $n_i=|B_i|$, and likewise for $E_i$ with $m$ in place of $f$.
+By the lemma and linearity, $\E[D_i(\dF)]=\E[E_i(\dF)]=0$; $D_i,E_i\in[-1,1]$; and both are nondecreasing in $\dF_0$.
+The proofs of Theorems~1 and~2 therefore hold with ``pair'' read as ``block'', the bets $\lambda_i$ being computed from blocks $1,\dots,i-1$ (with $\hat F_j$ the value of $\dF_0$ at which the mean of $f(W_F-\dF_0)$ over the forward values in blocks $1,\dots,j$ equals that of $f(W_R+\dF_0)$ over the reverse values).
+The only additional condition is that the composition of a block is fixed before its values are seen, for instance by a ratio $r$ chosen in advance; values that do not complete a block are not used.
+For a constant $M$, the shifted functions $g(z+M)$ satisfy $\E_F[g(W_F-\dF+M)]=e^{-M}\E_R[g(W_R+\dF-M)]$, which BAR uses with $M=\ln(N_F/N_R)$; the corresponding block statistic is also valid, with values in $[-e^{-M},1]$, but it was not narrower in our tests (Sec.~\ref{sec:unequalres}).
 
 %=====================================================================
 \section{Numerical experiments}
@@ -471,6 +487,31 @@ $k\,1{\to}100$ & 1.32 / 1.38 & \\
 The improvement is limited by the same mechanism that it addresses.
 For $\sigma=0.1$ the ratio remains 2.6 at 200 pairs: the Proposition improves the constant of the $1/t$ regime by a factor of two but does not remove the regime.
 
+\subsection{Unequal numbers}
+\label{sec:unequalres}
+
+Table~\ref{tab:unequal} gives the width of mixed AV-BAR with $N_R=100$ reverse and $N_F=100$, 200, or 400 forward values, either with all values grouped into blocks (Sec.~\ref{sec:unequal}) or with only the first 100 forward values used (truncation), relative to the asymptotic BAR interval from all values with $M=\ln(N_F/N_R)$.
+Blocks are narrower than truncation by 10--19\% for $N_F=2N_R$ and 14--31\% for $N_F=4N_R$; for AV-BAR (Fermi only) the reduction at $N_F=4N_R$ is 2--25\%, smallest for $\sigma=0.3$.
+In every condition and method, $\dF$ was excluded at some $t$ in at most 15 of 500 replicates.
+The width relative to BAR nevertheless grows with the imbalance, from 1.45--1.85 at $N_F=N_R$ to 1.65--2.48 at $N_F=4N_R$, because the number of betting rounds is that of the scarcer direction.
+With the shift $M=\ln 4$ at $N_F=4N_R$ the width was larger in four of the six conditions (4.98 vs.\ 2.48 for $\sigma=0.3$, 2.04--2.38 vs.\ 1.81--1.87 for dissipation 6 and $k\,1{\to}10$, 1.69 vs.\ 1.65 for dissipation 3), about equal in one, and smaller for $k\,1{\to}100$ (1.62 vs.\ 1.78); we use $M=0$.
+
+\begin{table}[t]
+\caption{Mixed AV-BAR with $N_R=100$ reverse values: median width relative to the median asymptotic BAR width from all values, with blocks / with truncation to 100 pairs ($R=500$ replicates per entry, exact endpoints). Gaussian work with $\dF=0$; drag: $\sigma^2/2=1,3,6$; stiffening trap with $\tau=1$ ($k\,1{\to}10$) and $\tau=0.1$ ($k\,1{\to}100$).}
+\label{tab:unequal}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $N_F=100$ & $N_F=200$ & $N_F=400$\\ \hline
+$\sigma=0.3$ & 1.85 & 2.05 / 2.28 & 2.48 / 2.87\\
+drag, 1 & 1.48 & 1.55 / 1.77 & 1.72 / 2.12\\
+drag, 3 & 1.50 & 1.52 / 1.74 & 1.65 / 2.08\\
+drag, 6 & 1.61 & 1.64 / 1.87 & 1.81 / 2.20\\
+$k\,1{\to}10$ & 1.54 & 1.64 / 2.03 & 1.87 / 2.72\\
+$k\,1{\to}100$ & 1.45 & 1.55 / 1.92 & 1.78 / 2.57\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 \subsection{Variants that did not help}
 \label{sec:variants}
 
@@ -482,7 +523,7 @@ The reduction in width relative to JE came from the bounded Crooks statistic, no
 %=====================================================================
 \section{Discussion}
 
-AV-BAR can be used in BAR workflows that collect forward and reverse work in equal numbers.
+AV-BAR can be used in BAR workflows that collect forward and reverse work, in equal or unequal numbers.
 In our tests its advantage over a fixed-sample BAR interval did not lie in coverage at a fixed or width-determined sample size, where standard BAR performed close to its nominal level.
 It lies in procedures in which the running estimate influences what is concluded or when sampling ends: the interval may be inspected after every pair and a conclusion drawn at any time, with the error rate bounded by $\alpha$.
 The price is a width 1.35--1.46 times that of BAR at 200 pairs in the main model-system conditions and 1.35--1.54 times on most benzene window pairs, larger (up to 3.8 times) for window pairs with small work spread, where mixed AV-BAR reduces it to at most 2.1, and correspondingly more samples for a given precision or decision.
@@ -497,14 +538,14 @@ For windows with small work spread AV-BAR is considerably wider than BAR at a fe
 Mixed AV-BAR halves the excess in the limit of vanishing spread, but a ratio of about 2 remains for the narrowest benzene window pairs at 200 pairs, and it is slightly wider than AV-BAR when the spread is large.
 With a small number of inspections fixed in advance, a Bonferroni-corrected BAR interval also kept the wrong-conclusion rate below the nominal level on the benzene data (1.8--4.1\%), with no more pairs than AV-BAR.
 Assumptions (A1)--(A3) are required: correlated trajectories, nonequilibrium initial states, or imperfect protocols invalidate the guarantee.
-AV-BAR as presented requires equal forward and reverse sample sizes.
+With unequal numbers of forward and reverse values the width relative to BAR grows with the imbalance (Sec.~\ref{sec:unequalres}), since the number of betting rounds is that of the scarcer direction.
 The width ratio has been characterized only up to 2000 pairs (Fig.~\ref{fig:width}), and the stopping experiments use a single inspection interval of 20 pairs.
 The threshold-decision experiment places the threshold at or near the true value, where the difference between the methods is largest; for thresholds far from $\dF$ all methods conclude quickly and correctly.
 
-\emph{Future work} includes a weighted AV-BAR for unequal sample sizes and multistate (MBAR-type) estimators, larger molecular benchmarks, further narrowing of the intervals at small work spread, and tighter mixtures such as conjugate-mixture or empirical-Bernstein betting.
+\emph{Future work} includes multistate (MBAR-type) estimators, larger molecular benchmarks, further narrowing of the intervals at small work spread, and tighter mixtures such as conjugate-mixture or empirical-Bernstein betting.
 
 \emph{Code availability.}
-Scripts and outputs reproducing all results, and a Python package implementing AV-BAR (mixed AV-BAR by default from package version 0.2.0) and JE, are available at \url{https://github.com/sabakukobo11-droid/anytime-valid-free-energy} and archived at Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25069554}{10.5281/zenodo.25069554}.
+Scripts and outputs reproducing all results, and a Python package implementing AV-BAR (mixed AV-BAR by default from package version 0.2.0; unequal numbers from 0.3.0) and JE, are available at \url{https://github.com/sabakukobo11-droid/anytime-valid-free-energy} and archived at Zenodo, doi:\href{https://doi.org/10.5281/zenodo.25069554}{10.5281/zenodo.25069554}.
 
 \begin{acknowledgments}
 The derivations, simulation code, numerical experiments, and manuscript text were produced with substantial assistance from an AI system (Claude, Anthropic). The author directed the work, decided which results to report, and takes responsibility for the content. All code and data needed to reproduce the results are publicly available.

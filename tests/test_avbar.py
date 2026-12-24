@@ -164,13 +164,91 @@ class TestBehaviour(unittest.TestCase):
 
     def test_input_checks(self):
         with self.assertRaises(ValueError):
-            avbar.av_bar([1, 2], [1])
+            avbar.av_bar([1, 2], [1], ratio=0)
         with self.assertRaises(ValueError):
             avbar.av_bar([1], [1], alpha=1.5)
         with self.assertRaises(ValueError):
             avbar.av_bar([np.nan], [1])
         with self.assertRaises(ValueError):
             avbar.av_bar([1], [1], method="metropolis")
+
+
+
+class TestUnequalSizes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("d106p", os.path.join(ROOT, "code", "d106p_unequal.py"))
+        cls.p = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.p)
+
+    def test_matches_independent_implementation(self):
+        rng = np.random.default_rng(21)
+        for sig, nf, nr in ((0.3, 400, 100), (1.0, 250, 100), (2.0, 300, 120)):
+            wf, wr = rng.normal(sig ** 2 / 2, sig, nf), rng.normal(sig ** 2 / 2, sig, nr)
+            for meth in ("fermi", "mixed"):
+                lo, hi, _, _ = self.p.interval(wf, wr, method=meth)   # accepted points within 1e-4
+                ci = avbar.av_bar(wf, wr, method=meth)
+                self.assertLessEqual(ci.lower, lo + 1e-7)
+                self.assertGreater(ci.lower, lo - 1e-4 - 1e-7)
+                self.assertGreaterEqual(ci.upper, hi - 1e-7)
+                self.assertLess(ci.upper, hi + 1e-4 + 1e-7)
+                self.assertEqual(ci.n, nr)
+
+    def test_fewer_forward_is_mirror_image(self):
+        # swapping directions maps dF to -dF
+        rng = np.random.default_rng(22)
+        wf, wr = rng.normal(0.5, 1.0, 100), rng.normal(0.5, 1.0, 300)
+        a = avbar.av_bar(wf, wr)
+        b = avbar.av_bar(wr, wf)
+        self.assertAlmostEqual(a.lower, -b.upper, places=6)
+        self.assertAlmostEqual(a.upper, -b.lower, places=6)
+
+    def test_ratio_one_is_truncation(self):
+        rng = np.random.default_rng(23)
+        wf, wr = rng.normal(1.0, 1.4, 250), rng.normal(1.0, 1.4, 100)
+        a = avbar.av_bar(wf, wr, ratio=1)
+        b = avbar.av_bar(wf[:100], wr)
+        self.assertAlmostEqual(a.lower, b.lower, places=9)
+        self.assertAlmostEqual(a.upper, b.upper, places=9)
+
+    def test_blocks_narrower_than_truncation(self):
+        rng = np.random.default_rng(24)
+        w_blk, w_trn = [], []
+        for _ in range(10):
+            wf, wr = rng.normal(1.0, 1.4, 400), rng.normal(1.0, 1.4, 100)
+            w_blk.append(avbar.av_bar(wf, wr).width)
+            w_trn.append(avbar.av_bar(wf[:100], wr).width)
+        self.assertLess(np.median(w_blk), 0.9 * np.median(w_trn))
+
+    def test_path_nests_and_uses_fixed_blocks(self):
+        rng = np.random.default_rng(25)
+        wf, wr = rng.normal(1.5, np.sqrt(3.0), 300), rng.normal(1.5, np.sqrt(3.0), 100)
+        path = avbar.av_bar_path(wf, wr, every=25)
+        self.assertEqual([c.n for c in path], [25, 50, 75, 100])
+        for a, b in zip(path, path[1:]):
+            self.assertGreaterEqual(b.lower, a.lower - 1e-7)
+            self.assertLessEqual(b.upper, a.upper + 1e-7)
+        last = avbar.av_bar(wf, wr)
+        self.assertAlmostEqual(path[-1].lower, last.lower, places=9)
+
+    def test_bets_predictable_with_blocks(self):
+        # changing a value in block t must not change bets 1..t
+        rng = np.random.default_rng(26)
+        wf, wr = rng.normal(0.5, 1.0, 360), rng.normal(0.5, 1.0, 120)
+        a = avbar.metropolis_bets(wf, wr, 0.05)
+        wf2 = wf.copy(); wf2[3 * 60 + 1] += 5.0          # block 60 (0-based)
+        b = avbar.metropolis_bets(wf2, wr, 0.05)
+        np.testing.assert_array_equal(a[:61], b[:61])
+        self.assertFalse(np.array_equal(a[61:], b[61:]))
+
+    def test_coverage_quick_unequal(self):
+        rng = np.random.default_rng(27)
+        miss = 0
+        for _ in range(100):
+            wf, wr = rng.normal(1.5, np.sqrt(3.0), 300), rng.normal(1.5, np.sqrt(3.0), 100)
+            if not avbar.av_bar(wf, wr).contains(0.0):
+                miss += 1
+        self.assertLessEqual(miss, 12)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ divided by ``kT`` and outputs are multiplied by it.
 
 Two constructions are provided.
 
-``av_bar``  (paired forward/reverse work, equal numbers)
+``av_bar``  (forward/reverse work in pairs or blocks)
     D_i(x) = f(W_F,i - x) - f(W_R,i + x),  f(z) = 1 / (1 + e^z),  D_i in [-1, 1].
     By the Crooks theorem E[D_i(dF)] = 0.  For a fixed grid of betting fractions c_k,
     M+_t(x) = mean_k prod_{i<=t} (1 + c_k D_i(x)) and M-_t(x) (with -c_k) are nonnegative
@@ -28,6 +28,16 @@ Two constructions are provided.
     guarantee.  It is much narrower than ``"fermi"`` when the work spread is small
     (well-overlapping states) and a few per cent wider when it is large.
 
+    Unequal numbers (from 0.3.0): the values are grouped into blocks, each with one value of
+    the scarcer direction and about r values of the other (r = ``ratio``, by default the
+    ratio of the numbers given; block i takes values floor((i-1) r) .. floor(i r) - 1 of the
+    longer direction, in the order given).  In D_i (and E_i) each term is replaced by its
+    mean over the block; for any function with g(z) = e^-z g(-z) the block statistic again
+    has mean zero at dF, lies in [-1, 1] and increases with x, so everything above holds
+    with "pair" read as "block".  The guarantee over time requires the grouping to be fixed
+    before the values in a block are seen, e.g. a ratio of forward to reverse runs chosen
+    in advance (pass ``ratio`` explicitly when monitoring a growing data set).
+
 ``je``  (Jarzynski e-values)
     E_F,i(x) = exp(-(W_F,i - x)) has mean one at x = dF (Jarzynski equality); likewise
     E_R,i(x) = exp(-(W_R,i + x)) for reverse work.  The forward mixture gives the upper end,
@@ -46,6 +56,8 @@ from __future__ import annotations
 
 import warnings
 from dataclasses import dataclass
+import math
+from fractions import Fraction
 
 import numpy as np
 
@@ -94,11 +106,15 @@ def _metropolis(z):
     return np.exp(-np.maximum(np.asarray(z, float), 0.0))
 
 
-def _bar_root(wf, wr):
+def _bar_root(wf, wr, shift=True):
+    """BAR estimate: root of mean f(M + W_F - x) = e^-M mean f(-M + W_R + x), i.e.
+    sum f(M + W_F - x) = sum f(-M + W_R + x), with M = ln(n_F/n_R) (shift=True) or M = 0
+    (shift=False: the root of the mean of the block statistic, used as the centre for bets)."""
     lo, hi = -50.0 + min(wf.min(), -wr.max()), 50.0 + max(wf.max(), -wr.min())
+    sh = np.log(wf.size / wr.size) if shift else 0.0
     for _ in range(200):
         m = 0.5 * (lo + hi)
-        if _fermi(wf - m).sum() - _fermi(wr + m).sum() > 0:
+        if _fermi(wf - m + sh).mean() - np.exp(-sh) * _fermi(wr + m - sh).mean() > 0:
             hi = m
         else:
             lo = m
@@ -107,14 +123,40 @@ def _bar_root(wf, wr):
     return 0.5 * (lo + hi)
 
 
-def metropolis_bets(wf, wr, alpha):
-    """Predictable bets for the Metropolis statistic (work in kT).
+def _blocks(nf, nr, ratio=None):
+    """Grouping into blocks: returns (block index of each used forward value, of each used
+    reverse value, number of blocks).  ratio = planned n_F/n_R (default: nf/nr)."""
+    r = Fraction(nf, nr) if ratio is None else Fraction(ratio).limit_denominator(10 ** 6)
+    if r <= 0:
+        raise ValueError("ratio must be positive")
+    f_long = r >= 1
+    q = r if f_long else 1 / r                       # values of the longer side per block
+    n_long, n_short = (nf, nr) if f_long else (nr, nf)
+    nb = min(n_short, math.ceil(Fraction(n_long + 1) / q) - 1)   # complete blocks: floor(nb q) <= n_long
+    edges = np.array([int(i * q) for i in range(nb + 1)])
+    if nb == 0:
+        raise ValueError("not enough work values for one block")
+    long_idx = np.repeat(np.arange(nb), np.diff(edges))
+    short_idx = np.arange(nb)
+    return (long_idx, short_idx, nb) if f_long else (short_idx, long_idx, nb)
+
+
+def _block_mean(v, idx, nb):
+    return np.bincount(idx, weights=v, minlength=nb) / np.bincount(idx, minlength=nb)
+
+
+def metropolis_bets(wf, wr, alpha, ratio=None):
+    """Predictable bets for the Metropolis statistic (work in kT), one per block (pair).
 
     lam_t = min(0.99, sqrt(2 log(2/alpha) / (v_{t-1} t log(1 + t)))), where v_{t-1} is a
-    running variance of E_i at the BAR estimate from pairs 1..i (updated after each of the
-    first 20 pairs, then every 20 pairs).  lam_t uses pairs 1..t-1 only and does not depend on the candidate dF.
+    running variance of E_i at the BAR estimate from blocks 1..i (updated after each of the
+    first 20 blocks, then every 20 blocks).  lam_t uses blocks 1..t-1 only and does not
+    depend on the candidate dF.
     """
-    n = wf.size
+    bf, br, n = _blocks(wf.size, wr.size, ratio)
+    wf, wr = wf[:bf.size], wr[:br.size]
+    ef = np.searchsorted(bf, np.arange(n), side="right")   # values used up to block t
+    er = np.searchsorted(br, np.arange(n), side="right")
     lam = np.empty(n)
     lvl = np.log(2.0 / alpha)
     xhat, s, ss = 0.0, 0.0, 0.0
@@ -123,9 +165,11 @@ def metropolis_bets(wf, wr, alpha):
         mean = s / t if t else 0.0
         v = (0.25 + ss - s * mean) / k
         lam[t] = min(_LAM_MAX, np.sqrt(2.0 * lvl / (v * k * np.log1p(k))))
-        if t < _LAM_UPDATE or (t + 1) % _LAM_UPDATE == 0:   # centre from pairs 1..t+1
-            xhat = _bar_root(wf[:t + 1], wr[:t + 1])
-        e = _metropolis(wf[t] - xhat) - _metropolis(wr[t] + xhat)
+        if t < _LAM_UPDATE or (t + 1) % _LAM_UPDATE == 0:   # centre from blocks 1..t+1
+            xhat = _bar_root(wf[:ef[t]], wr[:er[t]], shift=False)
+        f0 = ef[t - 1] if t else 0
+        r0 = er[t - 1] if t else 0
+        e = _metropolis(wf[f0:ef[t]] - xhat).mean() - _metropolis(wr[r0:er[t]] + xhat).mean()
         s += e
         ss += e * e
     return lam
@@ -212,42 +256,55 @@ def _root(fn, level, increasing, start, iters=60, tol=1e-9):
 
 
 def bar_estimate(w_forward, w_reverse, kT=1.0):
-    """Equal-size BAR point estimate of dF (root of sum f(W_F - x) = sum f(W_R + x))."""
+    """BAR point estimate of dF: root of sum f(M + W_F - x) = sum f(-M + W_R + x),
+    M = ln(n_F/n_R) (M = 0 for equal numbers)."""
     wf, wr = _as_work(w_forward, kT), _as_work(w_reverse, kT)
     return float(_bar_root(wf, wr) * kT)
 
 
-def av_bar(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, method="mixed") -> Interval:
-    """Anytime-valid BAR interval after all pairs given.
+def av_bar(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, method="mixed",
+           ratio=None) -> Interval:
+    """Anytime-valid BAR interval after all pairs (blocks) given.
 
-    ``w_forward[i]`` and ``w_reverse[i]`` form pair i; any pairing that does not depend on
-    the work values (e.g. order of collection) is valid.  The interval is valid
-    simultaneously for every prefix of the data, so it may be recomputed as data arrive
+    With equal numbers, ``w_forward[i]`` and ``w_reverse[i]`` form pair i; any pairing that
+    does not depend on the work values (e.g. order of collection) is valid.  With unequal
+    numbers the values are grouped into blocks (see the module docstring); ``ratio`` is the
+    planned number of forward per reverse values (default: the ratio of the numbers given;
+    values that do not complete a block are not used).  The interval is valid
+    simultaneously for every prefix of the blocks, so it may be recomputed as data arrive
     and sampling may stop at any time.  ``method`` is ``"mixed"`` (default) or ``"fermi"``
     (the construction of versions <= 0.1.1); see the module docstring.
+    ``Interval.n`` is the number of pairs (blocks) used.
     """
     bets = _check(alpha, bets)
     if method not in METHODS:
         raise ValueError(f"method must be one of {METHODS}")
     wf, wr = _as_work(w_forward, kT), _as_work(w_reverse, kT)
-    if wf.size != wr.size:
-        raise ValueError("av_bar needs equal numbers of forward and reverse work values")
+    r = Fraction(wf.size, wr.size) if ratio is None else Fraction(ratio).limit_denominator(10 ** 6)
+    bf, br, nb = _blocks(wf.size, wr.size, r)
+    wf, wr = wf[:bf.size], wr[:br.size]
+    paired = bf.size == nb and br.size == nb
     level = np.log(2.0 / alpha)
     c = bets[:, None]
 
+    def bstat(g, x):
+        if paired:
+            return g(wf - x) - g(wr + x)
+        return _block_mean(g(wf - x), bf, nb) - _block_mean(g(wr + x), br, nb)
+
     def d(x):
-        return _fermi(wf - x) - _fermi(wr + x)
+        return bstat(_fermi, x)
 
     if method == "fermi":
         up = lambda x: _max_log_mixture(lambda y: np.log1p(c * d(y)[None, :]), x, bets)   # noqa: E731
         dn = lambda x: _max_log_mixture(lambda y: np.log1p(-c * d(y)[None, :]), x, bets)  # noqa: E731
     else:
-        lam = metropolis_bets(wf, wr, alpha)
+        lam = metropolis_bets(wf, wr, alpha, ratio=r)
 
         def side(x, sgn):
             with np.errstate(over="ignore", invalid="ignore"):
                 lt = np.log1p(sgn * c * d(x)[None, :])
-                le = np.log1p(sgn * lam * (_metropolis(wf - x) - _metropolis(wr + x)))
+                le = np.log1p(sgn * lam * bstat(_metropolis, x))
             if np.isnan(lt).any() or np.isposinf(lt).any() or np.isnan(le).any():
                 return float("inf")
             cum = np.cumsum(lt, axis=1)
@@ -261,22 +318,27 @@ def av_bar(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, method="
     start = bar_estimate(wf, wr)
     upper = _root(up, level, increasing=True, start=start)
     lower = _root(dn, level, increasing=False, start=start)
-    return _finish(lower * kT, upper * kT, wf.size, alpha)
+    return _finish(lower * kT, upper * kT, nb, alpha)
 
 
-def av_bar_path(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, every=1, method="mixed"):
-    """AV-BAR intervals after every ``every`` pairs; returns a list of Interval.
+def av_bar_path(w_forward, w_reverse, alpha=0.05, kT=1.0, bets=DEFAULT_BETS, every=1, method="mixed",
+                ratio=None):
+    """AV-BAR intervals after every ``every`` pairs (blocks); returns a list of Interval.
 
-    Cost grows quadratically with the number of inspections times the data length; use
-    ``every`` > 1 for long series.
+    All prefixes use the same grouping into blocks (``ratio``, default: the ratio of the
+    numbers given).  Cost grows quadratically with the number of inspections times the data
+    length; use ``every`` > 1 for long series.
     """
     wf, wr = np.asarray(w_forward, float).ravel(), np.asarray(w_reverse, float).ravel()
-    if wf.size != wr.size:
-        raise ValueError("av_bar_path needs equal numbers of forward and reverse work values")
-    ns = list(range(every, wf.size + 1, every))
-    if not ns or ns[-1] != wf.size:
-        ns.append(wf.size)
-    return [av_bar(wf[:n], wr[:n], alpha=alpha, kT=kT, bets=bets, method=method) for n in ns]
+    r = Fraction(wf.size, wr.size) if ratio is None else Fraction(ratio).limit_denominator(10 ** 6)
+    bf, br, nb = _blocks(wf.size, wr.size, r)
+    ef = np.searchsorted(bf, np.arange(nb), side="right")
+    er = np.searchsorted(br, np.arange(nb), side="right")
+    ns = list(range(every, nb + 1, every))
+    if not ns or ns[-1] != nb:
+        ns.append(nb)
+    return [av_bar(wf[:ef[n - 1]], wr[:er[n - 1]], alpha=alpha, kT=kT, bets=bets, method=method, ratio=r)
+            for n in ns]
 
 
 def je(w_forward, w_reverse=None, alpha=0.05, kT=1.0, bets=DEFAULT_BETS) -> Interval:
