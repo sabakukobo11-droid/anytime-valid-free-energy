@@ -5,8 +5,8 @@ type: software
 authors:
   - name: "Sabaku Kobo"
     affiliation: "Independent researcher"
-version: "1.4.1"
-date-released: "2026-12-24"
+version: "1.5.0"
+date-released: "2026-12-25"
 doi: "10.5281/zenodo.25069554"
 identifiers:
   - type: doi
@@ -30,4 +30,5 @@ abstract: >-
   built from exact fluctuation identities: the Jarzynski factor as an e-value,
   and an anytime-valid version of Bennett's acceptance ratio (AV-BAR) from a
   bounded Crooks statistic, with a mixed version that adds a Metropolis statistic
-  for small work spread. Manuscript, code, and outputs reproducing all results.
+  for small work spread and a block version for unequal numbers of
+  forward and reverse values. Manuscript, code, and outputs reproducing all results.
