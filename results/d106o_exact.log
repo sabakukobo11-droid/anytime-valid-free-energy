@@ -1,0 +1,40 @@
+{"cond": "drag, 1", "dF": 0.0, "R": 200, "bar_asym_width_median": 0.2865211556434101, "av_width_median": 0.389913612511009, "av_coverage": 0.995, "je_width_median": 0.7937719170017443, "je_coverage": 0.975, "sec": 28.4}
+{"cond": "drag, 3", "dF": 0.0, "R": 200, "bar_asym_width_median": 0.5659618333482147, "av_width_median": 0.7809032890945673, "av_coverage": 0.985, "je_width_median": 2.175638542928459, "je_coverage": 0.98, "sec": 27.2}
+{"cond": "drag, 6", "dF": 0.0, "R": 200, "bar_asym_width_median": 1.0199800826463932, "av_width_median": 1.4900193964131176, "av_coverage": 0.985, "je_width_median": 4.746346333344052, "je_coverage": 0.975, "sec": 25.2}
+{"cond": "k 1->10, tau 1", "dF": 1.151292546497023, "R": 200, "bar_asym_width_median": 0.16341835099025304, "av_width_median": 0.22685841657221317, "av_coverage": 0.975, "je_width_median": 0.40206723356662044, "je_coverage": 0.975, "sec": 35.3}
+{"cond": "k 1->100, tau 0.1", "dF": 2.302585092994046, "R": 200, "bar_asym_width_median": 0.4079911440003562, "av_width_median": 0.549809237010777, "av_coverage": 0.975, "je_width_median": 1.460916808515827, "je_coverage": 0.97, "sec": 32.4}
+{"cond": "k 1->10, tau 10", "dF": 1.151292546497023, "R": 200, "bar_asym_width_median": 0.079634472873168, "av_width_median": 0.14091763412579883, "av_coverage": 1.0, "je_width_median": 0.15714482046704226, "je_coverage": 0.985, "sec": 130.5}
+{"cond": "k 1->10, tau 0.1", "dF": 1.151292546497023, "R": 200, "bar_asym_width_median": 0.2454866690762997, "av_width_median": 0.3336794441565871, "av_coverage": 0.995, "je_width_median": 0.7255873426627786, "je_coverage": 0.985, "sec": 28.5}
+{"cond": "k 1->100, tau 0.01", "dF": 2.302585092994046, "R": 200, "bar_asym_width_median": 0.5324180657394644, "av_width_median": 0.7270495467819273, "av_coverage": 0.975, "je_width_median": 2.0661916554666906, "je_coverage": 0.965, "sec": 28.5}
+drag_diss1 0 3
+drag_diss1 50 56
+drag_diss1 100 107
+drag_diss1 150 160
+drag_diss1 200 214
+drag_diss1 250 268
+drag_diss1 300 323
+drag_diss1 350 376
+drag_diss1 400 430
+drag_diss1 450 482
+{"cond": "drag_diss1", "dF": 0.0, "target": 0.25, "R": 500, "av_stop_cov": 0.96, "av_stop_n_median": 540.0, "av_stop_n_mean": 520.16, "av_hit": 1.0, "av_cov_all_t": 0.956, "check_bar_stop_cov": 0.96, "check_bar_stop_n_mean": 273.92, "sec": 537.1}
+drag_diss3 0 3
+drag_diss3 50 63
+drag_diss3 100 121
+drag_diss3 150 183
+drag_diss3 200 244
+drag_diss3 250 304
+drag_diss3 300 363
+drag_diss3 350 421
+drag_diss3 400 479
+drag_diss3 450 541
+{"cond": "drag_diss3", "dF": 0.0, "target": 0.5, "R": 500, "av_stop_cov": 0.962, "av_stop_n_median": 520.0, "av_stop_n_mean": 512.88, "av_hit": 1.0, "av_cov_all_t": 0.95, "check_bar_stop_cov": 0.936, "check_bar_stop_n_mean": 268.56, "sec": 601.8}
+drag_diss6 0 3
+drag_diss6 50 63
+drag_diss6 100 125
+drag_diss6 150 188
+drag_diss6 200 251
+drag_diss6 250 335
+drag_diss6 300 405
+drag_diss6 350 479
+drag_diss6 400 553
+# run interrupted here (process stopped by the system for low memory); drag_diss6 and stiff_k100_tau0.1 were rerun separately: d106o_H_drag_diss6.log, d106o_H_stiff_k100_tau0.1.log

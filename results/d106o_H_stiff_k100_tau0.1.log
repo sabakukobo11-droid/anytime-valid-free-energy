@@ -1,0 +1,11 @@
+stiff_k100_tau0.1 0 1
+stiff_k100_tau0.1 50 15
+stiff_k100_tau0.1 100 28
+stiff_k100_tau0.1 150 43
+stiff_k100_tau0.1 200 57
+stiff_k100_tau0.1 250 71
+stiff_k100_tau0.1 300 85
+stiff_k100_tau0.1 350 98
+stiff_k100_tau0.1 400 114
+stiff_k100_tau0.1 450 130
+{"cond": "stiff_k100_tau0.1", "dF": 2.302585092994046, "target": 0.4, "R": 500, "av_stop_cov": 0.98, "av_stop_n_median": 420.0, "av_stop_n_mean": 402.44, "av_hit": 1.0, "av_cov_all_t": 0.978, "check_bar_stop_cov": 0.952, "check_bar_stop_n_mean": 219.0, "sec": 145.9}

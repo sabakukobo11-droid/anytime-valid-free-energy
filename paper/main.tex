@@ -23,7 +23,7 @@ We construct confidence sequences for $\dF$, valid at all sample sizes simultane
 For one-directional data the Jarzynski factor $e^{-\beta(W-\dF_0)}$ is an e-value.
 For paired forward and reverse data the Crooks theorem yields a bounded statistic with mean zero at the true $\dF$, from which a betting martingale gives an anytime-valid version of BAR (AV-BAR).
 No variance assumption or known range of the work is required.
-In simulations of driven harmonic traps, AV-BAR intervals are 1.33--1.46 times as wide as fixed-sample BAR intervals at 200 pairs.
+In simulations of driven harmonic traps, AV-BAR intervals are 1.35--1.46 times as wide as fixed-sample BAR intervals at 200 pairs in five conditions, and 1.8 times in a slow protocol with small work spread.
 On public molecular data (benzene hydration, 19 pairs of adjacent alchemical windows) the median ratio is 1.47, but it reaches 1.7--3.8 for windows with small work spread.
 We show that, as the spread vanishes, the Metropolis function in place of the Fermi function of BAR gives the largest gain per pair among statistics of this form, about twice that of the Fermi function; a mixture of the two statistics reduces the ratio for these windows to 1.6--2.1, at a cost of up to 8\% in width when the spread is large.
 We test a decision rule that stops as soon as the interval excludes a threshold, with up to 100 inspections.
@@ -212,11 +212,10 @@ For this process the work is exactly Gaussian, $W\sim\mathcal N(\sigma^2/2,\sigm
 Gaussian work is a favorable case for BAR; work distributions with heavier tails may affect the fixed-$N$ BAR intervals more, which we have not examined.
 EA is then dominated by rare trajectories with $W<0$.
 
-For each condition we draw $N=200$ forward and $N=200$ reverse work values, at nominal level $0.95$ ($\alpha=0.05$), with $K=25$ equally spaced betting fractions $c\in[0.02,0.98]$ and a $\dF_0$ grid of step $0.01$, which sets the resolution of the reported interval endpoints.
-The accepted grid points lie inside the exact interval, so grid-based widths are underestimated by at most two grid steps and grid-based coverage can only be lower than the exact coverage; this applies to Tables~\ref{tab:hard}--\ref{tab:rhs} and Fig.~\ref{fig:width}. In Table~\ref{tab:stop} the grid also affects when the width rule stops AV-BAR, which may stop slightly earlier than with exact endpoints.
-The threshold decisions (Table~\ref{tab:decision}) and Secs.~\ref{sec:benzene}--\ref{sec:mixedres} use exact endpoints (bisection) or, equivalently, test whether the threshold itself is rejected.
+For each condition we draw $N=200$ forward and $N=200$ reverse work values, at nominal level $0.95$ ($\alpha=0.05$), with $K=25$ equally spaced betting fractions $c\in[0.02,0.98]$.
+Interval endpoints of AV-BAR and JE are computed by bisection, to within $10^{-4}$ or better, and whether $\dF$ or a threshold $\theta$ lies in an interval is decided exactly, by testing whether that value is rejected.
 JE, AV-BAR, and EA are evaluated on $R=200$ replicates (EA peeking coverage on the first 100); EA uses percentile bootstrap intervals (200 resamples, forward data only).
-The entries of one table can come from separate runs with different random seeds (AV-BAR, JE/EA, and BAR in Table~\ref{tab:hard}; JE in Table~\ref{tab:rhs}), which explains small differences between tables.
+The entries of one table can come from separate runs with different random seeds (AV-BAR and JE, EA, and BAR in Table~\ref{tab:hard}; RHS in Table~\ref{tab:rhs}).
 The BAR reference is evaluated on $R=1000$ independent replicates with percentile bootstrap intervals from 1000 resamples, forward and reverse work being resampled independently.
 An interval from the asymptotic (sandwich) variance of the BAR estimating equation gave the same coverage and width to within 0.004 and 1\% in every condition; it is used wherever intervals must be recomputed at many inspections.
 For JE and AV-BAR a replicate counts as covered only if $\dF\in C_t$ at every $t=1,\dots,N$.
@@ -232,10 +231,10 @@ Binomial standard errors of the coverage are about 0.015 for $R=200$ and 0.007 f
 \begin{ruledtabular}
 \begin{tabular}{lccc}
 dissipation ($k_BT$) & 1 & 3 & 6\\ \hline
-AV-BAR coverage (every $t$) & 0.99 & 0.98 & 0.98\\
-AV-BAR width & 0.38 & 0.77 & 1.50\\
-JE coverage (every $t$) & 0.98 & 0.98 & 0.99\\
-JE width & 0.76 & 2.18 & 4.67\\
+AV-BAR coverage (every $t$) & 0.995 & 0.985 & 0.985\\
+AV-BAR width & 0.39 & 0.78 & 1.49\\
+JE coverage (every $t$) & 0.975 & 0.98 & 0.975\\
+JE width & 0.79 & 2.18 & 4.75\\
 BAR coverage, fixed $N$ & 0.958 & 0.944 & 0.950\\
 BAR coverage, peeking & 0.785 & 0.780 & 0.695\\
 BAR width & 0.286 & 0.564 & 1.024\\
@@ -255,10 +254,10 @@ EA bias & $+0.03$ & $+0.22$ & $+0.89$\\
 \begin{tabular}{lcc}
 $k_0{\to}k_1$, $\tau$ & $1{\to}10$, 1 & $1{\to}100$, 0.1\\ \hline
 dissipation ($k_BT$) & 0.63 & 12.1\\
-AV-BAR coverage (every $t$) & 0.985 & 0.955\\
-AV-BAR / BAR width & 1.36 & 1.35\\
-JE coverage (every $t$) & 0.975 & 0.985\\
-JE / BAR width & 2.35 & 3.62\\
+AV-BAR coverage (every $t$) & 0.975 & 0.975\\
+AV-BAR / BAR width & 1.40 & 1.35\\
+JE coverage (every $t$) & 0.975 & 0.97\\
+JE / BAR width & 2.48 & 3.59\\
 BAR coverage, fixed $N$ & 0.946 & 0.934\\
 BAR coverage, peeking & 0.774 & 0.783\\
 Bonferroni (100) / BAR width & 1.78 & 1.78\\
@@ -270,22 +269,22 @@ Tables~\ref{tab:hard} and~\ref{tab:easy} summarize the results.
 Both anytime-valid methods keep nominal coverage under continuous monitoring in every condition.
 EA loses coverage once the dissipation exceeds a few $k_BT$.
 BAR intervals have close to nominal coverage at fixed $N$ (0.934--0.958) but not under repeated inspection: with ten inspections the coverage falls to 0.70--0.79.
-AV-BAR is 1.33--1.46 times as wide as the fixed-$N$ BAR bootstrap interval, with little dependence on dissipation; the one-directional JE is 2.4--4.6 times as wide, increasing with dissipation.
+AV-BAR is 1.35--1.46 times as wide as the fixed-$N$ BAR bootstrap interval, with little dependence on dissipation; the one-directional JE is 2.5--4.6 times as wide, increasing with dissipation in the dragged trap.
 A closer comparison is with intervals that are valid for a schedule of inspections fixed in advance.
 For the ten inspections used here, the asymptotic BAR interval would be widened by a factor of 1.43 by a Bonferroni correction and of 1.30 by a Pocock group-sequential boundary~\cite{Pocock1977}; an O'Brien--Fleming boundary~\cite{OBrienFleming1979} widens it by 1.07 at the last inspection and more at earlier ones.
 For 100 inspections the Bonferroni and Pocock factors are 1.78 and 1.47.
 When the inspection schedule is known in advance, AV-BAR is therefore not narrower than a well-chosen group-sequential interval.
 Its distinguishing properties are that no schedule, number of inspections, or $\alpha$-spending function~\cite{LanDeMets1983} has to be fixed, and that its validity does not rest on a normal approximation.
-Three further stiffening-trap conditions ($k\,1{\to}10$ with $\tau\in\{10,0.1\}$; $k\,1{\to}100$ with $\tau=0.01$) gave JE coverage 0.97--0.985 under peeking at 2.0--4.0 times the width of a 200-resample BAR bootstrap interval.
+Three further stiffening-trap conditions ($k\,1{\to}10$ with $\tau\in\{10,0.1\}$; $k\,1{\to}100$ with $\tau=0.01$) gave coverage at every $t$ of 0.975--1.00 for AV-BAR and 0.965--0.985 for JE ($R=200$), at 1.36--1.77 and 2.0--3.9 times the median asymptotic BAR width; the largest AV-BAR ratio occurs for the slow protocol ($\tau=10$), whose work spread is small (Sec.~\ref{sec:mixed}).
 
 \begin{figure}[t]
 \includegraphics[width=\columnwidth]{fig_width.pdf}
-\caption{Median AV-BAR width divided by the median width of the asymptotic BAR interval at the same number of pairs $t$ ($R=500$ replicates per condition; same runs as Table~\ref{tab:stop}). The horizontal lines are the Bonferroni-corrected (dotted) and Pocock (dashed) BAR intervals for 100 inspections, whose width ratios are constant by construction. The AV-BAR endpoints are computed on a grid of step 0.01 within $\pm4$ of $\dF$ (step 0.1 out to $\pm15$ for $t\le400$, where the interval can be wider); the small steps at large $t$ come from this grid.}
+\caption{Median AV-BAR width divided by the median width of the asymptotic BAR interval at the same number of pairs $t$ ($R=500$ replicates per condition; same runs as Table~\ref{tab:stop}). The horizontal lines are the Bonferroni-corrected (dotted) and Pocock (dashed) BAR intervals for 100 inspections, whose width ratios are constant by construction. The ratio is evaluated at $t=20$, 40, 60, 100, 140, 200, 300, 400, 600, 800, 1000, 1400, and 2000.}
 \label{fig:width}
 \end{figure}
 
 Figure~\ref{fig:width} shows how the width ratio depends on the number of pairs.
-It is largest at small $t$ (2.4--3.7 at $t=20$) and lies between 1.31 and 1.47 for $200\le t\le2000$ in all four conditions, increasing slowly with $t$ in that range.
+It is largest at small $t$ (2.4--3.7 at $t=20$) and lies between 1.35 and 1.52 for $200\le t\le2000$ in all four conditions, increasing slowly with $t$ for $t\ge400$.
 Some growth is unavoidable: by the law of the iterated logarithm, the width of any confidence sequence must eventually exceed that of a fixed-$N$ interval by a factor of order $\sqrt{\log\log t}$~\cite{Howard2021}.
 We have not examined $t>2000$.
 
@@ -302,19 +301,19 @@ For fairness, RHS is given $2N$ forward samples, matching our total budget of $N
 \begin{ruledtabular}
 \begin{tabular}{lccccc}
 condition & AV-BAR & JE & RHS known & RHS data & RHS data cov.\\ \hline
-drag, 1 & 0.38 (0.99) & 0.79 (0.975) & 9.0 (1.00) & 2.7 & 1.00 / 0.995\\
-drag, 3 & 0.77 (0.98) & 2.16 (0.995) & 16.8 (1.00) & 4.9 & 1.00 / 0.81\\
-drag, 6 & 1.50 (0.98) & 4.72 (0.975) & 24.2 (1.00) & 7.1 & 0.845 / 0.33\\
-$k\,1{\to}10$ & 0.22 (0.985) & 0.39 (0.97) & 0.46 (1.00) & 0.42 & 1.00 / 1.00\\
-$k\,1{\to}100$ & 0.55 (0.955) & 1.48 (0.98) & 1.49 (1.00) & 1.24 & 1.00 / 0.995\\
+drag, 1 & 0.39 (0.995) & 0.79 (0.975) & 9.0 (1.00) & 2.7 & 1.00 / 0.995\\
+drag, 3 & 0.78 (0.985) & 2.18 (0.98) & 16.8 (1.00) & 4.9 & 1.00 / 0.81\\
+drag, 6 & 1.49 (0.985) & 4.75 (0.975) & 24.2 (1.00) & 7.1 & 0.845 / 0.33\\
+$k\,1{\to}10$ & 0.23 (0.975) & 0.40 (0.975) & 0.46 (1.00) & 0.42 & 1.00 / 1.00\\
+$k\,1{\to}100$ & 0.55 (0.975) & 1.46 (0.97) & 1.49 (1.00) & 1.24 & 1.00 / 0.995\\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
 
-With a valid range, the RHS bound is 2--24 times wider than AV-BAR at equal total sample size (Table~\ref{tab:rhs}).
+With a valid range, the RHS bound is 2--23 times wider than AV-BAR at equal total sample size (Table~\ref{tab:rhs}).
 The gap is largest in the dragged trap, where the range term $e^{-W_{\min}}-e^{-W_{\max}}$ of the Bernstein bound is dominated by the lower end of the assumed range ($W_{\min}\approx-21.7$ at dissipation 6), so the factor depends on that choice.
-With a narrower range of mean $\pm5\sigma$, still valid with probability $1-2\times10^{-4}$ for 400 samples, the RHS widths are 4.8, 9.4, and 13.8, or 9--13 times the AV-BAR width.
-In the stiffening trap, where the physical bound $W\ge0$ is used, the factor is 2.1--2.7, and JE, which like RHS is built on the Jarzynski factor, is about as wide as RHS at $k\,1{\to}100$ (1.48 vs.\ 1.49).
+With a narrower range of mean $\pm5\sigma$, still valid with probability $1-2\times10^{-4}$ for 400 samples, the RHS widths are 4.8, 9.4, and 13.8, or 9--12 times the AV-BAR width.
+In the stiffening trap, where the physical bound $W\ge0$ is used, the factor is 2.0--2.7, and JE, which like RHS is built on the Jarzynski factor, is about as wide as RHS at $k\,1{\to}100$ (1.46 vs.\ 1.49).
 Part of the remaining difference reflects the information in the reverse work used by AV-BAR, whereas RHS uses forward work only.
 With a data-estimated range, RHS loses coverage at high dissipation (0.845 at fixed $N$, 0.33 under peeking).
 Our methods contain no range term.
@@ -337,18 +336,18 @@ As a control, BAR is also evaluated at a fixed sample size equal to the median n
 \begin{tabular}{lcccccccccc}
  & & \multicolumn{3}{c}{BAR} & \multicolumn{2}{c}{AV-BAR} & Pocock & OBF & Bonf.\\
 condition & $w$ & cov. & control & pairs & cov. & pairs & pairs & pairs & pairs\\ \hline
-drag, 1 & 0.25 & 0.960 & 0.954 & 280 & 0.950 & 460 & 580 & 820 & 840\\
-drag, 3 & 0.5 & 0.936 & 0.942 & 260 & 0.960 & 500 & 580 & 820 & 840\\
-drag, 6 & 1.0 & 0.942 & 0.932 & 220 & 0.972 & 420 & 480 & 740 & 680\\
-$k\,1{\to}100$ & 0.4 & 0.952 & 0.946 & 220 & 0.976 & 400 & 460 & 740 & 660\\
+drag, 1 & 0.25 & 0.960 & 0.954 & 280 & 0.960 & 540 & 580 & 820 & 840\\
+drag, 3 & 0.5 & 0.936 & 0.942 & 260 & 0.962 & 520 & 580 & 820 & 840\\
+drag, 6 & 1.0 & 0.942 & 0.932 & 220 & 0.974 & 440 & 480 & 740 & 680\\
+$k\,1{\to}100$ & 0.4 & 0.952 & 0.946 & 220 & 0.980 & 420 & 460 & 740 & 660\\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
 
 BAR coverage at the stopping time (0.936--0.960) differs from the fixed-size control by at most one standard error (Table~\ref{tab:stop}).
 Width-based stopping therefore does not degrade the BAR interval in these systems, in agreement with the asymptotic validity of fixed-width sequential intervals~\cite{ChowRobbins1965}.
-AV-BAR also retains coverage (0.950--0.976) but needs 1.6--1.9 times as many pairs; the group-sequential intervals need more (Pocock 1.1--1.3 times, O'Brien--Fleming 1.6--1.9 times the AV-BAR number), as does Bonferroni.
-The coverage of the Pocock interval at every one of the 100 inspections is 0.88--0.94, compared with 0.94--0.97 for AV-BAR.
+AV-BAR also retains coverage (0.960--0.980) but needs 1.9--2.0 times as many pairs; the group-sequential intervals need more (Pocock 1.07--1.12 times, O'Brien--Fleming 1.5--1.8 times the AV-BAR number), as does Bonferroni.
+The coverage of the Pocock interval at every one of the 100 inspections is 0.88--0.94, compared with 0.95--0.98 for AV-BAR.
 For width-based stopping alone, a standard BAR interval is adequate.
 
 \emph{Threshold decisions.}
@@ -389,7 +388,6 @@ $k\,1{\to}100$ & 0.4 & AV-BAR & 0.030 & 455--491 & 115--143\\
 \end{table}
 
 With the threshold at the true value, BAR reaches a wrong conclusion in 37--48\% of replicates (95\% Wilson interval for dissipation 1: 0.33--0.41), and AV-BAR in 3.0--3.6\% (dissipation 1: 0.023--0.056) (Table~\ref{tab:decision}).
-(The AV-BAR entries of this table are computed by testing whether $\theta$ itself is rejected; version~1.3 of this work evaluated them on the $\dF_0$ grid, which counted some intervals whose exact end lay within one grid step beyond $\theta$ as excluding it and gave 3.0--4.8\% and slightly fewer pairs.)
 The group-sequential intervals are designed for exactly these 100 inspections.
 The Pocock interval nevertheless exceeds the nominal rate in all four conditions (6.2--12.0\%; 95\% Wilson interval 0.094--0.151 at dissipation 6).
 Its wrong conclusions are reached early (median 40--260 pairs), where the normal approximation to the BAR estimator is least accurate; we have not isolated this cause further.
@@ -410,7 +408,6 @@ Over the 19 window pairs the standard deviation of $W_F$ ranges from 0.16 to 0.9
 Each series is cut into consecutive non-overlapping blocks of $L$ pairs, and each block is one replicate ($L=200$: 220 replicates; $L=400$: 110 replicates).
 Because the true $\dF$ is unknown, the reference value for a replicate is the BAR estimate from the remaining data of the same window pair, which shares no samples with the replicate; its own uncertainty is not accounted for.
 The threshold rule of Sec.~\ref{sec:stop} is applied with inspections every 20 pairs up to $L$; Bonferroni uses level $\alpha/(L/20)$.
-AV-BAR endpoints are computed exactly (bisection); version~1.3 of this work used a $\dF_0$ grid of step 0.01, which is coarse compared with the BAR widths of 0.02--0.03 in the narrowest window pairs and underestimated the AV-BAR widths there.
 
 \begin{table}[t]
 \caption{Benzene hydration data, threshold decisions with inspections every 20 pairs up to $L$ (19 adjacent window pairs; 220 replicates for $L=200$, 110 for $L=400$). Wrong: fraction of replicates with any conclusion when $\theta$ equals the reference value (95\% Wilson interval). Correct and pairs: fraction of correct conclusions and mean number of pairs (undecided replicates counted at $L$) when $\theta$ is displaced by $2\delta$ below and above, $\delta$ being the median half-width of the fixed-$L$ BAR interval for that window pair. Mixed: mixed AV-BAR (Sec.~\ref{sec:mixed}).}
@@ -477,7 +474,7 @@ For $\sigma=0.1$ the ratio remains 2.6 at 200 pairs: the Proposition improves th
 \subsection{Variants that did not help}
 \label{sec:variants}
 
-Two variants of JE were tested (30 replicates); both are valid but wider than fixed-grid mixing.
+Two variants of JE were tested (30 replicates, endpoints on a $\dF_0$ grid of step 0.01); both are valid but wider than fixed-grid mixing.
 Predictable plug-in betting fractions (aGRAPA-type) gave widths 0.75 vs.\ 0.68 at dissipation 1 and 5.39 vs.\ 4.36 at dissipation 6.
 Mixing over tempered e-values $e^{-\theta(W-\dF_0)}$, $\theta\in\{1/8,1/4,1/2,1\}$ (supermartingales for $\theta\le1$ by Jensen's inequality), gave 0.89 and 6.61.
 The reduction in width relative to JE came from the bounded Crooks statistic, not from the choice of betting fractions.
@@ -488,7 +485,7 @@ The reduction in width relative to JE came from the bounded Crooks statistic, no
 AV-BAR can be used in BAR workflows that collect forward and reverse work in equal numbers.
 In our tests its advantage over a fixed-sample BAR interval did not lie in coverage at a fixed or width-determined sample size, where standard BAR performed close to its nominal level.
 It lies in procedures in which the running estimate influences what is concluded or when sampling ends: the interval may be inspected after every pair and a conclusion drawn at any time, with the error rate bounded by $\alpha$.
-The price is a width 1.33--1.46 times that of BAR at 200 pairs in the model systems and 1.35--1.54 times on most benzene window pairs, larger (up to 3.8 times) for window pairs with small work spread, where mixed AV-BAR reduces it to at most 2.1, and correspondingly more samples for a given precision or decision.
+The price is a width 1.35--1.46 times that of BAR at 200 pairs in the main model-system conditions and 1.35--1.54 times on most benzene window pairs, larger (up to 3.8 times) for window pairs with small work spread, where mixed AV-BAR reduces it to at most 2.1, and correspondingly more samples for a given precision or decision.
 Group-sequential intervals are designed for an inspection schedule fixed in advance and can be as narrow or narrower, but their error control rests on the normal approximation; in our threshold experiment the Pocock interval exceeded the nominal error rate (6--12\%).
 AV-BAR is intended for cases in which the schedule cannot be fixed in advance, or in which a guarantee that does not rely on asymptotic normality is wanted.
 This includes rules that depend on the running estimate, such as sampling until the estimate stops changing~\cite{Mey2020}: with AV-BAR the stated error rate still holds under assumptions (A1)--(A3), whereas a fixed-sample interval offers no such guarantee.

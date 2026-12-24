@@ -1,0 +1,11 @@
+drag_diss6 0 12
+drag_diss6 50 30
+drag_diss6 100 48
+drag_diss6 150 65
+drag_diss6 200 83
+drag_diss6 250 100
+drag_diss6 300 116
+drag_diss6 350 132
+drag_diss6 400 150
+drag_diss6 450 168
+{"cond": "drag_diss6", "dF": 0.0, "target": 1.0, "R": 500, "av_stop_cov": 0.974, "av_stop_n_median": 440.0, "av_stop_n_mean": 429.88, "av_hit": 1.0, "av_cov_all_t": 0.966, "check_bar_stop_cov": 0.942, "check_bar_stop_n_mean": 219.48, "sec": 185.9}
