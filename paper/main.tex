@@ -25,7 +25,7 @@ For paired forward and reverse data the Crooks theorem yields a bounded statisti
 No variance assumption or known range of the work is required.
 In simulations of driven harmonic traps, AV-BAR intervals are 1.33--1.46 times as wide as fixed-sample BAR intervals at 200 pairs.
 On public molecular data (benzene hydration, 19 pairs of adjacent alchemical windows) the median ratio is 1.47, but it reaches 1.7--3.8 for windows with small work spread.
-We show that, as the spread vanishes, the Metropolis function in place of the Fermi function of BAR gives the largest gain per pair among statistics of this form, about twice that of the Fermi function; a mixture of the two statistics reduces the ratio for these windows to 1.6--2.1, at a cost of 1--7\% in width when the spread is large.
+We show that, as the spread vanishes, the Metropolis function in place of the Fermi function of BAR gives the largest gain per pair among statistics of this form, about twice that of the Fermi function; a mixture of the two statistics reduces the ratio for these windows to 1.6--2.1, at a cost of up to 8\% in width when the spread is large.
 We test a decision rule that stops as soon as the interval excludes a threshold, with up to 100 inspections.
 With the threshold at the true value, the nominal 95\% BAR interval gives a wrong conclusion in 37--48\% of replicates, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--4\%; AV-BAR uses 1.7--2.8 times as many pairs as BAR.
 On the benzene data, with 10 or 20 inspections, the corresponding rates are 21--24\% for BAR and 0.9--2.7\% for the two versions of AV-BAR.
@@ -448,7 +448,7 @@ Mixed AV-BAR reduces the ratio for the six narrow pairs to 1.62--2.11 at $L=200$
 \label{sec:mixedres}
 
 Table~\ref{tab:mixed} compares the width of AV-BAR and mixed AV-BAR (Sec.~\ref{sec:mixed}) with the fixed-$N$ asymptotic BAR interval for Gaussian work satisfying (A3), $W_F,W_R\sim\mathcal N(\sigma^2/2,\sigma^2)$ with $\dF=0$, over a range of spreads $\sigma$ that includes the benzene window pairs, and for the four model systems of Sec.~\ref{sec:stop}.
-For $\sigma\le0.16$ mixed AV-BAR is 1.4--2.2 times narrower than AV-BAR; for $\sigma\ge0.6$ and in the model systems it is 1--7\% wider, the price of splitting the wealth between the two statistics.
+For $\sigma\le0.16$ mixed AV-BAR is 1.4--2.2 times narrower than AV-BAR; for $\sigma\ge0.6$ and in the model systems it is 1--7\% wider, the price of splitting the wealth between the two statistics, and for the 13 benzene window pairs with a work standard deviation of at least 0.58 the median width changes by $-0.5$ to $+8\%$ (Sec.~\ref{sec:benzene}).
 In separate runs with more replicates the fraction of replicates in which $\dF$ was excluded at some $t$ was 0.020 (2000 replicates, $\sigma=1$, $N=200$), 0.002 and 0.011 (1000 each, $\sigma=0.16$, $N=200$ and $\sigma=0.3$, $N=400$), and 0.029 ($\sigma=2$, $N=400$), compared with 0.015, 0, 0.001, and 0.028 for AV-BAR.
 
 \begin{table}[t]
