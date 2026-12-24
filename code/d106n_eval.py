@@ -1,4 +1,4 @@
-"""D106n: evaluation of the mixed AV-BAR (Sec. III C, Sec. IV G, Tables VI-VII).
+"""D106n: evaluation of the mixed AV-BAR (Sec. III C, Sec. IV E, IV G, Tables VI, VIII).
 
 All AV-BAR intervals are computed with the package (src/avbar, exact endpoints by bisection),
 for method="fermi" (versions <= 1.3) and method="mixed" (default from 1.4).  Intervals are

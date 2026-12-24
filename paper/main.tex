@@ -29,7 +29,7 @@ We show that, as the spread vanishes, the Metropolis function in place of the Fe
 With unequal numbers of forward and reverse work values, grouping the values into blocks keeps the guarantee and uses all data; with four times as many forward as reverse values this narrows the interval by 14--31\% compared with discarding the excess.
 We test a decision rule that stops as soon as the interval excludes a threshold, with up to 100 inspections.
 With the threshold at the true value, the nominal 95\% BAR interval gives a wrong conclusion in 37--48\% of replicates, a Pocock group-sequential interval in 6--12\%, and AV-BAR in 3--4\%; AV-BAR uses 1.7--2.8 times as many pairs as BAR.
-On the benzene data, with 10 or 20 inspections, the corresponding rates are 21--24\% for BAR and 0.9--2.7\% for the two versions of AV-BAR.
+On the benzene data, with 10 or 20 inspections, the corresponding rates are 21--24\% for BAR and 0.9--2.7\% for the two versions of AV-BAR; on a protein--ligand data set (TYK2), in which thinning leaves some correlation, they are 38\% for BAR and 1.5--7.6\%.
 When sampling stops only because the interval has become narrow, standard BAR intervals retain nominal coverage, as expected from classical results on fixed-width sequential intervals.
 AV-BAR is also narrower than recent fixed-sample bounds that assume a known range of the work.
 \end{abstract}
@@ -457,6 +457,47 @@ This is the regime of the Proposition in Sec.~\ref{sec:mixed}: when the work spr
 Alchemical windows are usually spaced to give good overlap, which is the regime in which this excess is largest.
 Mixed AV-BAR reduces the ratio for the six narrow pairs to 1.62--2.11 at $L=200$ (1.98 for the narrowest pair at $L=400$) and changes it to 1.40--1.57 for the other 13 (median over all pairs 1.53).
 
+\subsection{Molecular data: TYK2 ligand perturbation}
+\label{sec:tyk2}
+
+As a second data set, from a different simulation engine and type of system, we use the relative binding free-energy calculation for the TYK2 ligands ejm\_47$\to$ejm\_31~\cite{Wang2015,Lee2020} distributed with alchemlyb~\cite{Wu2024} (AMBER, 300~K; protein--ligand complex, 24229 atoms, and ligand in water, 9932 atoms; 12 windows of 5~ns and 2500 frames each per leg, with the energies of every window stored).
+Work values, thinning, blocks, reference values, and the decision rule are exactly as for benzene (Sec.~\ref{sec:benzene}); only the reading of the data is new.
+The statistical inefficiency is 2 for every series, leaving 1250 samples per direction, and the 22 adjacent window pairs give 132 replicates for $L=200$ and 66 for $L=400$.
+The standard deviation of $W_F$ ranges from 0.011 to 1.80 and the dissipation from 0.00 to 6.99, so this data set contains both much narrower and much more dissipative window pairs than benzene.
+We also examined the NAMD Tyr$\to$Ala data set of alchemtest (20 windows of 1001 frames); after thinning (statistical inefficiency 6--100) no window pair has 200 samples in both directions, so it cannot be evaluated with the same blocks and is not used.
+
+\begin{table}[t]
+\caption{TYK2 data, as Table~\ref{tab:benzene} (22 adjacent window pairs; 132 replicates for $L=200$, 66 for $L=400$).}
+\label{tab:tyk2}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+$L$ & method & wrong, $\theta=$ ref. & correct, $\pm2\delta$ & pairs, $\pm2\delta$\\ \hline
+200 & AV-BAR & 0.030 (0.012--0.075) & 0.61--0.62 & 145--148\\
+ & Mixed & 0.053 (0.026--0.105) & 0.65--0.70 & 142--144\\
+ & BAR & 0.379 (0.301--0.464) & 0.95 & 65--74\\
+ & Bonferroni & 0.114 (0.070--0.179) & 0.83--0.86 & 105--111\\ \hline
+400 & AV-BAR & 0.015 (0.003--0.081) & 0.62--0.67 & 262--267\\
+ & Mixed & 0.076 (0.033--0.165) & 0.73--0.76 & 255--264\\
+ & BAR & 0.379 (0.271--0.499) & 0.94--0.95 & 114--116\\
+ & Bonferroni & 0.091 (0.042--0.184) & 0.83--0.88 & 215--218\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+With the threshold at the reference value, BAR reaches a wrong conclusion in 38\% of replicates, the Bonferroni interval in 9--11\%, AV-BAR in 1.5--3.0\%, and mixed AV-BAR in 5.3 and 7.6\% (7 of 132 and 5 of 66; Table~\ref{tab:tyk2}).
+These rates are higher than for benzene for every method, and the fixed-$L$ BAR interval covers the reference in only 0.886 and 0.894 of replicates even without repeated inspection (benzene: 0.936 and 0.955).
+The block BAR estimates scatter around the reference more than independent samples allow: the standard deviation of (estimate $-$ reference)/(asymptotic standard error) is 1.20 and 1.34 ($L=200$ and 400), compared with 1.09 and 1.21 expected from the sampling error of the block and of the reference, whereas for benzene it is 1.03 and 1.02 (expected 1.05 and 1.10).
+Thinning by the estimated statistical inefficiency therefore leaves some correlation in this data set, which violates assumption (A2) and raises every method's error rate.
+Shuffling the samples within each window (five shuffles) reduced the misses of mixed AV-BAR to 2--4 of 132 and 0--5 of 66 (AV-BAR 2--4 and 0--6), and those of BAR to 34--48 and 22--32.
+The misses of mixed AV-BAR in time order are close to the reference: the median distance from the interval to the reference is 0.04 and 0.02 (maximum 0.16 and 0.15).
+With the threshold displaced by $2\delta$, mixed AV-BAR needs 1.9--2.3 times as many pairs as BAR and leaves 24--35\% of replicates undecided at $L$ (BAR 3--5\%); BAR reached a conclusion in the wrong direction in 2 and 3 replicates, Bonferroni in 1, the AV-BAR variants in none (at $\pm\delta$, BAR in 9 and 9, AV-BAR and mixed AV-BAR in 1 each at $L=400$).
+
+For the 16 window pairs with a work standard deviation of at least 0.3 the median width of mixed AV-BAR is 1.28--1.68 times the BAR width at $L=200$ (AV-BAR 1.24--1.84; median over all replicates 1.52 and 1.44), similar to the benzene values.
+At $L=400$ one pair (complex leg, dissipation 2.35) has a median ratio of 1.07 (AV-BAR 0.91) over its three replicates (mixed AV-BAR widths 0.13, 0.23, and 0.32 against BAR widths of 0.21--0.22): an interval that is the intersection over all $t$ can be narrower than the fixed-$L$ interval.
+The four pairs with standard deviations of 0.10--0.14 give 2.1--2.5 for mixed AV-BAR (AV-BAR 3.8--5.5).
+The two end-state pairs with standard deviations of 0.011 and 0.014 show the $1/t$ regime in its extreme form: the BAR width is 0.002--0.003, while the width of AV-BAR is 0.11 and that of mixed AV-BAR 0.045 at $L=200$ (0.054 and 0.022 at $L=400$), ratios of 40--49 and 16--20.
+In absolute terms this floor is small (0.045 in units of $kT$ is 0.027~kcal/mol at 300~K) and falls as $1/L$, but for such pairs the ratio to BAR is not a useful summary.
+
 \subsection{Mixed AV-BAR}
 \label{sec:mixedres}
 
@@ -526,17 +567,19 @@ The reduction in width relative to JE came from the bounded Crooks statistic, no
 AV-BAR can be used in BAR workflows that collect forward and reverse work, in equal or unequal numbers.
 In our tests its advantage over a fixed-sample BAR interval did not lie in coverage at a fixed or width-determined sample size, where standard BAR performed close to its nominal level.
 It lies in procedures in which the running estimate influences what is concluded or when sampling ends: the interval may be inspected after every pair and a conclusion drawn at any time, with the error rate bounded by $\alpha$.
-The price is a width 1.35--1.46 times that of BAR at 200 pairs in the main model-system conditions and 1.35--1.54 times on most benzene window pairs, larger (up to 3.8 times) for window pairs with small work spread, where mixed AV-BAR reduces it to at most 2.1, and correspondingly more samples for a given precision or decision.
+The price is a width 1.35--1.46 times that of BAR at 200 pairs in the main model-system conditions and 1.35--1.54 times on most benzene window pairs (mixed AV-BAR 1.28--1.68 on TYK2 window pairs with a work standard deviation of at least 0.3), larger (up to 3.8 times on benzene) for window pairs with small work spread, where mixed AV-BAR reduces it to at most 2.1, and correspondingly more samples for a given precision or decision.
 Group-sequential intervals are designed for an inspection schedule fixed in advance and can be as narrow or narrower, but their error control rests on the normal approximation; in our threshold experiment the Pocock interval exceeded the nominal error rate (6--12\%).
 AV-BAR is intended for cases in which the schedule cannot be fixed in advance, or in which a guarantee that does not rely on asymptotic normality is wanted.
 This includes rules that depend on the running estimate, such as sampling until the estimate stops changing~\cite{Mey2020}: with AV-BAR the stated error rate still holds under assumptions (A1)--(A3), whereas a fixed-sample interval offers no such guarantee.
 JE serves one-directional data, such as pulling experiments without reverse protocols, at a higher width cost.
 
 \emph{Limitations.}
-Besides two exactly controllable model systems we have tested one molecular data set, with a reference estimate in place of the true $\dF$ and replicates cut from a single trajectory per window; larger benchmarks and finite-time switching protocols remain to be tested.
+Besides two exactly controllable model systems we have tested two molecular data sets, with a reference estimate in place of the true $\dF$ and replicates cut from a single trajectory per window; larger benchmarks and finite-time switching protocols remain to be tested.
+The guarantee assumes independent samples, and thinning by the estimated statistical inefficiency does not ensure this: on the TYK2 data, where the block estimates scatter more than independent samples allow, mixed AV-BAR gave a wrong conclusion in 5.3 and 7.6\% of replicates (95\% intervals 2.6--10.5 and 3.3--16.5\%), against 38\% for BAR and 9--11\% for Bonferroni (Sec.~\ref{sec:tyk2}).
+For nearly deterministic work, as in end-state window pairs with a work standard deviation of about 0.01, the width of AV-BAR has a floor of order $1/t$ that is tens of times the BAR width, although small in absolute terms.
 For windows with small work spread AV-BAR is considerably wider than BAR at a few hundred pairs (Sec.~\ref{sec:benzene}), because the betting fractions cannot exceed one; well-overlapping alchemical windows are in this regime.
 Mixed AV-BAR halves the excess in the limit of vanishing spread, but a ratio of about 2 remains for the narrowest benzene window pairs at 200 pairs, and it is slightly wider than AV-BAR when the spread is large.
-With a small number of inspections fixed in advance, a Bonferroni-corrected BAR interval also kept the wrong-conclusion rate below the nominal level on the benzene data (1.8--4.1\%), with no more pairs than AV-BAR.
+With a small number of inspections fixed in advance, a Bonferroni-corrected BAR interval also kept the wrong-conclusion rate below the nominal level on the benzene data (1.8--4.1\%), with no more pairs than AV-BAR, but not on the TYK2 data (9--11\%).
 Assumptions (A1)--(A3) are required: correlated trajectories, nonequilibrium initial states, or imperfect protocols invalidate the guarantee.
 With unequal numbers of forward and reverse values the width relative to BAR grows with the imbalance (Sec.~\ref{sec:unequalres}), since the number of betting rounds is that of the scarcer direction.
 The width ratio has been characterized only up to 2000 pairs (Fig.~\ref{fig:width}), and the stopping experiments use a single inspection interval of 20 pairs.
@@ -581,6 +624,8 @@ The derivations, simulation code, numerical experiments, and manuscript text wer
 \bibitem{LanDeMets1983} K. K. G. Lan and D. L. DeMets, Biometrika \textbf{70}, 659 (1983).
 \bibitem{Wu2024} Z. Wu, D. L. Dotson, I. Alibay, B. K. Allen, M. S. Barhaghi, J. H\'enin, T. T. Joseph, I. M. Kenney, H. Lee, H. Li, V. Lim, S. Liu, D. Marson, P. T. Merz, A. Schlaich, D. Mobley, M. R. Shirts, and O. Beckstein, J. Open Source Softw. \textbf{9}, 6934 (2024).
 \bibitem{Chodera2007} J. D. Chodera, W. C. Swope, J. W. Pitera, C. Seok, and K. A. Dill, J. Chem. Theory Comput. \textbf{3}, 26 (2007).
+\bibitem{Wang2015} L. Wang, Y. Wu, Y. Deng, B. Kim, L. Pierce, G. Krilov, D. Lupyan, S. Robinson, M. K. Dahlgren, J. Greenwood, D. L. Romero, C. Masse, J. L. Knight, T. Steinbrecher, T. Beuming, W. Damm, E. Harder, W. Sherman, M. Brewer, R. Wester, M. Murcko, L. Frye, R. Farid, T. Lin, D. L. Mobley, W. L. Jorgensen, B. J. Berne, R. A. Friesner, and R. Abel, J. Am. Chem. Soc. \textbf{137}, 2695 (2015).
+\bibitem{Lee2020} T.-S. Lee, Z. Lin, B. K. Allen, C. Lin, B. K. Radak, Y. Tao, H.-C. Tsai, W. Sherman, and D. M. York, J. Chem. Theory Comput. \textbf{16}, 5512 (2020).
 \end{thebibliography}
 
 \end{document}

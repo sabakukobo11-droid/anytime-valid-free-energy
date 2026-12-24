@@ -1,4 +1,4 @@
-"""D106p: unequal numbers of forward and reverse work values (Sec. III D / IV G).
+"""D106p: unequal numbers of forward and reverse work values (Sec. III D / IV H, Table IX).
 
 n_R = 100 reverse values, n_F in {100, 200, 400} forward values, R = 500 replicates per condition.
 Compared: the package with blocks (default), the package on the first n_R forward values only

@@ -1,0 +1,56 @@
+[{"pair": "c0", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.011469005857113974, "diss": 0.00021377705146889692}, {"pair": "c1", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.10333008801884642, "diss": 0.01450578077635642}, {"pair": "c2", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.3459738995958224, "diss": 0.19910387819779785}, {"pair": "c3", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.6735820103012203, "diss": 0.5201216282483259}, {"pair": "c4", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.1046071928950199, "diss": 2.3500951864199564}, {"pair": "c5", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.4993736118613483, "diss": 4.744932263002056}, {"pair": "c6", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.7990111070725765, "diss": 6.984544481683374}, {"pair": "c7", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.7619961345808104, "diss": 6.81848949669713}, {"pair": "c8", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.2680450790701876, "diss": 3.68567837494251}, {"pair": "c9", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.7123214026633344, "diss": 1.12462529251721}, {"pair": "c10", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.1387620018830738, "diss": 0.03253033957185744}, {"pair": "s0", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.014123164273247432, "diss": 1.806625227455949e-05}, {"pair": "s1", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.11341817474621327, "diss": 0.010108824283874024}, {"pair": "s2", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.35156744949854807, "diss": 0.1432154794501319}, {"pair": "s3", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.6583180887299038, "diss": 0.5222729856885229}, {"pair": "s4", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.0038668600921004, "diss": 1.830317454375665}, {"pair": "s5", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.3513403945834908, "diss": 3.743099513293492}, {"pair": "s6", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.517811890932058, "diss": 5.878478287878657}, {"pair": "s7", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.6207538833415016, "diss": 5.787342460641675}, {"pair": "s8", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 1.210139882165618, "diss": 3.5868921440796457}, {"pair": "s9", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.7079048986301659, "diss": 0.8705214946128512}, {"pair": "s10", "n_F": 1250, "n_R": 1250, "g_F": 2, "g_R": 2, "sd_WF": 0.13347022253467558, "diss": 0.03132496641743594}]
+{"L": 200, "offset_delta": 0.0, "method": "fermi", "n_wrong": 4, "p_wrong": 0.030303030303030304, "p_correct": 0.0, "p_none": 0.9696969696969697, "n_mean_all": 198.03030303030303}
+{"L": 200, "offset_delta": 0.0, "method": "mixed", "n_wrong": 7, "p_wrong": 0.05303030303030303, "p_correct": 0.0, "p_none": 0.946969696969697, "n_mean_all": 193.63636363636363}
+{"L": 200, "offset_delta": 0.0, "method": "BAR", "n_wrong": 50, "p_wrong": 0.3787878787878788, "p_correct": 0.0, "p_none": 0.6212121212121212, "n_mean_all": 149.54545454545453}
+{"L": 200, "offset_delta": 0.0, "method": "Bonferroni", "n_wrong": 15, "p_wrong": 0.11363636363636363, "p_correct": 0.0, "p_none": 0.8863636363636364, "n_mean_all": 186.21212121212122}
+{"L": 200, "offset_delta": -1.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.1893939393939394, "p_none": 0.8106060606060606, "n_mean_all": 186.21212121212122}
+{"L": 200, "offset_delta": -1.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.18181818181818182, "p_none": 0.8181818181818182, "n_mean_all": 184.54545454545453}
+{"L": 200, "offset_delta": -1.0, "method": "BAR", "n_wrong": 4, "p_wrong": 0.030303030303030304, "p_correct": 0.5984848484848485, "p_none": 0.3712121212121212, "n_mean_all": 122.12121212121212}
+{"L": 200, "offset_delta": -1.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.3712121212121212, "p_none": 0.6287878787878788, "n_mean_all": 160.0}
+{"L": 200, "offset_delta": 1.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.1893939393939394, "p_none": 0.8106060606060606, "n_mean_all": 187.12121212121212}
+{"L": 200, "offset_delta": 1.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.16666666666666666, "p_none": 0.8333333333333334, "n_mean_all": 185.75757575757575}
+{"L": 200, "offset_delta": 1.0, "method": "BAR", "n_wrong": 5, "p_wrong": 0.03787878787878788, "p_correct": 0.6136363636363636, "p_none": 0.3484848484848485, "n_mean_all": 129.84848484848484}
+{"L": 200, "offset_delta": 1.0, "method": "Bonferroni", "n_wrong": 2, "p_wrong": 0.015151515151515152, "p_correct": 0.2727272727272727, "p_none": 0.7121212121212122, "n_mean_all": 167.42424242424244}
+{"L": 200, "offset_delta": -2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.6060606060606061, "p_none": 0.3939393939393939, "n_mean_all": 147.72727272727272}
+{"L": 200, "offset_delta": -2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.6515151515151515, "p_none": 0.3484848484848485, "n_mean_all": 143.63636363636363}
+{"L": 200, "offset_delta": -2.0, "method": "BAR", "n_wrong": 1, "p_wrong": 0.007575757575757576, "p_correct": 0.946969696969697, "p_none": 0.045454545454545456, "n_mean_all": 64.6969696969697}
+{"L": 200, "offset_delta": -2.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8333333333333334, "p_none": 0.16666666666666666, "n_mean_all": 105.15151515151516}
+{"L": 200, "offset_delta": 2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.6212121212121212, "p_none": 0.3787878787878788, "n_mean_all": 144.84848484848484}
+{"L": 200, "offset_delta": 2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.696969696969697, "p_none": 0.30303030303030304, "n_mean_all": 142.27272727272728}
+{"L": 200, "offset_delta": 2.0, "method": "BAR", "n_wrong": 1, "p_wrong": 0.007575757575757576, "p_correct": 0.9545454545454546, "p_none": 0.03787878787878788, "n_mean_all": 74.0909090909091}
+{"L": 200, "offset_delta": 2.0, "method": "Bonferroni", "n_wrong": 1, "p_wrong": 0.007575757575757576, "p_correct": 0.8636363636363636, "p_none": 0.12878787878787878, "n_mean_all": 111.06060606060606}
+{"L": 400, "offset_delta": 0.0, "method": "fermi", "n_wrong": 1, "p_wrong": 0.015151515151515152, "p_correct": 0.0, "p_none": 0.9848484848484849, "n_mean_all": 395.75757575757575}
+{"L": 400, "offset_delta": 0.0, "method": "mixed", "n_wrong": 5, "p_wrong": 0.07575757575757576, "p_correct": 0.0, "p_none": 0.9242424242424242, "n_mean_all": 377.8787878787879}
+{"L": 400, "offset_delta": 0.0, "method": "BAR", "n_wrong": 25, "p_wrong": 0.3787878787878788, "p_correct": 0.0, "p_none": 0.6212121212121212, "n_mean_all": 293.3333333333333}
+{"L": 400, "offset_delta": 0.0, "method": "Bonferroni", "n_wrong": 6, "p_wrong": 0.09090909090909091, "p_correct": 0.0, "p_none": 0.9090909090909091, "n_mean_all": 376.06060606060606}
+{"L": 400, "offset_delta": -1.0, "method": "fermi", "n_wrong": 1, "p_wrong": 0.015151515151515152, "p_correct": 0.18181818181818182, "p_none": 0.803030303030303, "n_mean_all": 368.1818181818182}
+{"L": 400, "offset_delta": -1.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.21212121212121213, "p_none": 0.7878787878787878, "n_mean_all": 366.6666666666667}
+{"L": 400, "offset_delta": -1.0, "method": "BAR", "n_wrong": 6, "p_wrong": 0.09090909090909091, "p_correct": 0.6666666666666666, "p_none": 0.24242424242424243, "n_mean_all": 203.03030303030303}
+{"L": 400, "offset_delta": -1.0, "method": "Bonferroni", "n_wrong": 2, "p_wrong": 0.030303030303030304, "p_correct": 0.2878787878787879, "p_none": 0.6818181818181818, "n_mean_all": 340.6060606060606}
+{"L": 400, "offset_delta": 1.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.18181818181818182, "p_none": 0.8181818181818182, "n_mean_all": 370.90909090909093}
+{"L": 400, "offset_delta": 1.0, "method": "mixed", "n_wrong": 1, "p_wrong": 0.015151515151515152, "p_correct": 0.10606060606060606, "p_none": 0.8787878787878788, "n_mean_all": 372.72727272727275}
+{"L": 400, "offset_delta": 1.0, "method": "BAR", "n_wrong": 3, "p_wrong": 0.045454545454545456, "p_correct": 0.7272727272727273, "p_none": 0.22727272727272727, "n_mean_all": 228.1818181818182}
+{"L": 400, "offset_delta": 1.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.22727272727272727, "p_none": 0.7727272727272727, "n_mean_all": 343.3333333333333}
+{"L": 400, "offset_delta": -2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.6666666666666666, "p_none": 0.3333333333333333, "n_mean_all": 266.6666666666667}
+{"L": 400, "offset_delta": -2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.7272727272727273, "p_none": 0.2727272727272727, "n_mean_all": 263.93939393939394}
+{"L": 400, "offset_delta": -2.0, "method": "BAR", "n_wrong": 2, "p_wrong": 0.030303030303030304, "p_correct": 0.9393939393939394, "p_none": 0.030303030303030304, "n_mean_all": 113.93939393939394}
+{"L": 400, "offset_delta": -2.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8787878787878788, "p_none": 0.12121212121212122, "n_mean_all": 215.15151515151516}
+{"L": 400, "offset_delta": 2.0, "method": "fermi", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.6212121212121212, "p_none": 0.3787878787878788, "n_mean_all": 262.42424242424244}
+{"L": 400, "offset_delta": 2.0, "method": "mixed", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.7575757575757576, "p_none": 0.24242424242424243, "n_mean_all": 254.84848484848484}
+{"L": 400, "offset_delta": 2.0, "method": "BAR", "n_wrong": 1, "p_wrong": 0.015151515151515152, "p_correct": 0.9545454545454546, "p_none": 0.030303030303030304, "n_mean_all": 115.75757575757575}
+{"L": 400, "offset_delta": 2.0, "method": "Bonferroni", "n_wrong": 0, "p_wrong": 0.0, "p_correct": 0.8333333333333334, "p_none": 0.16666666666666666, "n_mean_all": 218.4848484848485}
+done tyk2 C 410.9
+{"L": 200, "order": "time", "R": 132, "misses": {"fermi": 4, "mixed": 7, "BAR": 50}}
+{"L": 200, "order": "shuffle1", "R": 132, "misses": {"fermi": 2, "mixed": 2, "BAR": 34}}
+{"L": 200, "order": "shuffle2", "R": 132, "misses": {"fermi": 4, "mixed": 4, "BAR": 48}}
+{"L": 200, "order": "shuffle3", "R": 132, "misses": {"fermi": 2, "mixed": 3, "BAR": 39}}
+{"L": 200, "order": "shuffle4", "R": 132, "misses": {"fermi": 2, "mixed": 3, "BAR": 39}}
+{"L": 200, "order": "shuffle5", "R": 132, "misses": {"fermi": 2, "mixed": 3, "BAR": 35}}
+{"L": 400, "order": "time", "R": 66, "misses": {"fermi": 1, "mixed": 5, "BAR": 25}}
+{"L": 400, "order": "shuffle1", "R": 66, "misses": {"fermi": 0, "mixed": 0, "BAR": 24}}
+{"L": 400, "order": "shuffle2", "R": 66, "misses": {"fermi": 6, "mixed": 5, "BAR": 24}}
+{"L": 400, "order": "shuffle3", "R": 66, "misses": {"fermi": 1, "mixed": 1, "BAR": 32}}
+{"L": 400, "order": "shuffle4", "R": 66, "misses": {"fermi": 2, "mixed": 3, "BAR": 22}}
+{"L": 400, "order": "shuffle5", "R": 66, "misses": {"fermi": 2, "mixed": 3, "BAR": 24}}
+done tyk2 D 273.7
+total tyk2 727.0
